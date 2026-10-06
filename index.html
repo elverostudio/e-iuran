@@ -2419,6 +2419,144 @@
             });
         }
 
+        function getTransactionSortTime(value) {
+            if (value instanceof Date && !isNaN(value.getTime())) return value.getTime();
+            const text = String(value ?? '').trim();
+            if (!text || text === '-') return Number.NEGATIVE_INFINITY;
+
+            // Format utama aplikasi: YYYY-MM-DD (tanpa jam).
+            const isoDate = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
+            if (isoDate) {
+                const y = Number(isoDate[1]);
+                const m = Number(isoDate[2]);
+                const d = Number(isoDate[3]);
+                const t = Date.UTC(y, m - 1, d);
+                return isNaN(t) ? Number.NEGATIVE_INFINITY : t;
+            }
+
+            const parsed = new Date(text);
+            return isNaN(parsed.getTime()) ? Number.NEGATIVE_INFINITY : parsed.getTime();
+        }
+
+        function sortTransactionsNewest(list) {
+            return (Array.isArray(list) ? list : [])
+                .map((item, index) => ({ item, index }))
+                .sort((a, b) => {
+                    const diff = getTransactionSortTime(b.item?.tanggal) - getTransactionSortTime(a.item?.tanggal);
+                    if (Number.isFinite(diff) && diff !== 0) return diff;
+
+                    // Untuk tanggal yang sama / tanggal kosong, pertahankan urutan data terbaru
+                    // berdasarkan ID timestamp transaksi bila tersedia, lalu fallback ke urutan asli.
+                    const idA = String(a.item?.id || '');
+                    const idB = String(b.item?.id || '');
+                    const tsA = Number((idA.match(/(?:M|E)-([0-9]{10,})/) || [])[1] || 0);
+                    const tsB = Number((idB.match(/(?:M|E)-([0-9]{10,})/) || [])[1] || 0);
+                    if (tsA !== tsB) return tsB - tsA;
+                    return b.index - a.index;
+                })
+                .map(entry => entry.item);
+        }
+
+        window.__kasJournalCache = window.__kasJournalCache || {};
+        window.__kasPemasukanCache = window.__kasPemasukanCache || {};
+        window.__kasPengeluaranCache = window.__kasPengeluaranCache || {};
+
+
+        function openKasIuranModal(kasType) {
+            const theme = THEMES[kasType] || {};
+            const rows = Array.isArray(window.__kasIuranCache?.[kasType]) ? window.__kasIuranCache[kasType] : [];
+            const html = rows.length ? rows.map(t => `
+                <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700">PEMASUKAN IURAN</span>
+                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-700 mt-1">${escapeHtml(cleanTransactionDisplayText(t.ket || '-'))}</p>
+                    </div>
+                    <span class="text-[10px] font-black whitespace-nowrap text-emerald-600">${formatRupiah(Number(t.nominal) || 0)}</span>
+                </div>
+            `).join('') : '<p class="text-[10px] text-slate-400 italic py-5 text-center">Belum ada pembayaran iuran.</p>';
+
+            Swal.fire({
+                title: `Jurnal Iuran ${escapeHtml(theme.name || 'KAS')}`,
+                html: `<div class="text-left bg-slate-50 rounded-xl border border-slate-200 p-2.5 max-h-[60vh] overflow-y-auto">${html}</div>`,
+                width: 560,
+                confirmButtonText: 'Tutup',
+                confirmButtonColor: theme.btnColor || '#1e293b',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2' }
+            });
+        }
+
+        function openKasJournalModal(kasType) {
+            const theme = THEMES[kasType] || {};
+            const rows = Array.isArray(window.__kasJournalCache?.[kasType]) ? window.__kasJournalCache[kasType] : [];
+            const html = rows.length ? rows.map(t => `
+                <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md ${t.jenis === 'PEMASUKAN' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escapeHtml(t.jenis)}</span>
+                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-700 mt-1">${escapeHtml(cleanTransactionDisplayText(t.ket || '-'))}</p>
+                    </div>
+                    <span class="text-[10px] font-black whitespace-nowrap ${t.jenis === 'PEMASUKAN' ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(Number(t.nominal) || 0)}</span>
+                </div>
+            `).join('') : '<p class="text-[10px] text-slate-400 italic py-5 text-center">Belum ada riwayat transaksi.</p>';
+
+            Swal.fire({
+                title: `Jurnal ${escapeHtml(theme.name || 'KAS')}`,
+                html: `<div class="text-left bg-slate-50 rounded-xl border border-slate-200 p-2.5 max-h-[60vh] overflow-y-auto">${html}</div>`,
+                width: 560,
+                confirmButtonText: 'Tutup',
+                confirmButtonColor: theme.btnColor || '#1e293b',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2' }
+            });
+        }
+
+        function openKasTransactionListModal(kasType, type) {
+            const theme = THEMES[kasType] || {};
+            const isIncome = type === 'pemasukan';
+            const rows = isIncome
+                ? (window.__kasPemasukanCache?.[kasType] || [])
+                : (window.__kasPengeluaranCache?.[kasType] || []);
+            const title = isIncome ? 'Pemasukan Di Luar Iuran' : 'Pengeluaran Kas';
+            const amountClass = isIncome ? 'text-emerald-600' : 'text-rose-600';
+            const prefix = isIncome ? '+' : '-';
+            const html = rows.length ? rows.map(t => {
+                const sid = String(t.id || '');
+                const safeId = sid.replace(/'/g, "\\'");
+                const actionHtml = (kasType !== 'jimpitan' && sid && getPermissions()[kasType]) ? `
+                    <button onclick="aksiEditTransaksi('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')" class="h-6 w-6 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition" title="Ubah Transaksi">
+                        <i class="fas fa-pen text-[8px]"></i>
+                    </button>
+                    <button onclick="bukaModalKonfirmasiHapus('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition" title="Batalkan Transaksi">
+                        <i class="fas fa-trash text-[8px]"></i>
+                    </button>
+                ` : '';
+                return `
+                <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-0">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</p>
+                        <p class="text-[10px] text-slate-700 mt-0.5">${escapeHtml(cleanTransactionDisplayText(t.keterangan || t.ket || '-'))}</p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span class="text-[10px] font-black whitespace-nowrap ${amountClass}">${prefix} ${formatRupiah(Number(t.nominal) || 0)}</span>
+                        ${actionHtml}
+                    </div>
+                </div>`;
+            }).join('') : `<p class="text-[10px] text-slate-400 italic py-5 text-center">Belum ada ${isIncome ? 'pemasukan di luar iuran' : 'pengeluaran'}.</p>`;
+
+            Swal.fire({
+                title,
+                html: `<div class="text-left bg-slate-50 rounded-xl border border-slate-200 p-2.5 max-h-[60vh] overflow-y-auto">${html}</div>`,
+                width: 540,
+                confirmButtonText: 'Tutup',
+                confirmButtonColor: theme.btnColor || '#1e293b',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2' }
+            });
+        }
+
         function cleanTransactionDisplayText(value) {
             let text = String(value ?? '').trim();
             if (!text) return '-';
@@ -2474,7 +2612,7 @@
             dataWarga.forEach(w => {
                 const keyWarga = w.id + '_' + CURRENT_YEAR;
                 const bulanDibayar = (mockDB[k.id] && mockDB[k.id][keyWarga]) ? mockDB[k.id][keyWarga] : [];
-                
+
                 masukIuran += bulanDibayar.length * THEMES[k.id].nominal;
 
                 bulanDibayar.forEach(bln => {
@@ -2486,34 +2624,33 @@
 
                     const keyIuran = w.id + '_' + CURRENT_YEAR;
                     const storedTanggal = iuranTanggal?.[k.id]?.[keyIuran]?.[String(bln)] || '';
-                    const padBulan = String(bln).length < 2 ? '0' + bln : bln;
-                    // Kompatibilitas data lama: bila tanggal transaksi belum pernah tersimpan,
-                    // tampilkan '-' agar tidak mengarang tanggal transaksi.
                     const tanggalIuran = storedTanggal || '-';
 
                     iuranWargaList.push({
                         id: w.id + '_' + bln,
                         tanggal: tanggalIuran,
                         kas: k.id,
-                        ket: 'Iuran ' + k.title + ' - ' + w.nama + ' (' + namaBln + ' 2026)',
+                        ket: 'Iuran ' + k.title + ' - ' + w.nama + ' (' + namaBln + ' ' + CURRENT_YEAR + ')',
                         nominal: Number(THEMES[k.id].nominal) || 0,
                         jenis: 'PEMASUKAN',
-                        isIuranWarga: true // Penanda bahwa ini iuran otomatis warga
+                        isIuranWarga: true
                     });
                 });
             });
         }
 
-        let masukLain = 0;
-        const pemasukanKas = listPemasukanLain.filter(m => String(m.kas).trim().toLowerCase() === k.id && String(m.status || 'ACTIVE').toUpperCase() !== 'VOID');
-        pemasukanKas.forEach(m => masukLain += Number(m.nominal || 0));
+        const pemasukanKas = listPemasukanLain.filter(m =>
+            String(m.kas).trim().toLowerCase() === k.id &&
+            String(m.status || 'ACTIVE').toUpperCase() !== 'VOID'
+        );
+        const pengeluaranKas = listPengeluaran.filter(p =>
+            String(p.kas).trim().toLowerCase() === k.id &&
+            String(p.status || 'ACTIVE').toUpperCase() !== 'VOID'
+        );
 
+        const masukLain = pemasukanKas.reduce((s, m) => s + (Number(m.nominal) || 0), 0);
         const totalPemasukan = masukIuran + masukLain;
-
-        // Hitung Pengeluaran Kas
-        let totalPengeluaran = 0;
-        const pengeluaranKas = listPengeluaran.filter(p => String(p.kas).trim().toLowerCase() === k.id && String(p.status || 'ACTIVE').toUpperCase() !== 'VOID');
-        pengeluaranKas.forEach(p => totalPengeluaran += Number(p.nominal || 0));
+        const totalPengeluaran = pengeluaranKas.reduce((s, p) => s + (Number(p.nominal) || 0), 0);
 
         const saldoAwal = Number(saldoAwalKas[k.id] || 0);
         const totalMutasi = totalPemasukan - totalPengeluaran;
@@ -2521,10 +2658,9 @@
 
         let actionBtns = '';
         if (canEdit) {
-                                    if (k.id === 'jimpitan') {
+            if (k.id === 'jimpitan') {
                 actionBtns = `
                     <div class="grid grid-cols-2 gap-2 mt-3">
-                        <!-- TEMBAK LANGSUNG POPUP SWEETALERT DI DALAM ONCLICK -->
                         <button onclick="if(typeof catatJimpitan === 'function'){ catatJimpitan(); } else { alert('Fungsi catatJimpitan tidak ditemukan di file!'); }" class="py-2 bg-amber-500 text-white rounded-xl text-[11px] font-bold hover:bg-amber-600 shadow transition">
                             <i class="fas fa-plus mr-1"></i> Pemasukan Ronda
                         </button>
@@ -2533,9 +2669,7 @@
                         </button>
                     </div>
                 `;
-            }
-
-            else {
+            } else {
                 actionBtns = `
                     <div class="grid grid-cols-2 gap-2 mt-3">
                         <button onclick="openModalPemasukanLain('${k.id}')" class="py-2 bg-emerald-600 text-white rounded-xl text-[11px] font-bold hover:bg-emerald-700 shadow transition"><i class="fas fa-plus mr-1"></i> Pemasukan</button>
@@ -2546,7 +2680,13 @@
         } else {
             actionBtns = `<div class="mt-3 text-center text-[10px] text-slate-400 p-2 bg-slate-50 rounded-lg border border-slate-100"><i class="fas fa-lock mr-1"></i>Akses Khusus Pengurus</div>`;
         }
-        
+
+        /*
+         * KAS JIMPITAN:
+         * Jangan diubah layout/struktur. Tetap memakai pola Index(5) lama.
+         */
+        if (k.id === 'jimpitan') {
+
         const transaksiKwitansi = [
             ...iuranWargaList,
             ...pemasukanKas.map(m => ({
@@ -2649,12 +2789,12 @@
                 </div>
 
                 <div class="bg-slate-50 rounded-xl p-2.5 max-h-44 overflow-y-auto no-scrollbar">
-                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Jurnal Riwayat Transaksi</p>
+                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Jurnal Pemasukan Harian</p>
                     ${transaksiHtml}
                 </div>
                 ${(() => { const lastR=listRekonsiliasi.find(x=>String(x.kas)===String(k.id)); if(!lastR)return ''; const diff=Number(lastR.selisih||0); return `<div class="mt-2 px-2.5 py-2 rounded-xl border ${Math.abs(diff)<1?'bg-emerald-50 border-emerald-100':'bg-amber-50 border-amber-100'} text-[9px]"><div class="flex justify-between"><span class="font-extrabold ${Math.abs(diff)<1?'text-emerald-700':'text-amber-700'}">REKONSILIASI TERAKHIR</span><span class="font-black">${Math.abs(diff)<1?'SEIMBANG':'SELISIH '+formatRupiah(diff)}</span></div><div class="text-slate-500 mt-0.5">Fisik ${formatRupiah(lastR.saldoFisik)} • Sistem ${formatRupiah(lastR.saldoSistem)}</div></div>`; })()}
                 <div class="bg-slate-50 rounded-xl p-2.5 mt-2 max-h-32 overflow-y-auto no-scrollbar">
-                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Ringkasan Pengeluaran Terakhir</p>
+                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Riwayat Pengeluaran</p>
                     ${pengeluaranKas.length > 0 ? pengeluaranKas.map(p => `
                         <div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
                             <span class="text-[10px] text-slate-600 truncate pr-2">${p.tanggal || '-'} - ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
@@ -2662,6 +2802,196 @@
                         </div>
                     `).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada pengeluaran.</p>'}
                 </div>
+                ${actionBtns}
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', card);
+            return;
+        }
+
+        /*
+         * KAS UTAMA / KAS SOSIAL:
+         * Tetap memakai kartu dan scroll dari Index_EIURAN_KAS_RAPI.html,
+         * hanya memisahkan riwayat menjadi beberapa bagian.
+         */
+        const iuranKasTerbaru = sortTransactionsNewest(iuranWargaList);
+        const pemasukanKasTerbaru = sortTransactionsNewest(pemasukanKas);
+        const pengeluaranKasTerbaru = sortTransactionsNewest(pengeluaranKas);
+
+        // Riwayat transaksi di sini = transaksi kas biasa (non-iuran), terpisah dari jurnal iuran.
+        const riwayatTransaksiKas = sortTransactionsNewest([
+            ...pemasukanKas.map(m => ({
+                id: m.id || '',
+                tanggal: m.tanggal || '-',
+                kas: m.kas,
+                ket: m.keterangan || m.ket || 'Pemasukan Lain',
+                nominal: Number(m.nominal) || 0,
+                jenis: 'PEMASUKAN',
+                isIuranWarga: false
+            })),
+            ...pengeluaranKas.map(p => ({
+                id: p.id || '',
+                tanggal: p.tanggal || '-',
+                kas: p.kas,
+                ket: p.keterangan || p.ket || 'Pengeluaran Kas',
+                nominal: Number(p.nominal) || 0,
+                jenis: 'PENGELUARAN',
+                isIuranWarga: false
+            }))
+        ]);
+
+        window.__kasJournalCache[k.id] = riwayatTransaksiKas;
+        window.__kasPemasukanCache[k.id] = pemasukanKasTerbaru;
+        window.__kasPengeluaranCache[k.id] = pengeluaranKasTerbaru;
+        window.__kasIuranCache = window.__kasIuranCache || {};
+        window.__kasIuranCache[k.id] = iuranKasTerbaru;
+
+        const iuranPreview = iuranKasTerbaru.slice(0, 7);
+        const pemasukanPreview = pemasukanKasTerbaru.slice(0, 4);
+        const transaksiPreview = riwayatTransaksiKas.slice(0, 7);
+        const pengeluaranPreview = pengeluaranKasTerbaru.slice(0, 4);
+
+        const renderSmallRow = (t, typeLabel) => {
+            const isIncome = typeLabel === 'PEMASUKAN';
+            const stringId = String(t.id || '');
+            const txTypeLower = isIncome ? 'pemasukan' : 'pengeluaran';
+
+            let receiptButton = '';
+            if (stringId) {
+                receiptButton = `
+                    <button onclick="cetakKwitansiTransaksi('${typeLabel}', '${stringId.replace(/'/g, "\\'")}')" class="h-6 w-6 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center shrink-0" title="Kwitansi Digital">
+                        <i class="fas fa-receipt text-[9px]"></i>
+                    </button>
+                `;
+            }
+
+            let actionButtons = '';
+            if (canEdit && stringId) {
+                actionButtons = `
+                    <button onclick="aksiEditTransaksi('${txTypeLower}', '${stringId}')" class="h-6 w-6 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition shrink-0" title="Ubah Transaksi">
+                        <i class="fas fa-pen text-[8px]"></i>
+                    </button>
+                    <button onclick="bukaModalKonfirmasiHapus('${txTypeLower}', '${stringId}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition shrink-0" title="Batalkan Transaksi">
+                        <i class="fas fa-trash text-[8px]"></i>
+                    </button>
+                `;
+            }
+
+            return `
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[10px] font-bold ${isIncome ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel} • ${t.tanggal || '-'}</p>
+                        <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket || t.keterangan || '-'))}</p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span class="text-[10px] font-bold mr-1 ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(Number(t.nominal) || 0)}</span>
+                        ${receiptButton}
+                        ${actionButtons}
+                    </div>
+                </div>
+            `;
+        };
+
+        const iuranHtml = iuranPreview.length ? iuranPreview.map(t => `
+            <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
+                <div class="min-w-0 flex-1">
+                    <p class="text-[10px] font-bold text-emerald-700">PEMASUKAN IURAN • ${t.tanggal || '-'}</p>
+                    <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket))}</p>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-600 whitespace-nowrap">${formatRupiah(Number(t.nominal) || 0)}</span>
+            </div>
+        `).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada pembayaran iuran.</p>';
+
+        const transaksiHtml = transaksiPreview.length
+            ? transaksiPreview.map(t => renderSmallRow(t, t.jenis)).join('')
+            : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada riwayat transaksi.</p>';
+
+        const card = `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ${k.border} relative overflow-hidden">
+                <div class="flex justify-between items-center mb-3">
+                    <h4 class="text-xs font-extrabold text-slate-800"><i class="fas ${k.icon} mr-1.5 ${k.text}"></i> ${k.title}</h4>
+                    <div class="flex items-center gap-1">
+                        <button onclick="cetakLPJFormal('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Tahunan">
+                            <i class="fas fa-file-lines mr-1 text-slate-500"></i> TAHUNAN
+                        </button>
+                        <button onclick="openLPJBulananPicker('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Bulanan">
+                            <i class="fas fa-calendar-days mr-1"></i> BULANAN
+                        </button>
+                    </div>
+                </div>
+
+                <div class="${k.bg} p-3 rounded-xl mb-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <p class="text-[10px] uppercase font-bold text-slate-500 mb-0.5">Saldo Akhir Kas</p>
+                            <h3 class="text-xl font-black ${k.text}">${formatRupiah(saldoAkhir)}</h3>
+                        </div>
+                        ${canEdit ? `<div class="flex gap-1"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/80 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-scale-balanced mr-1"></i>Cek</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/70 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-white/60 text-[10px]">
+                        <div><span class="text-slate-500">Saldo Awal:</span><br><span class="font-bold text-slate-700">${formatRupiah(saldoAwal)}</span></div>
+                        <div><span class="text-slate-500">Mutasi:</span><br><span class="font-bold ${totalMutasi >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
+                        <div><span class="text-slate-500">Saldo Akhir:</span><br><span class="font-bold ${k.text}">${formatRupiah(saldoAkhir)}</span></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/60 text-[10px]">
+                        <div><span class="text-slate-500">Total Masuk:</span> <br><span class="font-bold text-emerald-600">${formatRupiah(totalPemasukan)}</span></div>
+                        <div><span class="text-slate-500">Total Keluar:</span> <br><span class="font-bold text-rose-600">${formatRupiah(totalPengeluaran)}</span></div>
+                    </div>
+                </div>
+
+                <!-- 1. JURNAL KHUSUS PEMASUKAN IURAN BULANAN -->
+                <div class="bg-slate-50 rounded-xl p-2.5 max-h-44 overflow-y-auto no-scrollbar mb-2">
+                    <div class="flex items-center justify-between mb-1.5 border-b border-slate-200 pb-1">
+                        <p class="text-[9px] font-extrabold text-slate-400 uppercase">Pemasukan Iuran Bulanan</p>
+                        <button onclick="openKasIuranModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[8px] font-extrabold text-slate-600 hover:bg-slate-100">BUKA</button>
+                    </div>
+                    ${iuranHtml}
+                    ${iuranKasTerbaru.length > iuranPreview.length ? `<div class="pt-1.5 text-center"><button onclick="openKasIuranModal('${k.id}')" class="text-[9px] font-extrabold text-slate-500 hover:text-slate-700">+ ${iuranKasTerbaru.length - iuranPreview.length} iuran lainnya</button></div>` : ''}
+                </div>
+
+                <!-- 2. PEMASUKAN DI LUAR IURAN -->
+                <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-100 mb-2 max-h-32 overflow-y-auto no-scrollbar">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Pemasukan Di Luar Iuran</p>
+<button onclick="openKasTransactionListModal('${k.id}','pemasukan')" class="px-2 py-1 rounded-lg bg-emerald 
+border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-slate-100">BUKA</button>
+                    </div>
+                    ${pemasukanPreview.length ? pemasukanPreview.map(p => `
+                        <div class="flex justify-between items-center py-1.5 border-b border-emerald-100 last:border-0 gap-1.5">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[9px] text-slate-600 truncate block">${p.tanggal || '-'} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <span class="text-[9px] font-black text-emerald-600 whitespace-nowrap">+ ${formatRupiah(Number(p.nominal) || 0)}</span>
+                                
+                            </div>
+                        </div>
+                    `).join('') : '<p class="text-[9px] text-slate-400 italic py-1">Belum ada pemasukan lain.</p>'}
+                    ${pemasukanKasTerbaru.length > pemasukanPreview.length ? `<div class="pt-1 text-center"><button onclick="openKasTransactionListModal('${k.id}','pemasukan')" class="text-[8px] font-extrabold text-slate-500">+ ${pemasukanKasTerbaru.length - pemasukanPreview.length} lainnya</button></div>` : ''}
+                </div>
+
+                <!-- 3. RIWAYAT PENGELUARAN -->
+                <div class="bg-rose-50 rounded-xl p-2.5 max-h-32 overflow-y-auto no-scrollbar">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <p class="text-[9px] font-extrabold text-rose-700 uppercase">Riwayat Pengeluaran</p>
+                        <button onclick="openKasTransactionListModal('${k.id}','pengeluaran')" class="px-2 py-1 rounded-lg bg-rose border border-rose-200 text-[8px] font-extrabold text-rose-600 hover:bg-slate-100">BUKA</button>
+                    </div>
+                    ${pengeluaranPreview.length ? pengeluaranPreview.map(p => `
+                        <div class="flex justify-between items-center py-1.5 border-b border-rose-100 last:border-0 gap-1.5">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[9px] text-slate-600 truncate block">${p.tanggal || '-'} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <span class="text-[9px] font-black text-rose-600 whitespace-nowrap">- ${formatRupiah(Number(p.nominal) || 0)}</span>
+                                
+                            </div>
+                        </div>
+                    `).join('') : '<p class="text-[9px] text-slate-400 italic py-1">Belum ada pengeluaran.</p>'}
+                    ${pengeluaranKasTerbaru.length > pengeluaranPreview.length ? `<div class="pt-1 text-center"><button onclick="openKasTransactionListModal('${k.id}','pengeluaran')" class="text-[8px] font-extrabold text-slate-500">+ ${pengeluaranKasTerbaru.length - pengeluaranPreview.length} lainnya</button></div>` : ''}
+                </div>
+
+                ${(() => { const lastR=listRekonsiliasi.find(x=>String(x.kas)===String(k.id)); if(!lastR)return ''; const diff=Number(lastR.selisih||0); return `<div class="mt-2 px-2.5 py-2 rounded-xl border ${Math.abs(diff)<1?'bg-emerald-50 border-emerald-100':'bg-amber-50 border-amber-100'} text-[9px]"><div class="flex justify-between"><span class="font-extrabold ${Math.abs(diff)<1?'text-emerald-700':'text-amber-700'}">REKONSILIASI TERAKHIR</span><span class="font-black">${Math.abs(diff)<1?'SEIMBANG':'SELISIH '+formatRupiah(diff)}</span></div><div class="text-slate-500 mt-0.5">Fisik ${formatRupiah(lastR.saldoFisik)} • Sistem ${formatRupiah(lastR.saldoSistem)}</div></div>`; })()}
+
                 ${actionBtns}
             </div>
         `;
@@ -2780,6 +3110,8 @@ function openModalPengeluaran(kasType) {
                         <option value="Kegiatan RT">Kegiatan RT</option>
                         <option value="Santunan">Santunan</option>
                         <option value="Bantuan">Bantuan</option>
+                        <option value="Subsidi">Subsidi</option>
+                        <option value="Operasional">Operasional</option>
                         <option value="Lainnya">Lainnya</option>
                     </select>
                 </div>
