@@ -1605,10 +1605,9 @@
                     dotColor = `${theme.paidColor} border-white shadow-sm ring-4 ring-${theme.paidColor}/20`;
                     cardStyle = `${theme.paidBg}`;
                     statusBadge = `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase ${theme.paidText} bg-white shadow-xs"><i class="fas fa-check-circle mr-1"></i>Lunas</span>`;
-                    actionBtn = `<div class="flex items-center gap-1">
-                        <button onclick="cetakKuitansi('${month.name}', ${tahun})" class="h-8 w-8 rounded-full bg-white flex items-center justify-center text-slate-500 border border-slate-200 hover:bg-slate-50 shadow-xs" title="Unduh Kwitansi PNG"><i class="fas fa-receipt text-xs"></i></button>
-                        ${canEdit ? `<button onclick="hapusIuranBulanan(${month.id}, '${month.name}', ${tahun})" class="h-8 w-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 border border-rose-200 hover:bg-rose-100 shadow-xs" title="Hapus Iuran Bulanan"><i class="fas fa-trash text-[10px]"></i></button>` : ''}
-                    </div>`;
+                    actionBtn = canEdit
+                        ? `<button onclick="hapusIuranBulanan(${month.id}, '${month.name}', ${tahun})" class="h-8 w-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 border border-rose-200 hover:bg-rose-100 shadow-xs" title="Hapus Iuran Bulanan"><i class="fas fa-trash text-[10px]"></i></button>`
+                        : '';
                 } else if (isOverdue || isCurrentMonth) {
                     dotColor = isOverdue ? 'bg-rose-500 border-white ring-4 ring-rose-500/20 shadow-sm' : 'bg-amber-400 border-white ring-4 ring-amber-400/20 shadow-sm';
                     cardStyle = isOverdue ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200';
@@ -1704,7 +1703,7 @@
                             mockDB[currentActiveKas][key]=nextPaid;
 
                             // Sinkronkan state frontend SEGERA setelah backend berhasil menyimpan tanggal.
-                            // Ini mencegah kwitansi/riwayat harus menunggu refresh halaman.
+                            // Ini mencegah riwayat harus menunggu refresh halaman.
                             if (!iuranTanggal[currentActiveKas]) iuranTanggal[currentActiveKas] = {};
                             if (!iuranTanggal[currentActiveKas][key]) iuranTanggal[currentActiveKas][key] = {};
                             const savedDate = String(resp?.transactionDate || tanggalTransaksi || '');
@@ -1721,9 +1720,13 @@
                             // state frontend sama persis dengan database di server.
                             refreshDataFromServer();
 
-                            // Kwitansi dibuka memakai state tanggal yang BARU saja disimpan.
-                            Swal.fire({icon:'success',title:'Pembayaran Sukses!',text:'Kwitansi digital otomatis diterbitkan.',confirmButtonColor:'#1e293b',confirmButtonText:'Lihat Kwitansi',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2'}}).then(()=>{
-                                cetakKuitansi(monthName,tahun);
+                            // Pembayaran berhasil. Tidak ada pembuatan atau popup kwitansi iuran.
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Pembayaran Berhasil',
+                                text: 'Status iuran berhasil diperbarui.',
+                                timer: 1200,
+                                showConfirmButton: false
                             });
                         }).withFailureHandler(err=>Swal.fire({icon:'error',title:'Pembayaran Ditolak',text:err?.message||'Iuran gagal disimpan.'})).saveIuran(currentActiveKas,key,nextPaid,authToken,tanggalTransaksi);
                     } else { mockDB[currentActiveKas][key]=nextPaid; renderDataIuran(); Swal.fire({icon:'success',title:'Pembayaran Sukses',timer:900,showConfirmButton:false}); }
@@ -1808,7 +1811,9 @@
         }
 
         function receiptPopupHtml(r) {
-            const labelUtama = r.jenis === 'PEMASUKAN' ? 'Total Penerimaan' : (r.jenis === 'PENGELUARAN' ? 'Total Pengeluaran' : 'Total Pembayaran');
+            // Helper kwitansi umum tidak menerima data pembayaran iuran bulanan.
+            if (!r || String(r.jenis || '').toUpperCase() === 'IURAN') return '';
+            const labelUtama = r.jenis === 'PEMASUKAN' ? 'Total Penerimaan' : 'Total Pengeluaran';
             const status = r.jenis === 'PENGELUARAN' ? 'DICATAT' : 'LUNAS';
             const periodeLabel = String(r.periodeLabel || '-');
             return `
@@ -1827,8 +1832,7 @@
                             ${r.nama !== '-' ? `<div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Nama:</span><span style="font-weight:800;color:#0f172a;text-align:right;">${escapeReceiptText(String(r.nama).toUpperCase())}</span></div>` : ''}
                             ${r.nrm !== '-' ? `<div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Nrm:</span><span style="font-weight:700;color:#475569;text-align:right;">${escapeReceiptText(r.nrm)}</span></div>` : ''}
                             <div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Jenis Kas:</span><span style="font-weight:800;color:#0f172a;text-align:right;">${escapeReceiptText(r.kasName)}</span></div>
-                            <div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">${r.jenis === 'IURAN' ? 'Periode' : 'Tanggal'}:</span><span style="font-weight:800;color:#0f172a;text-align:right;">${escapeReceiptText(periodeLabel)}</span></div>
-                            ${r.jenis === 'IURAN' && r.tanggalTransaksi ? `<div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Tanggal Transaksi:</span><span style="font-weight:800;color:#0f172a;text-align:right;">${escapeReceiptText(r.tanggalTransaksi)}</span></div>` : ''}
+                            <div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Tanggal:</span><span style="font-weight:800;color:#0f172a;text-align:right;">${escapeReceiptText(periodeLabel)}</span></div>
                             ${r.kategori ? `<div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Kategori:</span><span style="font-weight:700;color:#475569;text-align:right;">${escapeReceiptText(r.kategori)}</span></div>` : ''}
                             ${r.metode ? `<div style="display:flex;justify-content:space-between;gap:12px;margin:3px 0;"><span style="color:#64748b;">Metode:</span><span style="font-weight:700;color:#475569;text-align:right;">${escapeReceiptText(r.metode)}</span></div>` : ''}
                             ${r.keterangan ? `<div style="margin-top:8px;padding-top:7px;border-top:1px solid #f1f5f9;"><div style="color:#64748b;">Keterangan:</div><div style="font-weight:700;color:#475569;margin-top:2px;">${escapeReceiptText(r.keterangan)}</div></div>` : ''}
@@ -1851,94 +1855,14 @@
         }
 
         function showKwitansiDigital(d) {
-    d = setReceiptSnapshot(d);
+    d = d || {};
     const jenisTransaksi = String(d.jenis || 'PEMASUKAN').toUpperCase();
+    // Pembayaran iuran bulanan tidak memiliki jalur pembuatan atau tampilan kwitansi.
+    if (jenisTransaksi === 'IURAN') return;
+
+    d = setReceiptSnapshot(d);
     const nominalFormat = formatRupiah(Number(d.nominal) || 0);
     const labelKas = String(d.kasName || d.kasType || '-').toUpperCase();
-
-    // 🌟 GERBANG PEMISAH: Cek apakah ini Kwitansi Iuran Bulanan Warga asli
-    // Cirinya: Kolom 'nama' atau 'nrm' diisi data asli, atau jenis transaksi berupa 'IURAN'
-    const isKwitansiIuranWarga = (d.nama && d.nama !== '-') || jenisTransaksi === 'IURAN';
-
-    if (isKwitansiIuranWarga) {
-        Swal.fire({
-            title: '',
-            width: '400px', // 👈 TAMBAHKAN INI (Mengatur lebar kotak SweetAlert2 agar ramping)
-    customClass: {
-        popup: 'rounded-3xl' // (Opsional) Membuat sudut modal melengkung rapi
-    },
-            html: `
-                <div id="kwitansi-card" class="text-left p-2 w-full max-w-md mx-auto font-sans">
-                    <div class="flex justify-between items-start border-b-2 border-dashed border-slate-200 pb-4 mb-4">
-                        <div>
-                            <h3 class="text-base font-black text-slate-800 tracking-tight">E-KWITANSI RT 03</h3>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Official Digital Receipt</p>
-                        </div>
-                        <span class="px-3 py-1 bg-slate-900 text-white rounded-full text-[10px] font-black tracking-wide border uppercase">LUNAS</span>
-                    </div>
-
-                    <div class="space-y-2.5 text-xs text-slate-600 mb-5">
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">No. Transaksi:</span>
-                            <span class="font-mono font-bold text-slate-800">${d.refNo || '-'}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">Jenis Transaksi:</span>
-                            <span class="font-extrabold text-slate-800">IURAN BULANAN</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">Jenis Kas:</span>
-                            <span class="font-extrabold text-slate-800">${labelKas}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">Periode Bulan:</span>
-                            <span class="font-bold text-slate-800">${d.periodeLabel || '-'}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">Tanggal Transaksi:</span>
-                            <span class="font-bold text-slate-800">${d.tanggalTransaksi || '-'}</span>
-                        </div>
-                        <!-- Baris tambahan bawaan iuran Anda yang dulu sempat hilang -->
-                        <div class="flex justify-between pt-2 border-t border-slate-100">
-                            <span class="text-slate-400 font-medium">Nama Warga:</span>
-                            <span class="font-bold text-slate-800">${d.nama || '-'}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400 font-medium">NRM:</span>
-                            <span class="font-bold text-slate-800">${d.nrm || '-'}</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-900 text-white p-3.5 rounded-xl flex justify-between items-center">
-                        <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">Total Pembayaran</span>
-                        <span class="text-base font-black tracking-tight text-white">${nominalFormat}</span>
-                    </div>
-
-                    <div class="flex justify-between items-center mt-5 pt-3 border-t border-dashed border-slate-200 text-[9px] font-bold text-slate-400 uppercase tracking-wider">
-                        <div>Diverifikasi Sistem:<br><span class="text-slate-500">${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
-                        <div class="text-right text-slate-300">[ ELDATABASE ]</div>
-                    </div>
-                </div>
-            `,
-            showConfirmButton: true,
-            confirmButtonColor: '#1e293b',
-            confirmButtonText: '<i class="fas fa-download mr-1"></i> Download PNG',
-            showCancelButton: true,
-            cancelButtonText: 'Tutup',
-            cancelButtonColor: '#64748b',
-            customClass: {
-                popup: 'rounded-2xl p-4 shadow-2xl',
-                confirmButton: 'rounded-xl text-xs font-bold px-4 py-2',
-                cancelButton: 'rounded-xl text-xs font-bold px-4 py-2'
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                downloadKwitansiImage(window.__kwitansiData);
-            }
-        });
-        
-        return; // Hentikan fungsi di sini agar tidak membaca kode luar iuran di bawah
-    }
 
     let rawKeterangan = d.keterangan || '';
     let kategoriNota = d.kategori || '-';
@@ -2026,33 +1950,6 @@
         width: '400px',
         customClass: { 
           popup: 'rounded-2xl p-3 shadow-2xl',confirmButton: 'rounded-xl text-xs font-bold px-4 py-2 transition',cancelButton: 'rounded-xl text-xs font-bold px-4 py-2 transition'}}).then((result) => {if (result.isConfirmed) {downloadKwitansiImage(window.__kwitansiData);}});}
-
-        function cetakKuitansi(monthName, tahun) {
-            const wargaId = document.getElementById('select-warga')?.value;
-            const warga = dataWarga.find(w => w.id === wargaId);
-            const theme = THEMES[currentActiveKas];
-            if (!warga || !theme) {
-                Swal.fire({ icon:'error', title:'Gagal', text:'Data warga atau jenis kas tidak ditemukan.' });
-                return;
-            }
-            const monthInfo = MONTHS.find(m => String(m.name).toLowerCase() === String(monthName).toLowerCase());
-            const tanggalTransaksi = monthInfo
-                ? (iuranTanggal?.[currentActiveKas]?.[`${warga.id}_${tahun}`]?.[String(monthInfo.id)] || '')
-                : '';
-
-            showKwitansiDigital({
-                jenis: 'IURAN',
-                wargaId: warga.id,
-                nama: warga.nama,
-                nrm: warga.nrm,
-                kasType: currentActiveKas,
-                kasName: theme.name,
-                nominal: theme.nominal,
-                periodeLabel: `${monthName} ${tahun}`,
-                tanggalTransaksi,
-                refNo: 'KU-' + Date.now().toString().slice(-6)
-            });
-        }
 
         function cetakKwitansiTransaksi(jenis, transactionId) {
     const list = jenis === 'PEMASUKAN' ? listPemasukanLain : listPengeluaran;
