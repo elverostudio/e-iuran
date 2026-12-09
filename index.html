@@ -97,6 +97,42 @@
             scrollbar-width: none;
         }
 
+
+        /* Inventaris: semua kontrol di atas tetap diam; hanya daftar aset/barang yang bergulir. */
+        #main-content.inventory-inner-scroll {
+            overflow: hidden !important;
+            min-height: 0 !important;
+        }
+        #sec-inventaris:not(.hidden) {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #sec-inventaris > .inventory-fixed {
+            flex: 0 0 auto;
+            min-height: max-content;
+        }
+        #sec-inventaris > .inventory-list-scroll {
+            flex: 1 1 0%;
+            min-height: 0;
+            max-height: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        #sec-inventaris > .inventory-list-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        #sec-inventaris > .inventory-list-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+
         .fade-in {
             animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -568,21 +604,21 @@
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 shadow-sm mb-2">
                     <div class="mb-3">
-                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">LAYANAN & INVENTARIS RT 03</h3>
-                        <p class="text-[9px] text-slate-500 mt-0.5">Akses Layanan Warga dan Informasi Perlengkapan RT</p>
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">INFORMASI ASET & BARANG RT 03</h3>
+                        <p class="text-[9px] text-slate-500 mt-0.5">AKSES INFORMASI & PEMINDAIAN BARCODE</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="switchMainTab('inventaris')" class="text-left rounded-xl border border-indigo-100 bg-white p-3 shadow-sm hover:bg-indigo-50 active:scale-[.99] transition">
                             <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2"><i class="fas fa-boxes-stacked text-base"></i></span>
-                            <span class="block text-[11px] font-extrabold text-slate-800">Inventaris RT</span>
-                            <span class="block text-[9px] text-slate-500 mt-0.5">Lihat aset & perlengkapan</span>
+                            <span class="block text-[11px] font-extrabold text-slate-800">INVENTARIS RT</span>
+                            <span class="block text-[9px] text-slate-500 mt-0.5">Lihat Aset & Perlengkapan</span>
                             <span class="block text-[9px] font-bold text-indigo-600 mt-2">BUKA HALAMAN <i class="fas fa-arrow-right ml-1"></i></span>
                         </button>
                         <button type="button" onclick="switchMainTab('scan-jimpitan')" class="text-left rounded-xl border border-amber-100 bg-white p-3 shadow-sm hover:bg-amber-50 active:scale-[.99] transition">
                             <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2"><i class="fas fa-qrcode text-base"></i></span>
-                            <span class="block text-[11px] font-extrabold text-slate-800">Scan Jimpitan</span>
-                            <span class="block text-[9px] text-slate-500 mt-0.5">Akses halaman pemindaian</span>
-                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SEGERA DIKEMBANGKAN <i class="fas fa-arrow-right ml-1"></i></span>
+                            <span class="block text-[11px] font-extrabold text-slate-800">SCAN JIMPITAN</span>
+                            <span class="block text-[9px] text-slate-500 mt-0.5">Akses Halaman Pemindaian</span>
+                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SEDANG DIKEMBANGKAN <i class="fas fa-arrow-right ml-1"></i></span>
                         </button>
                     </div>
                 </div>
@@ -743,17 +779,17 @@
 
             <!-- SECTION INVENTARIS: MODUL TERPISAH -->
             <section id="sec-inventaris" class="px-5 py-4 hidden fade-in">
-                <div class="flex justify-between items-center gap-2 mb-4">
+                <div class="flex justify-between items-center gap-2 mb-4 inventory-fixed">
                     <div class="min-w-0">
                         <h3 class="text-sm font-extrabold text-slate-800">INVENTARIS RT 03</h3>
-                        <p class="text-[10px] text-slate-500">Daftar Aset dan Barang Milik RT 03</p>
+                        <p class="text-[10px] text-slate-500">Daftar publik aset dan barang habis pakai milik RT.</p>
                     </div>
                     <button id="btn-tambah-inventaris" onclick="openModalInventaris()" class="text-[10px] font-bold px-2.5 py-2 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition shrink-0">
                         <i class="fas fa-plus mr-1"></i>Tambah
                     </button>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="grid grid-cols-3 gap-2 mb-3 inventory-fixed">
                     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
                         <p class="text-[9px] font-bold text-slate-400 uppercase">Jenis Barang</p>
                         <p id="inv-total-jenis" class="text-lg font-black text-slate-800">0</p>
@@ -768,11 +804,11 @@
                     </div>
                 </div>
 
-                <div class="relative mb-3">
+                <div class="relative mb-3 inventory-fixed">
                     <input id="search-inventaris" oninput="renderInventaris()" type="text" placeholder="Cari nama, kode, kategori, atau lokasi..." class="w-full bg-white border border-slate-200 text-xs font-semibold rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
                     <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                 </div>
-                <div class="flex gap-2 mb-3">
+                <div class="flex gap-2 mb-3 inventory-fixed">
                     <select id="filter-inventaris-jenis" onchange="renderInventaris()" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-bold text-slate-600">
                         <option value="">Semua Jenis</option>
                         <option value="ASET">Aset RT</option>
@@ -786,7 +822,7 @@
                         <option value="HABIS">Habis / Kosong</option>
                     </select>
                 </div>
-                <div id="container-list-inventaris" class="space-y-2.5">
+                <div id="container-list-inventaris" class="inventory-list-scroll space-y-2.5 pr-0.5 pb-2">
                     <div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Memuat data inventaris...</div>
                 </div>
             </section>
@@ -797,10 +833,10 @@
                     <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
                         <i class="fas fa-qrcode text-3xl"></i>
                     </div>
-                    <p class="text-[10px] font-extrabold tracking-widest text-amber-600 uppercase">Modul</p>
+                    <p class="text-[10px] font-extrabold tracking-widest text-amber-600 uppercase">PENGEMBANGAN MODUL</p>
                     <h3 class="text-base font-black text-slate-800 mt-1">SCAN JIMPITAN RT 03</h3>
-                    <p class="text-xs leading-relaxed text-slate-500 mt-2">Halaman Sedang Dikembangkan Untuk Pemindaian dan Pencatatan Jimpitan. Fitur Pemindaian UNDER CONSTRUCTION dan Halaman Ini Belum Beroperasi</p>
-                    <span class="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-[9px] font-extrabold"><i class="fas fa-clock"></i> SEGERA DIKEMBANGKAN</span>
+                    <p class="text-xs leading-relaxed text-slate-500 mt-2">Halaman ini disiapkan untuk pengembangan pemindaian dan pencatatan jimpitan. Fitur pemindaian belum diaktifkan dan halaman ini belum menyimpan transaksi.</p>
+                    <span class="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-[9px] font-extrabold"><i class="fas fa-clock"></i> SEDANG DIKEMBANGKAN</span>
                     <div class="mt-5">
                         <button type="button" onclick="kembaliDariScanJimpitan()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-sm hover:bg-slate-800 transition"><i class="fas fa-arrow-left mr-1.5"></i>Kembali</button>
                     </div>
@@ -1510,6 +1546,8 @@
             document.getElementById('inv-total-stok').textContent = totalStok;
             document.getElementById('inv-perlu-cek').textContent = perluCek;
 
+            // Pencarian dikembalikan ke perilaku awal: cari teks, filter jenis, dan filter kondisi.
+            // Kategori dan status hanya ditentukan melalui form Tambah/Edit, bukan filter pencarian.
             const query = String(document.getElementById('search-inventaris')?.value || '').trim().toLowerCase();
             const jenisFilter = String(document.getElementById('filter-inventaris-jenis')?.value || '');
             const kondisiFilter = String(document.getElementById('filter-inventaris-kondisi')?.value || '');
@@ -1531,19 +1569,31 @@
                 const conditionClass = kondisi === 'BAIK' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                     kondisi === 'PERLU_PERBAIKAN' ? 'bg-amber-50 text-amber-700 border-amber-200' :
                     kondisi === 'RUSAK' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-600 border-slate-200';
-                const conditionLabel = kondisi.replace(/_/g, ' ');
-                const kindLabel = item.jenis === 'HABIS_PAKAI' ? 'BARANG HABIS PAKAI' : 'ASET RT';
+                const conditionLabels = {BAIK:'Baik',PERLU_PERBAIKAN:'Perlu Perbaikan',RUSAK:'Rusak',HABIS:'Habis / Kosong'};
+                const conditionLabel = conditionLabels[kondisi] || kondisi.replace(/_/g, ' ');
+                const status = String(item.status || 'AKTIF').toUpperCase();
+                const statusLabels = {AKTIF:'Aktif',TIDAK_AKTIF:'Tidak Aktif',DIPINJAM:'Dipinjam',DALAM_PERBAIKAN:'Dalam Perbaikan',HILANG:'Hilang',HABIS:'Habis',LAINNYA:'Lainnya'};
+                const statusClass = status === 'AKTIF' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : status === 'DIPINJAM' ? 'bg-sky-50 text-sky-700 border-sky-200' : status === 'HILANG' || status === 'TIDAK_AKTIF' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+                const kindLabel = item.jenis === 'HABIS_PAKAI' ? 'Barang Habis Pakai' : 'Aset RT';
+                const tanggalRaw = String(item.tanggalPerolehan || '').trim();
+                const tanggalMatch = tanggalRaw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                const tanggalLabel = tanggalMatch ? `${tanggalMatch[3]}/${tanggalMatch[2]}/${tanggalMatch[1]}` : (tanggalRaw || 'Belum dicatat');
+                const keteranganLabel = String(item.keterangan || '').trim();
                 return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5">
                     <div class="flex items-start gap-3">
                         <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fas ${item.jenis === 'HABIS_PAKAI' ? 'fa-box-open' : 'fa-cubes'}"></i></div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-start justify-between gap-2"><h4 class="text-xs font-extrabold text-slate-800">${escapeHtml(item.nama || '-')}</h4><span class="text-[9px] font-mono text-slate-400">${escapeHtml(item.id || '')}</span></div>
-                            <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(item.kategori || 'Tanpa kategori')} · ${kindLabel}</p>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="text-[10px] font-extrabold text-slate-700">Stok: ${Number(item.jumlah) || 0} ${escapeHtml(item.satuan || 'unit')}</span><span class="text-[9px] px-2 py-0.5 rounded-full border ${conditionClass}">${escapeHtml(conditionLabel)}</span></div>
-                            <p class="text-[10px] text-slate-400 mt-1"><i class="fas fa-location-dot mr-1"></i>${escapeHtml(item.lokasi || 'Lokasi belum diisi')}</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">Kategori: ${escapeHtml(item.kategori || 'Tanpa kategori')} <span class="mx-1 text-slate-300">·</span> ${kindLabel}</p>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="text-[10px] font-extrabold text-slate-700">Stok: ${Number(item.jumlah) || 0} ${escapeHtml(item.satuan || 'unit')}</span><span class="text-[9px] px-2 py-0.5 rounded-full border ${conditionClass}">Kondisi: ${escapeHtml(conditionLabel)}</span><span class="text-[9px] px-2 py-0.5 rounded-full border ${statusClass}">Status: ${escapeHtml(statusLabels[status] || status.replace(/_/g,' '))}</span></div>
+                            <div class="mt-2 space-y-1 border-t border-slate-100 pt-2">
+                                <p class="text-[10px] text-slate-500"><i class="fas fa-location-dot w-4 text-slate-400"></i><span class="font-semibold">Lokasi:</span> ${escapeHtml(item.lokasi || 'Belum ditentukan')}</p>
+                                <p class="text-[10px] text-slate-500"><i class="fas fa-calendar-days w-4 text-slate-400"></i><span class="font-semibold">Tanggal perolehan:</span> ${escapeHtml(tanggalLabel)}</p>
+                                <div class="text-[10px] text-slate-500"><p><i class="fas fa-note-sticky w-4 text-slate-400"></i><span class="font-semibold">Keterangan:</span></p><p class="mt-0.5 pl-4 whitespace-pre-wrap break-words">${escapeHtml(keteranganLabel || 'Tidak ada keterangan tambahan.')}</p></div>
+                            </div>
                         </div>
                     </div>
-                    ${perms.inventaris ? `<div class="flex justify-end gap-1.5 mt-3 pt-2 border-t border-slate-100"><button onclick="openModalInventaris('${String(item.id || '').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold"><i class="fas fa-pen mr-1"></i>Edit</button><button onclick="hapusInventaris('${String(item.id || '').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold"><i class="fas fa-trash mr-1"></i>Hapus</button></div>` : ''}
+                    ${perms.inventaris ? `<div class="flex justify-end gap-1.5 mt-3 pt-2 border-t border-slate-100"><button onclick="openModalInventaris('${String(item.id || '').replace(/'/g, "\'")}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold"><i class="fas fa-pen mr-1"></i>Edit</button><button onclick="hapusInventaris('${String(item.id || '').replace(/'/g, "\'")}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold"><i class="fas fa-trash mr-1"></i>Hapus</button></div>` : ''}
                 </div>`;
             }).join('');
         }
@@ -1552,23 +1602,29 @@
             if (!authToken) { openLoginModal(); return; }
             if (!getPermissions().inventaris) { showAksesDitolak('Anda tidak memiliki akses pengelolaan inventaris.'); return; }
             const existing = itemId ? listInventaris.find(item => String(item.id) === String(itemId)) : null;
-            const item = existing || { nama:'', kategori:'Perlengkapan', jenis:'ASET', jumlah:1, satuan:'unit', kondisi:'BAIK', lokasi:'', tanggalPerolehan:'', keterangan:'' };
+            const item = existing || { nama:'', kategori:'Perlengkapan', jenis:'ASET', jumlah:1, satuan:'unit', kondisi:'BAIK', status:'AKTIF', lokasi:'', tanggalPerolehan:'', keterangan:'' };
+            const kategoriList = ['Elektronik','Meubel','Kebersihan','Keamanan','Kegiatan','Olahraga','Dokumentasi','Perlengkapan','ATK','Lainnya'];
+            const kategoriKnown = kategoriList.includes(String(item.kategori || ''));
+            const kategoriValue = kategoriKnown ? String(item.kategori || 'Perlengkapan') : 'Lainnya';
+            const kategoriCustom = kategoriKnown ? '' : String(item.kategori || '');
             Swal.fire({
                 title: existing ? 'Edit Inventaris' : 'Tambah Inventaris',
                 html: `<div class="text-left space-y-2.5 text-xs">
                     <div><label class="font-bold text-slate-600 block mb-1">Nama Barang *</label><input id="inv-nama" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.nama)}" placeholder="Nama barang"></div>
                     <div class="grid grid-cols-2 gap-2">
-                        <div><label class="font-bold text-slate-600 block mb-1">Kategori</label><input id="inv-kategori" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.kategori)}" placeholder="Elektronik / ATK"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Kategori *</label><select id="inv-kategori" class="swal2-select !m-0 !w-full !text-xs"><option value="Elektronik" ${kategoriValue==='Elektronik'?'selected':''}>Elektronik</option><option value="Meubel" ${kategoriValue==='Meubel'?'selected':''}>Meubel</option><option value="Kebersihan" ${kategoriValue==='Kebersihan'?'selected':''}>Kebersihan</option><option value="Keamanan" ${kategoriValue==='Keamanan'?'selected':''}>Keamanan</option><option value="Kegiatan" ${kategoriValue==='Kegiatan'?'selected':''}>Kegiatan</option><option value="Olahraga" ${kategoriValue==='Olahraga'?'selected':''}>Olahraga</option><option value="Dokumentasi" ${kategoriValue==='Dokumentasi'?'selected':''}>Dokumentasi</option><option value="Perlengkapan" ${kategoriValue==='Perlengkapan'?'selected':''}>Perlengkapan</option><option value="ATK" ${kategoriValue==='ATK'?'selected':''}>ATK</option><option value="Lainnya" ${kategoriValue==='Lainnya'?'selected':''}>Lainnya</option></select></div>
                         <div><label class="font-bold text-slate-600 block mb-1">Jenis</label><select id="inv-jenis" class="swal2-select !m-0 !w-full !text-xs"><option value="ASET" ${item.jenis === 'ASET' ? 'selected' : ''}>Aset RT</option><option value="HABIS_PAKAI" ${item.jenis === 'HABIS_PAKAI' ? 'selected' : ''}>Habis Pakai</option></select></div>
                     </div>
+                    <div id="inv-kategori-custom-wrap" class="${kategoriValue==='Lainnya'?'':'hidden'}"><label class="font-bold text-slate-600 block mb-1">Nama Kategori Lainnya *</label><input id="inv-kategori-custom" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(kategoriCustom)}" placeholder="Masukkan kategori"></div>
                     <div class="grid grid-cols-2 gap-2">
                         <div><label class="font-bold text-slate-600 block mb-1">Jumlah/Stok</label><input id="inv-jumlah" type="number" min="0" step="1" class="swal2-input !m-0 !w-full !text-xs" value="${Number(item.jumlah) || 0}"></div>
                         <div><label class="font-bold text-slate-600 block mb-1">Satuan</label><input id="inv-satuan" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.satuan || 'unit')}" placeholder="unit / pcs"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <div><label class="font-bold text-slate-600 block mb-1">Kondisi</label><select id="inv-kondisi" class="swal2-select !m-0 !w-full !text-xs"><option value="BAIK" ${item.kondisi === 'BAIK' ? 'selected' : ''}>Baik</option><option value="PERLU_PERBAIKAN" ${item.kondisi === 'PERLU_PERBAIKAN' ? 'selected' : ''}>Perlu Perbaikan</option><option value="RUSAK" ${item.kondisi === 'RUSAK' ? 'selected' : ''}>Rusak</option><option value="HABIS" ${item.kondisi === 'HABIS' ? 'selected' : ''}>Habis / Kosong</option></select></div>
-                        <div><label class="font-bold text-slate-600 block mb-1">Tanggal Perolehan</label><input id="inv-tanggal" type="date" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.tanggalPerolehan || '')}"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Kondisi Barang</label><select id="inv-kondisi" class="swal2-select !m-0 !w-full !text-xs"><option value="BAIK" ${item.kondisi === 'BAIK' ? 'selected' : ''}>Baik</option><option value="PERLU_PERBAIKAN" ${item.kondisi === 'PERLU_PERBAIKAN' ? 'selected' : ''}>Perlu Perbaikan</option><option value="RUSAK" ${item.kondisi === 'RUSAK' ? 'selected' : ''}>Rusak</option><option value="HABIS" ${item.kondisi === 'HABIS' ? 'selected' : ''}>Habis / Kosong</option></select></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Status Barang</label><select id="inv-status" class="swal2-select !m-0 !w-full !text-xs"><option value="AKTIF" ${(item.status || 'AKTIF') === 'AKTIF' ? 'selected' : ''}>Aktif</option><option value="TIDAK_AKTIF" ${item.status === 'TIDAK_AKTIF' ? 'selected' : ''}>Tidak Aktif</option><option value="DIPINJAM" ${item.status === 'DIPINJAM' ? 'selected' : ''}>Dipinjam</option><option value="DALAM_PERBAIKAN" ${item.status === 'DALAM_PERBAIKAN' ? 'selected' : ''}>Dalam Perbaikan</option><option value="HILANG" ${item.status === 'HILANG' ? 'selected' : ''}>Hilang</option><option value="HABIS" ${item.status === 'HABIS' ? 'selected' : ''}>Habis</option><option value="LAINNYA" ${item.status === 'LAINNYA' ? 'selected' : ''}>Lainnya</option></select></div>
                     </div>
+                    <div><label class="font-bold text-slate-600 block mb-1">Tanggal Perolehan</label><input id="inv-tanggal" type="date" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.tanggalPerolehan || '')}"></div>
                     <div><label class="font-bold text-slate-600 block mb-1">Lokasi Penyimpanan</label><input id="inv-lokasi" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.lokasi || '')}" placeholder="Balai RT / Pos Ronda"></div>
                     <div><label class="font-bold text-slate-600 block mb-1">Keterangan</label><textarea id="inv-keterangan" class="swal2-textarea !m-0 !w-full !text-xs" placeholder="Catatan tambahan">${escapeHtml(item.keterangan || '')}</textarea></div>
                 </div>`,
@@ -1578,19 +1634,27 @@
                 cancelButtonText: 'Batal',
                 confirmButtonColor: '#4f46e5',
                 customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                didOpen: () => {
+                    const categorySelect = document.getElementById('inv-kategori');
+                    const customWrap = document.getElementById('inv-kategori-custom-wrap');
+                    if (categorySelect && customWrap) categorySelect.addEventListener('change', () => customWrap.classList.toggle('hidden', categorySelect.value !== 'Lainnya'));
+                },
                 preConfirm: () => {
                     const nama = document.getElementById('inv-nama').value.trim();
                     const jumlah = Number(document.getElementById('inv-jumlah').value);
                     if (!nama) { Swal.showValidationMessage('Nama barang wajib diisi.'); return false; }
                     if (!Number.isFinite(jumlah) || jumlah < 0) { Swal.showValidationMessage('Jumlah stok harus nol atau lebih.'); return false; }
+                    const kategori = document.getElementById('inv-kategori').value === 'Lainnya' ? document.getElementById('inv-kategori-custom').value.trim() : document.getElementById('inv-kategori').value;
+                    if (!kategori) { Swal.showValidationMessage('Kategori barang wajib dipilih/diisi.'); return false; }
                     return {
                         id: existing ? existing.id : '',
                         nama,
-                        kategori: document.getElementById('inv-kategori').value.trim(),
+                        kategori: document.getElementById('inv-kategori').value === 'Lainnya' ? document.getElementById('inv-kategori-custom').value.trim() : document.getElementById('inv-kategori').value,
                         jenis: document.getElementById('inv-jenis').value,
                         jumlah,
                         satuan: document.getElementById('inv-satuan').value.trim() || 'unit',
                         kondisi: document.getElementById('inv-kondisi').value,
+                        status: document.getElementById('inv-status').value,
                         lokasi: document.getElementById('inv-lokasi').value.trim(),
                         tanggalPerolehan: document.getElementById('inv-tanggal').value,
                         keterangan: document.getElementById('inv-keterangan').value.trim()
@@ -1601,8 +1665,14 @@
                 Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
                 google.script.run.withSuccessHandler(resp => {
                     if (resp?.status !== 'success') { Swal.fire({icon:'error',title:'Gagal',text:'Data inventaris tidak berhasil disimpan.'}); return; }
+                    const savedItem = { ...result.value, id: resp.id || result.value.id || ('INV-' + Date.now()) };
+                    const existingIndex = listInventaris.findIndex(row => String(row.id) === String(savedItem.id));
+                    if (existingIndex >= 0) listInventaris[existingIndex] = savedItem;
+                    else listInventaris.unshift(savedItem);
+                    renderInventaris();
+                    // Sinkronisasi server berjalan di belakang; daftar langsung berubah tanpa reload halaman.
                     refreshDataFromServer();
-                    Swal.fire({icon:'success',title:'Tersimpan',text:'Data inventaris berhasil disimpan.',timer:1100,showConfirmButton:false});
+                    Swal.fire({icon:'success',title:'Tersimpan',text:'Data inventaris berhasil disimpan dan daftar langsung diperbarui.',timer:1100,showConfirmButton:false});
                 }).withFailureHandler(err => Swal.fire({icon:'error',title:'Gagal Menyimpan',text:err?.message || 'Data inventaris gagal disimpan.'}))
                   .saveInventoryItem(result.value, authToken);
             });
@@ -1659,7 +1729,10 @@
             if (subtabContainer) subtabContainer.classList.toggle('hidden', tab !== 'iuran');
 
             const mainContent = document.getElementById('main-content');
-            if (mainContent) mainContent.classList.toggle('layout-inner-scroll', tab === 'jimpitan' || tab === 'warga');
+            if (mainContent) {
+                mainContent.classList.toggle('layout-inner-scroll', tab === 'jimpitan' || tab === 'warga');
+                mainContent.classList.toggle('inventory-inner-scroll', tab === 'inventaris');
+            }
 
             if (tab === 'home') renderDashboard();
             else if (tab === 'kas') renderLPJ();
