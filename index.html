@@ -566,14 +566,25 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 border border-slate-200 border rounded-2xl p-2 shadow-sm mb-2">
-                    <div class="flex items-center justify-between mb-3">
-                        <div>
-                            <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Agenda & Pengumuman</h3>
-                        </div>
-                        <button id="btn-dashboard-agenda-edit" onclick="openAgendaManager()" class="hidden h-7 w-7 rounded-lg bg-slate-900 text-white hover:bg-slate-800" title="Tambah Agenda / Pengumuman"><i class="fas fa-plus text-[9px]"></i></button>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 shadow-sm mb-2">
+                    <div class="mb-3">
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">LAYANAN & INVENTARIS RT 03</h3>
+                        <p class="text-[9px] text-slate-500 mt-0.5">Akses Layanan Warga dan Informasi Perlengkapan RT</p>
                     </div>
-                    <div id="dashboard-agenda-list" class="space-y-2.5"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="switchMainTab('inventaris')" class="text-left rounded-xl border border-indigo-100 bg-white p-3 shadow-sm hover:bg-indigo-50 active:scale-[.99] transition">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2"><i class="fas fa-boxes-stacked text-base"></i></span>
+                            <span class="block text-[11px] font-extrabold text-slate-800">Inventaris RT</span>
+                            <span class="block text-[9px] text-slate-500 mt-0.5">Lihat aset & perlengkapan</span>
+                            <span class="block text-[9px] font-bold text-indigo-600 mt-2">BUKA HALAMAN <i class="fas fa-arrow-right ml-1"></i></span>
+                        </button>
+                        <button type="button" onclick="switchMainTab('scan-jimpitan')" class="text-left rounded-xl border border-amber-100 bg-white p-3 shadow-sm hover:bg-amber-50 active:scale-[.99] transition">
+                            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2"><i class="fas fa-qrcode text-base"></i></span>
+                            <span class="block text-[11px] font-extrabold text-slate-800">Scan Jimpitan</span>
+                            <span class="block text-[9px] text-slate-500 mt-0.5">Akses halaman pemindaian</span>
+                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SEGERA DIKEMBANGKAN <i class="fas fa-arrow-right ml-1"></i></span>
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -730,6 +741,72 @@
                 </div>
             </section>
 
+            <!-- SECTION INVENTARIS: MODUL TERPISAH -->
+            <section id="sec-inventaris" class="px-5 py-4 hidden fade-in">
+                <div class="flex justify-between items-center gap-2 mb-4">
+                    <div class="min-w-0">
+                        <h3 class="text-sm font-extrabold text-slate-800">INVENTARIS RT 03</h3>
+                        <p class="text-[10px] text-slate-500">Daftar Aset dan Barang Milik RT 03</p>
+                    </div>
+                    <button id="btn-tambah-inventaris" onclick="openModalInventaris()" class="text-[10px] font-bold px-2.5 py-2 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition shrink-0">
+                        <i class="fas fa-plus mr-1"></i>Tambah
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase">Jenis Barang</p>
+                        <p id="inv-total-jenis" class="text-lg font-black text-slate-800">0</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase">Total Stok</p>
+                        <p id="inv-total-stok" class="text-lg font-black text-indigo-700">0</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase">Perlu Cek</p>
+                        <p id="inv-perlu-cek" class="text-lg font-black text-amber-600">0</p>
+                    </div>
+                </div>
+
+                <div class="relative mb-3">
+                    <input id="search-inventaris" oninput="renderInventaris()" type="text" placeholder="Cari nama, kode, kategori, atau lokasi..." class="w-full bg-white border border-slate-200 text-xs font-semibold rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
+                    <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                </div>
+                <div class="flex gap-2 mb-3">
+                    <select id="filter-inventaris-jenis" onchange="renderInventaris()" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-bold text-slate-600">
+                        <option value="">Semua Jenis</option>
+                        <option value="ASET">Aset RT</option>
+                        <option value="HABIS_PAKAI">Barang Habis Pakai</option>
+                    </select>
+                    <select id="filter-inventaris-kondisi" onchange="renderInventaris()" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-bold text-slate-600">
+                        <option value="">Semua Kondisi</option>
+                        <option value="BAIK">Baik</option>
+                        <option value="PERLU_PERBAIKAN">Perlu Perbaikan</option>
+                        <option value="RUSAK">Rusak</option>
+                        <option value="HABIS">Habis / Kosong</option>
+                    </select>
+                </div>
+                <div id="container-list-inventaris" class="space-y-2.5">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Memuat data inventaris...</div>
+                </div>
+            </section>
+
+            <!-- SECTION SCAN JIMPITAN: HALAMAN PERSIAPAN MODUL -->
+            <section id="sec-scan-jimpitan" class="px-5 py-4 hidden fade-in">
+                <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                        <i class="fas fa-qrcode text-3xl"></i>
+                    </div>
+                    <p class="text-[10px] font-extrabold tracking-widest text-amber-600 uppercase">Modul</p>
+                    <h3 class="text-base font-black text-slate-800 mt-1">SCAN JIMPITAN RT 03</h3>
+                    <p class="text-xs leading-relaxed text-slate-500 mt-2">Halaman Sedang Dikembangkan Untuk Pemindaian dan Pencatatan Jimpitan. Fitur Pemindaian UNDER CONSTRUCTION dan Halaman Ini Belum Beroperasi</p>
+                    <span class="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-[9px] font-extrabold"><i class="fas fa-clock"></i> SEGERA DIKEMBANGKAN</span>
+                    <div class="mt-5">
+                        <button type="button" onclick="kembaliDariScanJimpitan()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-sm hover:bg-slate-800 transition"><i class="fas fa-arrow-left mr-1.5"></i>Kembali</button>
+                    </div>
+                </div>
+            </section>
+
             <!-- SECTION 5: DUAL MATRIKS REKAPITULASI (UTAMA & SOSIAL) -->
             <section id="sec-rekap" class="px-5 py-4 hidden fade-in">
                 <div class="flex justify-between items-center mb-4">
@@ -803,23 +880,23 @@
 
         <!-- BOTTOM NAVIGATION BAR -->
         <nav class="flex-none bg-white border-t border-slate-200 py-2 px-1 z-30 flex justify-around items-center shadow-lg">
-            <button onclick="switchMainTab('home')" id="nav-home" class="flex flex-col items-center w-1/5 text-blue-600 transition">
+            <button onclick="switchMainTab('home')" id="nav-home" class="flex flex-col items-center flex-1 text-blue-600 transition">
                 <i class="fas fa-house text-base"></i>
                 <span class="text-[9px] font-bold mt-1">HOME</span>
             </button>
-            <button onclick="switchMainTab('iuran')" id="nav-iuran" class="flex flex-col items-center w-1/5 text-slate-400 hover:text-slate-600 transition">
+            <button onclick="switchMainTab('iuran')" id="nav-iuran" class="flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition">
                 <i class="fas fa-credit-card text-base"></i>
                 <span class="text-[9px] font-bold mt-1">IURAN</span>
             </button>
-            <button onclick="switchMainTab('jimpitan')" id="nav-jimpitan" class="flex flex-col items-center w-1/5 text-slate-400 hover:text-slate-600 transition">
+            <button onclick="switchMainTab('jimpitan')" id="nav-jimpitan" class="flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition">
                 <i class="fas fa-coins text-base"></i>
                 <span class="text-[9px] font-bold mt-1">JIMPITAN</span>
             </button>
-            <button onclick="switchMainTab('kas')" id="nav-kas" class="flex flex-col items-center w-1/5 text-slate-400 hover:text-slate-600 transition">
+            <button onclick="switchMainTab('kas')" id="nav-kas" class="flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition">
                 <i class="fas fa-chart-line text-base"></i>
                 <span class="text-[9px] font-bold mt-1">KAS</span>
             </button>
-            <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center w-1/5 text-slate-400 hover:text-slate-600 transition">
+            <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition">
                 <i class="fas fa-table text-base"></i>
                 <span class="text-[9px] font-bold mt-1">MATRIKS</span>
             </button>
@@ -925,12 +1002,15 @@
         let listPemasukanLain = [];
 
         let listPengeluaran = [];
+        let listInventaris = [];
 
         const ROLES = [
             { id: 'warga', name: 'Warga', icon: 'fa-user', style: 'bg-slate-100 text-slate-600' },
             { id: 'bendahara', name: 'Bendahara', icon: 'fa-wallet', style: 'bg-blue-600 text-white' },
             { id: 'sosial', name: 'Sosial', icon: 'fa-hand-holding-heart', style: 'bg-emerald-600 text-white' },
             { id: 'keamanan', name: 'Keamanan', icon: 'fa-shield-halved', style: 'bg-amber-500 text-white' },
+            { id: 'inventaris', name: 'Inventaris', icon: 'fa-boxes-stacked', style: 'bg-indigo-600 text-white' },
+            { id: 'ketua_rt', name: 'Ketua RT', icon: 'fa-user-tie', style: 'bg-slate-800 text-white' },
             { id: 'super_admin', name: 'Developer', icon: 'fa-user-shield', style: 'bg-purple-600 text-white' }
         ];
 
@@ -938,7 +1018,6 @@
         let currentMainTab = 'home';
         let currentRoleIndex = 0;
         let authToken = sessionStorage.getItem('eiuranAuthToken') || '';
-        let listAgenda = [];
         let saldoAwalKas = { utama: 0, sosial: 0, jimpitan: 0 };
         let auditLog = [];
         let periodLocks = {};
@@ -953,6 +1032,8 @@
             bendahara: 'Bendahara',
             sosial: 'Sosial',
             keamanan: 'Keamanan',
+            inventaris: 'Inventaris',
+            ketua_rt: 'Ketua RT',
             super_admin: 'Developer'
         };
 
@@ -996,12 +1077,16 @@
 
         function applyInitialServerData(data) {
             if (!data) return;
+
+            // Semua role dapat melihat data aplikasi secara menyeluruh.
+            // Pembatasan role diterapkan pada aksi simpan/ubah/hapus melalui getPermissions()
+            // dan pemeriksaan otorisasi backend, bukan dengan mengosongkan data tampilan.
             if (Array.isArray(data.warga)) dataWarga = data.warga.map(normalizeWargaStatus);
+            if (Array.isArray(data.inventaris)) listInventaris = data.inventaris;
             if (data.mockDB) mockDB = data.mockDB;
             if (data.iuranTanggal) iuranTanggal = data.iuranTanggal;
             if (Array.isArray(data.pemasukan)) listPemasukanLain = data.pemasukan;
             if (Array.isArray(data.pengeluaran)) listPengeluaran = data.pengeluaran;
-            if (Array.isArray(data.agenda)) listAgenda = data.agenda;
             if (data.saldoAwal) saldoAwalKas = { ...saldoAwalKas, ...data.saldoAwal };
             if (Array.isArray(data.auditLog)) auditLog = data.auditLog;
             if (data.periodLocks) periodLocks = data.periodLocks;
@@ -1080,10 +1165,13 @@
                 if (typeof renderListWarga === 'function') renderListWarga();
             } else if (currentMainTab === 'rekap') {
                 if (typeof renderRekapMatrix === 'function') renderRekapMatrix();
+            } else if (currentMainTab === 'inventaris') {
+                renderInventaris();
+            } else if (currentMainTab === 'scan-jimpitan') {
+                // Halaman persiapan; belum ada proses pemindaian aktif.
             } else {
                 renderDataIuran();
             }
-            renderDashboardAgenda();
         }
 
         function setRoleFromId(roleId) {
@@ -1095,7 +1183,13 @@
             document.getElementById('label-role').textContent = role.name;
             const icon = btn.querySelector('i');
             if (icon) icon.className = `fas ${role.icon}`;
+
+            // Semua role admin masuk ke Dashboard seperti role admin lainnya.
+            // Hak akses membatasi tindakan, bukan membatasi halaman yang dapat dilihat.
+            currentMainTab = 'home';
+
             renderRoleSensitiveUI();
+            switchMainTab('home');
         }
 
         function toggleRole() {
@@ -1107,7 +1201,7 @@
             Swal.fire({
                 title: 'Sesi Admin Aktif',
                 html: `<div class="text-xs text-slate-500 mb-3">Login sebagai <strong class="text-slate-800">${escapeHtml(ROLE_LABELS[activeRole])}</strong></div>
-                       <button type="button" id="btn-open-internal-warga" class="w-full mb-2 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-bold hover:bg-slate-100 transition"><i class="fas fa-users mr-1.5"></i> Buka Direktori Warga</button>`,
+                       ${activeRole !== 'inventaris' ? '<button type="button" id="btn-open-internal-warga" class="w-full mb-2 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-bold hover:bg-slate-100 transition"><i class="fas fa-users mr-1.5"></i> Buka Direktori Warga</button>' : ''}`,
                 showDenyButton: true,
                 showCancelButton: true,
                 confirmButtonText: 'Logout',
@@ -1215,8 +1309,8 @@
                 utama: r === 'bendahara' || r === 'super_admin',
                 sosial: r === 'sosial' || r === 'super_admin',
                 jimpitan: r === 'keamanan' || r === 'super_admin',
-                warga: r === 'super_admin',
-                agenda: r === 'super_admin'
+                warga: r === 'super_admin' || r === 'ketua_rt',
+                inventaris: r === 'super_admin' || r === 'inventaris' || r === 'ketua_rt'
             };
         }
 
@@ -1231,21 +1325,30 @@
 
         function renderRoleSensitiveUI() {
             syncRealtimePeriod_();
-            const perms = getPermissions();
-            const agendaBtn = document.getElementById('btn-agenda-edit');
-            if (agendaBtn) agendaBtn.classList.toggle('hidden', !perms.agenda);
+            const roleId = ROLES[currentRoleIndex]?.id || 'warga';
+
             const periodBtn = document.getElementById('btn-period-lock');
-            if (periodBtn) periodBtn.classList.toggle('hidden', ROLES[currentRoleIndex]?.id !== 'super_admin');
+            if (periodBtn) periodBtn.classList.toggle('hidden', roleId !== 'super_admin');
             updatePeriodLockSummary();
-            const dashAgendaBtn = document.getElementById('btn-dashboard-agenda-edit');
-            if (dashAgendaBtn) dashAgendaBtn.classList.toggle('hidden', !perms.agenda);
-            if (currentMainTab === 'home') renderDashboard();
+
+            // Semua admin dapat melihat seluruh modul aplikasi.
+            // Role Inventaris dan Ketua RT dapat membuka Direktori Warga; izin kelolanya tetap terpisah.
+            ['home','iuran','jimpitan','kas','rekap'].forEach(id => {
+                const nav = document.getElementById('nav-' + id);
+                if (nav) nav.classList.remove('hidden');
+            });
+            // Direktori Warga tidak ditampilkan di navbar. Admin membukanya dari popup "Sesi Admin Aktif".
+
+            const kasSubtabs = document.getElementById('subtab-kas-container');
+            if (kasSubtabs) kasSubtabs.classList.toggle('hidden', currentMainTab !== 'iuran');
+
+            if (currentMainTab === 'inventaris') renderInventaris();
+            else if (currentMainTab === 'home') renderDashboard();
             else if (currentMainTab === 'iuran') renderDataIuran();
             else if (currentMainTab === 'jimpitan' && typeof renderJimpitan === 'function') renderJimpitan();
             else if (currentMainTab === 'kas' && typeof renderLPJ === 'function') renderLPJ();
             else if (currentMainTab === 'warga' && typeof renderListWarga === 'function') renderListWarga();
             else if (currentMainTab === 'rekap' && typeof renderRekapMatrix === 'function') renderRekapMatrix();
-            renderDashboardAgenda();
         }
 
         function openLoginModal() {
@@ -1259,6 +1362,8 @@
                                 <option value="bendahara">Bendahara</option>
                                 <option value="sosial">Sosial</option>
                                 <option value="keamanan">Keamanan</option>
+                                <option value="inventaris">Inventaris</option>
+                                <option value="ketua_rt">Ketua RT</option>
                             </select>
                         </div>
                         <div>
@@ -1391,15 +1496,146 @@
             Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: msg || 'Role Anda tidak memiliki wewenang untuk aksi ini.', customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2 bg-slate-800' } });
         }
 
+        function renderInventaris() {
+            const container = document.getElementById('container-list-inventaris');
+            if (!container) return;
+            const perms = getPermissions();
+            const addButton = document.getElementById('btn-tambah-inventaris');
+            if (addButton) addButton.classList.toggle('hidden', !perms.inventaris);
+
+            const rows = Array.isArray(listInventaris) ? listInventaris : [];
+            const totalStok = rows.reduce((sum, item) => sum + (Number(item.jumlah) || 0), 0);
+            const perluCek = rows.filter(item => ['PERLU_PERBAIKAN','RUSAK','HABIS'].includes(String(item.kondisi || '').toUpperCase())).length;
+            document.getElementById('inv-total-jenis').textContent = rows.length;
+            document.getElementById('inv-total-stok').textContent = totalStok;
+            document.getElementById('inv-perlu-cek').textContent = perluCek;
+
+            const query = String(document.getElementById('search-inventaris')?.value || '').trim().toLowerCase();
+            const jenisFilter = String(document.getElementById('filter-inventaris-jenis')?.value || '');
+            const kondisiFilter = String(document.getElementById('filter-inventaris-kondisi')?.value || '');
+            const filtered = rows.filter(item => {
+                const haystack = [item.id, item.nama, item.kategori, item.lokasi].join(' ').toLowerCase();
+                return (!query || haystack.includes(query)) &&
+                    (!jenisFilter || String(item.jenis || '') === jenisFilter) &&
+                    (!kondisiFilter || String(item.kondisi || '') === kondisiFilter);
+            });
+
+            if (!filtered.length) {
+                const emptyHint = perms.inventaris ? 'Tambahkan aset RT atau barang habis pakai melalui tombol Tambah.' : 'Data inventaris belum tersedia.';
+                container.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center"><i class="fas fa-box-open text-2xl text-slate-300 mb-2"></i><p class="text-xs font-bold text-slate-500">Belum ada barang yang cocok.</p><p class="text-[10px] text-slate-400 mt-1">${emptyHint}</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const kondisi = String(item.kondisi || 'BAIK').toUpperCase();
+                const conditionClass = kondisi === 'BAIK' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                    kondisi === 'PERLU_PERBAIKAN' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                    kondisi === 'RUSAK' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+                const conditionLabel = kondisi.replace(/_/g, ' ');
+                const kindLabel = item.jenis === 'HABIS_PAKAI' ? 'BARANG HABIS PAKAI' : 'ASET RT';
+                return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fas ${item.jenis === 'HABIS_PAKAI' ? 'fa-box-open' : 'fa-cubes'}"></i></div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-start justify-between gap-2"><h4 class="text-xs font-extrabold text-slate-800">${escapeHtml(item.nama || '-')}</h4><span class="text-[9px] font-mono text-slate-400">${escapeHtml(item.id || '')}</span></div>
+                            <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(item.kategori || 'Tanpa kategori')} · ${kindLabel}</p>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="text-[10px] font-extrabold text-slate-700">Stok: ${Number(item.jumlah) || 0} ${escapeHtml(item.satuan || 'unit')}</span><span class="text-[9px] px-2 py-0.5 rounded-full border ${conditionClass}">${escapeHtml(conditionLabel)}</span></div>
+                            <p class="text-[10px] text-slate-400 mt-1"><i class="fas fa-location-dot mr-1"></i>${escapeHtml(item.lokasi || 'Lokasi belum diisi')}</p>
+                        </div>
+                    </div>
+                    ${perms.inventaris ? `<div class="flex justify-end gap-1.5 mt-3 pt-2 border-t border-slate-100"><button onclick="openModalInventaris('${String(item.id || '').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold"><i class="fas fa-pen mr-1"></i>Edit</button><button onclick="hapusInventaris('${String(item.id || '').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold"><i class="fas fa-trash mr-1"></i>Hapus</button></div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function openModalInventaris(itemId) {
+            if (!authToken) { openLoginModal(); return; }
+            if (!getPermissions().inventaris) { showAksesDitolak('Anda tidak memiliki akses pengelolaan inventaris.'); return; }
+            const existing = itemId ? listInventaris.find(item => String(item.id) === String(itemId)) : null;
+            const item = existing || { nama:'', kategori:'Perlengkapan', jenis:'ASET', jumlah:1, satuan:'unit', kondisi:'BAIK', lokasi:'', tanggalPerolehan:'', keterangan:'' };
+            Swal.fire({
+                title: existing ? 'Edit Inventaris' : 'Tambah Inventaris',
+                html: `<div class="text-left space-y-2.5 text-xs">
+                    <div><label class="font-bold text-slate-600 block mb-1">Nama Barang *</label><input id="inv-nama" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.nama)}" placeholder="Nama barang"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="font-bold text-slate-600 block mb-1">Kategori</label><input id="inv-kategori" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.kategori)}" placeholder="Elektronik / ATK"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Jenis</label><select id="inv-jenis" class="swal2-select !m-0 !w-full !text-xs"><option value="ASET" ${item.jenis === 'ASET' ? 'selected' : ''}>Aset RT</option><option value="HABIS_PAKAI" ${item.jenis === 'HABIS_PAKAI' ? 'selected' : ''}>Habis Pakai</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="font-bold text-slate-600 block mb-1">Jumlah/Stok</label><input id="inv-jumlah" type="number" min="0" step="1" class="swal2-input !m-0 !w-full !text-xs" value="${Number(item.jumlah) || 0}"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Satuan</label><input id="inv-satuan" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.satuan || 'unit')}" placeholder="unit / pcs"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="font-bold text-slate-600 block mb-1">Kondisi</label><select id="inv-kondisi" class="swal2-select !m-0 !w-full !text-xs"><option value="BAIK" ${item.kondisi === 'BAIK' ? 'selected' : ''}>Baik</option><option value="PERLU_PERBAIKAN" ${item.kondisi === 'PERLU_PERBAIKAN' ? 'selected' : ''}>Perlu Perbaikan</option><option value="RUSAK" ${item.kondisi === 'RUSAK' ? 'selected' : ''}>Rusak</option><option value="HABIS" ${item.kondisi === 'HABIS' ? 'selected' : ''}>Habis / Kosong</option></select></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Tanggal Perolehan</label><input id="inv-tanggal" type="date" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.tanggalPerolehan || '')}"></div>
+                    </div>
+                    <div><label class="font-bold text-slate-600 block mb-1">Lokasi Penyimpanan</label><input id="inv-lokasi" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.lokasi || '')}" placeholder="Balai RT / Pos Ronda"></div>
+                    <div><label class="font-bold text-slate-600 block mb-1">Keterangan</label><textarea id="inv-keterangan" class="swal2-textarea !m-0 !w-full !text-xs" placeholder="Catatan tambahan">${escapeHtml(item.keterangan || '')}</textarea></div>
+                </div>`,
+                width: '95%',
+                showCancelButton: true,
+                confirmButtonText: existing ? 'Simpan Perubahan' : 'Simpan Barang',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#4f46e5',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                preConfirm: () => {
+                    const nama = document.getElementById('inv-nama').value.trim();
+                    const jumlah = Number(document.getElementById('inv-jumlah').value);
+                    if (!nama) { Swal.showValidationMessage('Nama barang wajib diisi.'); return false; }
+                    if (!Number.isFinite(jumlah) || jumlah < 0) { Swal.showValidationMessage('Jumlah stok harus nol atau lebih.'); return false; }
+                    return {
+                        id: existing ? existing.id : '',
+                        nama,
+                        kategori: document.getElementById('inv-kategori').value.trim(),
+                        jenis: document.getElementById('inv-jenis').value,
+                        jumlah,
+                        satuan: document.getElementById('inv-satuan').value.trim() || 'unit',
+                        kondisi: document.getElementById('inv-kondisi').value,
+                        lokasi: document.getElementById('inv-lokasi').value.trim(),
+                        tanggalPerolehan: document.getElementById('inv-tanggal').value,
+                        keterangan: document.getElementById('inv-keterangan').value.trim()
+                    };
+                }
+            }).then(result => {
+                if (!result.isConfirmed) return;
+                Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+                google.script.run.withSuccessHandler(resp => {
+                    if (resp?.status !== 'success') { Swal.fire({icon:'error',title:'Gagal',text:'Data inventaris tidak berhasil disimpan.'}); return; }
+                    refreshDataFromServer();
+                    Swal.fire({icon:'success',title:'Tersimpan',text:'Data inventaris berhasil disimpan.',timer:1100,showConfirmButton:false});
+                }).withFailureHandler(err => Swal.fire({icon:'error',title:'Gagal Menyimpan',text:err?.message || 'Data inventaris gagal disimpan.'}))
+                  .saveInventoryItem(result.value, authToken);
+            });
+        }
+
+        function hapusInventaris(itemId) {
+            if (!authToken || !getPermissions().inventaris) { showAksesDitolak('Anda tidak memiliki akses pengelolaan inventaris.'); return; }
+            const item = listInventaris.find(row => String(row.id) === String(itemId));
+            if (!item) return;
+            Swal.fire({ title:'Hapus Barang?', text:`${item.nama} akan dihapus dari daftar inventaris.`, icon:'warning', showCancelButton:true, confirmButtonText:'Ya, Hapus', cancelButtonText:'Batal', confirmButtonColor:'#e11d48', customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'} }).then(result => {
+                if (!result.isConfirmed) return;
+                Swal.fire({title:'Menghapus...',allowOutsideClick:false,didOpen:() => Swal.showLoading()});
+                google.script.run.withSuccessHandler(resp => {
+                    if (resp?.status !== 'success') { Swal.fire({icon:'warning',title:'Tidak ditemukan',text:'Data barang tidak ditemukan.'}); return; }
+                    listInventaris = listInventaris.filter(row => String(row.id) !== String(itemId));
+                    renderInventaris();
+                    Swal.fire({icon:'success',title:'Dihapus',timer:1000,showConfirmButton:false});
+                }).withFailureHandler(err => Swal.fire({icon:'error',title:'Gagal Menghapus',text:err?.message || 'Barang gagal dihapus.'})).deleteInventoryItem(itemId, authToken);
+            });
+        }
+
         function switchMainTab(tab) {
             syncRealtimePeriod_();
             currentMainTab = tab;
-            const sections = ['home', 'iuran', 'jimpitan', 'kas', 'warga', 'rekap'];
+            const sections = ['home', 'iuran', 'jimpitan', 'kas', 'warga', 'rekap', 'inventaris', 'scan-jimpitan'];
             sections.forEach(s => {
                 const sec = document.getElementById(`sec-${s}`);
                 if (sec) sec.classList.add('hidden');
                 const nav = document.getElementById(`nav-${s}`);
-                if (nav) nav.className = "flex flex-col items-center w-1/5 text-slate-400 hover:text-slate-600 transition";
+                if (nav) {
+                    const keepHidden = nav.classList.contains('hidden');
+                    nav.className = "flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition" + (keepHidden ? " hidden" : "");
+                }
             });
 
             const targetSection = document.getElementById(`sec-${tab}`);
@@ -1410,17 +1646,18 @@
             if(tab === 'jimpitan') color = 'text-amber-500';
             else if(tab === 'kas' || tab === 'rekap') color = 'text-emerald-600';
             else if(tab === 'warga') color = 'text-slate-700';
+            else if(tab === 'inventaris') color = 'text-indigo-600';
+            else if(tab === 'scan-jimpitan') color = 'text-amber-600';
 
             const activeNav = document.getElementById(`nav-${tab}`);
-            if (activeNav) activeNav.className = `flex flex-col items-center w-1/5 ${color} transition font-extrabold`;
-
-            const subtabContainer = document.getElementById('subtab-kas-container');
-            if (subtabContainer) {
-                if (tab === 'iuran') subtabContainer.classList.remove('hidden');
-                else subtabContainer.classList.add('hidden');
+            if (activeNav) {
+                const keepHidden = activeNav.classList.contains('hidden');
+                activeNav.className = `flex flex-col items-center flex-1 ${color} transition font-extrabold` + (keepHidden ? ' hidden' : '');
             }
 
-            // Jimpitan dan Direktori memakai scroll internal pada daftar di HP.
+            const subtabContainer = document.getElementById('subtab-kas-container');
+            if (subtabContainer) subtabContainer.classList.toggle('hidden', tab !== 'iuran');
+
             const mainContent = document.getElementById('main-content');
             if (mainContent) mainContent.classList.toggle('layout-inner-scroll', tab === 'jimpitan' || tab === 'warga');
 
@@ -1430,6 +1667,12 @@
             else if (tab === 'rekap') renderRekapMatrix();
             else if (tab === 'jimpitan') renderJimpitan();
             else if (tab === 'iuran') renderDataIuran();
+            else if (tab === 'inventaris') renderInventaris();
+            else if (tab === 'scan-jimpitan') { /* Halaman persiapan; belum ada proses pemindaian aktif. */ }
+        }
+
+        function kembaliDariScanJimpitan() {
+            switchMainTab('home');
         }
 
         function switchKas(kas) {
@@ -3714,7 +3957,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             if (!authToken) { openLoginModal(); return; }
             const perms = getPermissions();
             if (!perms.warga) {
-                showAksesDitolak('Hanya Developer yang dapat mengedit data warga.');
+                showAksesDitolak('Hanya Developer dan Ketua RT yang dapat mengedit data warga.');
                 return;
             }
 
@@ -3793,7 +4036,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             if (!authToken) { openLoginModal(); return; }
             const perms = getPermissions();
             if (!perms.warga) {
-                showAksesDitolak('Hanya Developer yang dapat menghapus data warga.');
+                showAksesDitolak('Hanya Developer dan Ketua RT yang dapat menghapus data warga.');
                 return;
             }
             Swal.fire({
@@ -3872,111 +4115,6 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             if (sosialCount) sosialCount.textContent = `${sosial.paid}/${totalWarga} warga`;
             if (sosialStatus) sosialStatus.textContent = `${sosialPercent}% sudah membayar`;
 
-            const perms = getPermissions();
-            const btn = document.getElementById('btn-dashboard-agenda-edit');
-            if (btn) btn.classList.toggle('hidden', !perms.agenda);
-            renderDashboardAgenda();
-        }
-
-        function renderDashboardAgenda() {
-            const container = document.getElementById('dashboard-agenda-list');
-            if (!container) return;
-            if (!Array.isArray(listAgenda) || !listAgenda.length) {
-                container.innerHTML = '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center"><i class="fas fa-bullhorn text-slate-300 text-lg"></i><p class="text-[10px] text-slate-400 mt-1">Belum ada agenda atau pengumuman.</p></div>';
-                return;
-            }
-            const perms = getPermissions();
-            const iconMap = { AGENDA: 'fa-calendar-check', PENGUMUMAN: 'fa-bullhorn' };
-            const colorMap = { AGENDA: 'text-emerald-600', PENGUMUMAN: 'text-blue-600' };
-            container.innerHTML = listAgenda.slice(0, 5).map(item => {
-                const tipe = String(item.tipe || 'AGENDA').toUpperCase();
-                const actions = perms.agenda ? `<div class="flex items-center gap-1 shrink-0"><button onclick="openAgendaManager('${String(item.id || '').replace(/'/g, "\\'")}')" class="h-6 w-6 rounded-md bg-slate-50 text-slate-500 border border-slate-200" title="Edit"><i class="fas fa-pen text-[8px]"></i></button><button onclick="hapusAgenda('${String(item.id || '').replace(/'/g, "\\'")}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-500 border border-rose-100" title="Hapus"><i class="fas fa-trash text-[8px]"></i></button></div>` : '';
-                const date = item.tanggal ? String(item.tanggal) : '';
-                return `<div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 shadow-sm"><div class="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0"><i class="fas ${iconMap[tipe] || iconMap.AGENDA} ${colorMap[tipe] || colorMap.AGENDA} text-[10px]"></i></div><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5 flex-wrap"><strong class="text-[10px] text-amber-600 font-extrabold">${escapeHtml(item.judul)}</strong><span class="text-[8px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-800 text-slate-50 font-bold">${escapeHtml(tipe)}</span></div><p class="text-[10px] text-slate-900 font-semibold mt-0.5 line-clamp-2">${escapeHtml(item.isi)}</p>${date ? `<p class="text-[8px] text-slate-400 mt-1"><i class="far fa-calendar mr-1"></i>${escapeHtml(date)}</p>` : ''}</div>${actions}</div>`;
-            }).join('');
-        }
-
-        // --- AGENDA & PAPAN PENGUMUMAN RT ---
-        function hapusAgenda(id) {
-            const perms = getPermissions();
-            if (!perms.agenda || !authToken) { openLoginModal(); return; }
-            const item = listAgenda.find(x => String(x.id) === String(id));
-            if (!item) return;
-            Swal.fire({
-                icon: 'warning',
-                title: 'Hapus Agenda / Pengumuman?',
-                text: item.judul,
-                showCancelButton: true,
-                confirmButtonText: 'Ya, Hapus',
-                cancelButtonText: 'Batal',
-                confirmButtonColor: '#e11d48',
-                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' }
-            }).then(res => {
-                if (!res.isConfirmed) return;
-                Swal.fire({ title:'Menghapus...', allowOutsideClick:false, didOpen:()=>Swal.showLoading() });
-                google.script.run
-                    .withSuccessHandler(resp => {
-                        if (resp?.status !== 'success') {
-                            Swal.fire({ icon:'warning', title:'Tidak Ditemukan', text:'Agenda tidak ditemukan di Google Sheets.' });
-                            return;
-                        }
-                        listAgenda = listAgenda.filter(x => String(x.id) !== String(id));
-                        renderDashboardAgenda();
-                        Swal.fire({ icon:'success', title:'Dihapus', timer:1000, showConfirmButton:false });
-                    })
-                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menghapus', text:err?.message || 'Agenda gagal dihapus.' }))
-                    .deleteAgenda(id, authToken);
-            });
-        }
-
-        function openAgendaManager(editId) {
-            const perms = getPermissions();
-            if (!perms.agenda || !authToken) { openLoginModal(); return; }
-            const item = listAgenda.find(x => String(x.id) === String(editId)) || { id:'', tipe:'AGENDA', judul:'', tanggal:'', isi:'' };
-            Swal.fire({
-                title: item.id ? 'Edit Agenda / Pengumuman' : 'Tambah Agenda / Pengumuman',
-                html: `<div class="text-left space-y-2.5 text-xs mt-2">
-                    <div><label class="font-bold text-slate-600 block mb-1">Jenis</label><select id="ag-tipe" class="w-full border p-2 rounded-xl font-bold bg-white"><option value="AGENDA" ${item.tipe==='AGENDA'?'selected':''}>Agenda</option><option value="PENGUMUMAN" ${item.tipe==='PENGUMUMAN'?'selected':''}>Papan Pengumuman</option></select></div>
-                    <div><label class="font-bold text-slate-600 block mb-1">Judul</label><input id="ag-judul" value="${escapeHtml(item.judul)}" class="w-full border p-2 rounded-xl font-semibold" placeholder="Contoh: Kerja Bakti RT"></div>
-                    <div><label class="font-bold text-slate-600 block mb-1">Isi / Keterangan</label><textarea id="ag-isi" rows="3" class="w-full border p-2 rounded-xl font-semibold resize-none" placeholder="Tulis informasi yang akan dibaca warga...">${escapeHtml(item.isi || '')}</textarea></div>
-                </div>`,
-                showDenyButton: !!item.id,
-                showCancelButton: true,
-                confirmButtonText: item.id ? 'Simpan Perubahan' : 'Simpan',
-                denyButtonText: 'Hapus',
-                cancelButtonText: 'Batal',
-                confirmButtonColor: '#2563eb',
-                denyButtonColor: '#e11d48',
-                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', denyButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
-                preConfirm: () => {
-                    const payload = {
-                        id: item.id,
-                        tipe: document.getElementById('ag-tipe').value,
-                        judul: document.getElementById('ag-judul').value.trim(),
-                        tanggal: '',
-                        isi: document.getElementById('ag-isi').value.trim()
-                    };
-                    if (!payload.judul || !payload.isi) { Swal.showValidationMessage('Judul dan isi wajib diisi.'); return false; }
-                    return payload;
-                }
-            }).then(res => {
-                if (res.isDismissed) return;
-                if (res.isDenied && item.id) {
-                    Swal.fire({ title:'Hapus pengumuman?', text:'Data akan dihapus dari Google Sheets.', icon:'warning', showCancelButton:true, confirmButtonColor:'#e11d48', confirmButtonText:'Ya, Hapus', cancelButtonText:'Batal' }).then(del => {
-                        if (!del.isConfirmed) return;
-                        google.script.run.withSuccessHandler(() => { listAgenda = listAgenda.filter(x => String(x.id)!==String(item.id)); renderDashboardAgenda(); Swal.fire({icon:'success',title:'Dihapus',timer:1000,showConfirmButton:false}); }).withFailureHandler(err => Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Tidak dapat menghapus agenda.'})).deleteAgenda(item.id, authToken);
-                    });
-                    return;
-                }
-                if (!res.isConfirmed) return;
-                google.script.run.withSuccessHandler(resp => {
-                    const saved = {...res.value, id: resp.id};
-                    const idx = listAgenda.findIndex(x => String(x.id)===String(resp.id));
-                    if (idx >= 0) listAgenda[idx] = {...listAgenda[idx], ...saved}; else listAgenda.unshift(saved);
-                    renderDashboardAgenda();
-                    Swal.fire({ icon:'success', title: item.id ? 'Berhasil Diubah' : 'Berhasil Ditambahkan', timer:1100, showConfirmButton:false });
-                }).withFailureHandler(err => Swal.fire({icon:'error',title:'Gagal Menyimpan',text:err?.message||'Agenda gagal disimpan.'})).saveAgenda(res.value, authToken);
-            });
         }
 
         function renderRekapMatrix() {
