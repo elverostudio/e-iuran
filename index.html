@@ -16,6 +16,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <!-- Google Font Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- QR scanner + QR generator untuk modul Jimpitan -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
         body {
@@ -618,7 +621,7 @@
                             <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2"><i class="fas fa-qrcode text-base"></i></span>
                             <span class="block text-[11px] font-extrabold text-slate-800">SCAN JIMPITAN</span>
                             <span class="block text-[9px] text-slate-500 mt-0.5">Akses Halaman Pemindaian</span>
-                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SEDANG DIKEMBANGKAN <i class="fas fa-arrow-right ml-1"></i></span>
+                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SCAN & CATAT SETORAN <i class="fas fa-arrow-right ml-1"></i></span>
                         </button>
                     </div>
                 </div>
@@ -730,6 +733,93 @@
                     </div>
                 </div>
 
+                <!-- LAPORAN JIMPITAN HARIAN -->
+                <div class="bg-white border border-amber-200 rounded-2xl p-3 shadow-sm mb-4">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <p class="text-[9px] font-extrabold tracking-wider text-amber-700 uppercase">Rekap Harian</p>
+                            <h3 class="text-sm font-black text-slate-900">JIMPITAN HARI INI</h3>
+                            <p id="jimpitan-today-date" class="text-[9px] text-slate-500 mt-0.5">-</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-calendar-day"></i></span>
+                    </div>
+                    <p id="jimpitan-today-total" class="text-2xl font-black text-amber-700">Rp 0</p>
+                    <p class="text-[9px] text-slate-500 mb-3">TOTAL PEMASUKAN</p>
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
+                            <p class="text-[8px] font-bold text-emerald-700 uppercase">Scan QR</p>
+                            <p id="jimpitan-today-scan" class="text-[11px] font-black text-emerald-800 mt-1">Rp 0</p>
+                            <p id="jimpitan-today-scan-count" class="text-[8px] text-emerald-700 mt-0.5">0 titik</p>
+                        </div>
+                        <div class="rounded-xl bg-blue-50 border border-blue-100 p-2">
+                            <p class="text-[8px] font-bold text-blue-700 uppercase">Manual Harian</p>
+                            <p id="jimpitan-today-manual" class="text-[11px] font-black text-blue-800 mt-1">Rp 0</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2">
+                            <p class="text-[8px] font-bold text-slate-600 uppercase">Lainnya</p>
+                            <p id="jimpitan-today-other" class="text-[11px] font-black text-slate-800 mt-1">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-[9px] font-extrabold text-slate-700 uppercase"><i class="fas fa-users text-amber-500 mr-1"></i> Petugas Hari Ini</p>
+                            <span id="jimpitan-today-officer-count" class="text-[8px] font-bold text-slate-400">0 orang</span>
+                        </div>
+                        <div id="jimpitan-today-officers" class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] text-slate-400">Nama petugas belum dicatat.</span>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button id="btn-jimpitan-daily-report" type="button" onclick="openJimpitanDailyReportModal()" class="hidden w-full py-2.5 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold shadow-sm"><i class="fas fa-clipboard-list mr-1"></i> INPUT PETUGAS & PEMASUKAN MANUAL HARIAN</button>
+                    </div>
+                </div>
+
+                <!-- KARTU LAPORAN BULANAN -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm mb-4">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <p class="text-[9px] font-extrabold tracking-wider text-slate-500 uppercase">Laporan Periode</p>
+                            <h3 id="jimpitan-month-title" class="text-sm font-black text-slate-900">Kartu Jimpitan Bulanan</h3>
+                            <p class="text-[9px] text-slate-500 mt-0.5">RINGKASAN SELURUH PEMASUKAN KAS JIMPITAN</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fas fa-calendar-alt"></i></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div>
+                            <label for="jimpitan-month-filter" class="block text-[8px] font-bold text-slate-500 mb-1">BULAN</label>
+                            <select id="jimpitan-month-filter" onchange="renderJimpitanMonthlyCard_()" class="w-full rounded-lg border border-slate-200 px-2 py-2 text-[10px] font-bold"></select>
+                        </div>
+                        <div>
+                            <label for="jimpitan-year-filter" class="block text-[8px] font-bold text-slate-500 mb-1">TAHUN</label>
+                            <select id="jimpitan-year-filter" onchange="renderJimpitanMonthlyCard_()" class="w-full rounded-lg border border-slate-200 px-2 py-2 text-[10px] font-bold"></select>
+                        </div>
+                    </div>
+                    <p id="jimpitan-month-total" class="text-2xl font-black text-slate-900">Rp 0</p>
+                    <p class="text-[9px] text-slate-500 mb-3">TOTAL PEMASUKAN</p>
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2.5">
+                            <p class="text-[8px] font-bold text-emerald-700 uppercase">Hasil Scan</p>
+                            <p id="jimpitan-month-scan" class="text-xs font-black text-emerald-800 mt-1">Rp 0</p>
+                        </div>
+                        <div class="rounded-xl bg-blue-50 border border-blue-100 p-2.5">
+                            <p class="text-[8px] font-bold text-blue-700 uppercase">Manual Harian</p>
+                            <p id="jimpitan-month-manual" class="text-xs font-black text-blue-800 mt-1">Rp 0</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                            <p class="text-[8px] font-bold text-slate-600 uppercase">Pemasukan Lain</p>
+                            <p id="jimpitan-month-other" class="text-xs font-black text-slate-800 mt-1">Rp 0</p>
+                        </div>
+                        <div class="rounded-xl bg-rose-50 border border-rose-100 p-2.5">
+                            <p class="text-[8px] font-bold text-rose-700 uppercase">Pengeluaran</p>
+                            <p id="jimpitan-month-expense" class="text-xs font-black text-rose-800 mt-1">Rp 0</p>
+                        </div>
+                        <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5 col-span-2">
+                            <p class="text-[8px] font-bold text-amber-700 uppercase">Selisih Pemasukan - Pengeluaran</p>
+                            <p id="jimpitan-month-net" class="text-base font-black text-amber-900 mt-1">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+
                 <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-3 px-1"><i class="fas fa-list text-amber-500 mr-1.5"></i> Log Transaksi Kas Jimpitan</h3>
                 <div id="list-jimpitan" class="jimpitan-scroll space-y-2.5">
                     <!-- Dynamic Jimpitan Items -->
@@ -827,18 +917,102 @@
                 </div>
             </section>
 
-            <!-- SECTION SCAN JIMPITAN: HALAMAN PERSIAPAN MODUL -->
-            <section id="sec-scan-jimpitan" class="px-5 py-4 hidden fade-in">
-                <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
-                        <i class="fas fa-qrcode text-3xl"></i>
+            <!-- SECTION SCAN JIMPITAN: MASTER TITIK + PEMINDAIAN QR -->
+            <section id="sec-scan-jimpitan" class="px-4 py-4 hidden fade-in space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[9px] font-extrabold tracking-widest text-amber-600 uppercase">PETUGAS JIMPITAN RT03</p>
+                        <h3 class="text-base font-black text-slate-900">SCAN JIMPITAN</h3>
+                        <p class="text-[10px] text-slate-500">Auto-Sync | Auto-Bookkeeping</p>
                     </div>
-                    <p class="text-[10px] font-extrabold tracking-widest text-amber-600 uppercase">PENGEMBANGAN MODUL</p>
-                    <h3 class="text-base font-black text-slate-800 mt-1">SCAN JIMPITAN RT 03</h3>
-                    <p class="text-xs leading-relaxed text-slate-500 mt-2">Halaman ini disiapkan untuk pengembangan pemindaian dan pencatatan jimpitan. Fitur pemindaian belum diaktifkan dan halaman ini belum menyimpan transaksi.</p>
-                    <span class="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-[9px] font-extrabold"><i class="fas fa-clock"></i> SEDANG DIKEMBANGKAN</span>
-                    <div class="mt-5">
-                        <button type="button" onclick="kembaliDariScanJimpitan()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-sm hover:bg-slate-800 transition"><i class="fas fa-arrow-left mr-1.5"></i>Kembali</button>
+                    <button id="btn-back-scan-jimpitan" type="button" onclick="kembaliDariScanJimpitan()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold"><i class="fas fa-arrow-left mr-1"></i>KEMBALI</button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5 min-w-0">
+                        <p class="text-[8px] font-extrabold text-amber-700 uppercase">Titik Aktif</p>
+                        <p id="scan-jimpitan-stat-active" class="text-xl font-black text-amber-950 mt-1">0</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5 min-w-0">
+                        <p class="text-[8px] font-extrabold text-emerald-700 uppercase">Discan Hari Ini</p>
+                        <p id="scan-jimpitan-stat-scanned" class="text-xl font-black text-emerald-950 mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 min-w-0">
+                        <p class="text-[8px] font-extrabold text-slate-500 uppercase">Belum Discan</p>
+                        <p id="scan-jimpitan-stat-pending" class="text-xl font-black text-slate-900 mt-1">0</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-amber-100 rounded-2xl p-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <p class="text-[9px] font-extrabold text-amber-700 uppercase">Pemindaian QR Code</p>
+                            <p class="text-xs font-bold text-slate-800">ARAHKAN KAMERA KE QR CODE JIMPITAN</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-camera text-base"></i></span>
+                    </div>
+                    <div id="jimpitan-reader" class="overflow-hidden rounded-xl bg-slate-950 min-h-[90px]"></div>
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                        <button id="btn-start-jimpitan-camera" type="button" onclick="startJimpitanScanner()" class="py-2.5 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold"><i class="fas fa-camera mr-1"></i>AKTIFKAN KAMERA</button>
+                        <button id="btn-stop-jimpitan-camera" type="button" onclick="stopJimpitanScanner()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold" disabled><i class="fas fa-stop mr-1"></i>MATIKAN KAMERA</button>
+                    </div>
+                    <p id="jimpitan-camera-status" class="text-[9px] text-slate-500 mt-2">Kamera hanya aktif setelah diizinkan oleh pengguna. Halaman perlu dibuka melalui HTTPS.</p>
+                    <div class="border-t border-slate-100 mt-3 pt-3">
+                        <label for="jimpitan-qr-manual" class="block text-[9px] font-extrabold text-slate-600 mb-1">INPUT KODE / QR MANUAL</label>
+                        <div class="flex gap-2">
+                            <input id="jimpitan-qr-manual" type="text" autocomplete="off" autocapitalize="characters" placeholder="Contoh: JP-0001 atau tempel teks QR lengkap" class="min-w-0 flex-1 border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-medium">
+                            <button type="button" onclick="identifyJimpitanQr(document.getElementById('jimpitan-qr-manual').value)" class="px-3 py-2 bg-slate-800 text-white rounded-xl text-[10px] font-bold">Periksa</button>
+                        </div>
+                        <p class="text-[9px] text-slate-500 mt-1">Masukkan kode yang tercetak pada QR resmi.</p>
+                    </div>
+                </div>
+
+                <div id="jimpitan-scan-result" class="hidden bg-white border border-emerald-200 rounded-2xl p-3 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Titik Jimpitan Teridentifikasi</p>
+                            <h4 id="jimpitan-scan-name" class="text-sm font-black text-slate-900 mt-1">-</h4>
+                            <p id="jimpitan-scan-location" class="text-[10px] text-slate-500 mt-0.5">-</p>
+                        </div>
+                        <span id="jimpitan-scan-code" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[9px] font-black">JP-0000</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="jimpitan-scan-date" class="block text-[9px] font-bold text-slate-600 mb-1">Tanggal Setor</label>
+                            <input id="jimpitan-scan-date" type="date" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
+                        </div>
+                        <div>
+                            <label for="jimpitan-scan-amount" class="block text-[9px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+                            <input id="jimpitan-scan-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 2000" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="clearJimpitanScanSelection()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold">Batal</button>
+                        <button id="btn-save-jimpitan-scan" type="button" onclick="saveScannedJimpitan()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold"><i class="fas fa-check mr-1"></i>Simpan Setoran</button>
+                    </div>
+                    <p class="text-[9px] text-slate-400">Nama seluruh petugas dicatat sekali pada Rekap Jimpitan Harian. Satu titik hanya dapat dicatat sekali pada tanggal yang sama.</p>
+                </div>
+
+                <div id="jimpitan-master-panel" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <p class="text-[9px] font-extrabold text-slate-500 uppercase">Database Jimpitan</p>
+                            <h4 class="text-xs font-black text-slate-900">MASTER TITIK JIMPITAN</h4>
+                        </div>
+                        <button type="button" onclick="openTitikJimpitanForm()" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-[9px] font-extrabold"><i class="fas fa-plus mr-1"></i>TAMBAH TITIK</button>
+                    </div>
+                    <p class="text-[9px] text-slate-500 mb-3">Daftar ini terpisah dari direktori warga. Hanya rumah yang benar-benar dipasangi jimpitan yang didaftarkan.</p>
+                    <div id="titik-jimpitan-list" class="space-y-2">
+                        <p class="text-[10px] text-slate-400 text-center py-4">Memuat master titik jimpitan...</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-black text-slate-900">SETORAN HASIL SCAN HARI INI</h4>
+                        <span id="scan-jimpitan-total-today" class="text-[10px] font-black text-emerald-700">Rp 0</span>
+                    </div>
+                    <div id="scan-jimpitan-log" class="space-y-2">
+                        <p class="text-[10px] text-slate-400 text-center py-3">Belum ada setoran hasil scan hari ini.</p>
                     </div>
                 </div>
             </section>
@@ -915,7 +1089,7 @@
         </main>
 
         <!-- BOTTOM NAVIGATION BAR -->
-        <nav class="flex-none bg-white border-t border-slate-200 py-2 px-1 z-30 flex justify-around items-center shadow-lg">
+        <nav id="bottom-navigation" class="flex-none bg-white border-t border-slate-200 py-2 px-1 z-30 flex justify-around items-center shadow-lg">
             <button onclick="switchMainTab('home')" id="nav-home" class="flex flex-col items-center flex-1 text-blue-600 transition">
                 <i class="fas fa-house text-base"></i>
                 <span class="text-[9px] font-bold mt-1">HOME</span>
@@ -935,6 +1109,10 @@
             <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center flex-1 text-slate-400 hover:text-slate-600 transition">
                 <i class="fas fa-table text-base"></i>
                 <span class="text-[9px] font-bold mt-1">MATRIKS</span>
+            </button>
+            <button onclick="switchMainTab('scan-jimpitan')" id="nav-scan-jimpitan" class="hidden flex flex-col items-center flex-1 text-amber-600 hover:text-amber-700 transition">
+                <i class="fas fa-qrcode text-base"></i>
+                <span class="text-[9px] font-bold mt-1">SCAN</span>
             </button>
         </nav>
 
@@ -1039,12 +1217,19 @@
 
         let listPengeluaran = [];
         let listInventaris = [];
+        // Master titik jimpitan terpisah dari dataWarga.
+        let listTitikJimpitan = [];
+        let listJimpitanHarian = [];
+        let activeScanPoint = null;
+        let jimpitanQrScanner = null;
+        let jimpitanPointsLoading = false;
 
         const ROLES = [
             { id: 'warga', name: 'Warga', icon: 'fa-user', style: 'bg-slate-100 text-slate-600' },
             { id: 'bendahara', name: 'Bendahara', icon: 'fa-wallet', style: 'bg-blue-600 text-white' },
             { id: 'sosial', name: 'Sosial', icon: 'fa-hand-holding-heart', style: 'bg-emerald-600 text-white' },
             { id: 'keamanan', name: 'Keamanan', icon: 'fa-shield-halved', style: 'bg-amber-500 text-white' },
+            { id: 'jimpitan', name: 'Petugas Jimpitan', icon: 'fa-qrcode', style: 'bg-orange-600 text-white' },
             { id: 'inventaris', name: 'Inventaris', icon: 'fa-boxes-stacked', style: 'bg-indigo-600 text-white' },
             { id: 'ketua_rt', name: 'Ketua RT', icon: 'fa-user-tie', style: 'bg-slate-800 text-white' },
             { id: 'super_admin', name: 'Developer', icon: 'fa-user-shield', style: 'bg-purple-600 text-white' }
@@ -1068,6 +1253,7 @@
             bendahara: 'Bendahara',
             sosial: 'Sosial',
             keamanan: 'Keamanan',
+            jimpitan: 'Petugas Jimpitan',
             inventaris: 'Inventaris',
             ketua_rt: 'Ketua RT',
             super_admin: 'Developer'
@@ -1123,6 +1309,7 @@
             if (data.iuranTanggal) iuranTanggal = data.iuranTanggal;
             if (Array.isArray(data.pemasukan)) listPemasukanLain = data.pemasukan;
             if (Array.isArray(data.pengeluaran)) listPengeluaran = data.pengeluaran;
+            if (Array.isArray(data.jimpitanHarian)) listJimpitanHarian = data.jimpitanHarian;
             if (data.saldoAwal) saldoAwalKas = { ...saldoAwalKas, ...data.saldoAwal };
             if (Array.isArray(data.auditLog)) auditLog = data.auditLog;
             if (data.periodLocks) periodLocks = data.periodLocks;
@@ -1164,6 +1351,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', bootstrapApp);
+        window.addEventListener('beforeunload', () => { try { stopJimpitanScanner(); } catch (e) {} });
 
         function refreshDataFromServer() {
             if (__refreshInFlight) return;
@@ -1204,7 +1392,7 @@
             } else if (currentMainTab === 'inventaris') {
                 renderInventaris();
             } else if (currentMainTab === 'scan-jimpitan') {
-                // Halaman persiapan; belum ada proses pemindaian aktif.
+                renderScanJimpitan();
             } else {
                 renderDataIuran();
             }
@@ -1220,12 +1408,11 @@
             const icon = btn.querySelector('i');
             if (icon) icon.className = `fas ${role.icon}`;
 
-            // Semua role admin masuk ke Dashboard seperti role admin lainnya.
-            // Hak akses membatasi tindakan, bukan membatasi halaman yang dapat dilihat.
+            // Petugas Jimpitan menggunakan aplikasi seperti warga biasa; scanner adalah akses tambahan.
             currentMainTab = 'home';
 
             renderRoleSensitiveUI();
-            switchMainTab('home');
+            switchMainTab(currentMainTab);
         }
 
         function toggleRole() {
@@ -1344,7 +1531,10 @@
             return {
                 utama: r === 'bendahara' || r === 'super_admin',
                 sosial: r === 'sosial' || r === 'super_admin',
+                // Kas Jimpitan reguler tetap menjadi kewenangan Keamanan seperti sebelumnya.
                 jimpitan: r === 'keamanan' || r === 'super_admin',
+                // Pemindaian QR memakai role Petugas Jimpitan yang terpisah.
+                scanJimpitan: r === 'jimpitan' || r === 'super_admin',
                 warga: r === 'super_admin' || r === 'ketua_rt',
                 inventaris: r === 'super_admin' || r === 'inventaris' || r === 'ketua_rt'
             };
@@ -1367,13 +1557,15 @@
             if (periodBtn) periodBtn.classList.toggle('hidden', roleId !== 'super_admin');
             updatePeriodLockSummary();
 
-            // Semua admin dapat melihat seluruh modul aplikasi.
-            // Role Inventaris dan Ketua RT dapat membuka Direktori Warga; izin kelolanya tetap terpisah.
-            ['home','iuran','jimpitan','kas','rekap'].forEach(id => {
-                const nav = document.getElementById('nav-' + id);
-                if (nav) nav.classList.remove('hidden');
-            });
-            // Direktori Warga tidak ditampilkan di navbar. Admin membukanya dari popup "Sesi Admin Aktif".
+            // Petugas Jimpitan tetap dapat membuka seluruh tampilan publik aplikasi.
+            // Hak tulis modul lain tetap nonaktif; akses scanner adalah tambahan khusus.
+            const isJimpitanOfficer = roleId === 'jimpitan';
+            const scanNav = document.getElementById('nav-scan-jimpitan');
+            if (scanNav) scanNav.classList.toggle('hidden', !getPermissions().scanJimpitan);
+            const scanBackButton = document.getElementById('btn-back-scan-jimpitan');
+            if (scanBackButton) scanBackButton.innerHTML = '<i class="fas fa-arrow-left mr-1"></i>KEMBALI';
+            const masterPointPanel = document.getElementById('jimpitan-master-panel');
+            if (masterPointPanel) masterPointPanel.classList.toggle('hidden', isJimpitanOfficer);
 
             const kasSubtabs = document.getElementById('subtab-kas-container');
             if (kasSubtabs) kasSubtabs.classList.toggle('hidden', currentMainTab !== 'iuran');
@@ -1385,43 +1577,48 @@
             else if (currentMainTab === 'kas' && typeof renderLPJ === 'function') renderLPJ();
             else if (currentMainTab === 'warga' && typeof renderListWarga === 'function') renderListWarga();
             else if (currentMainTab === 'rekap' && typeof renderRekapMatrix === 'function') renderRekapMatrix();
+            else if (currentMainTab === 'scan-jimpitan') renderScanJimpitan();
         }
 
         function openLoginModal() {
             Swal.fire({
-                title: 'Login Admin',
+                title: 'LOGIN ADMIN',
                 html: `
                     <div class="text-left space-y-3 text-xs mt-2">
                         <div>
-                            <label class="font-bold text-slate-600 block mb-1">Pilih Admin</label>
-                            <select id="login-role" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-bold bg-white">
-                                <option value="bendahara">Bendahara</option>
-                                <option value="sosial">Sosial</option>
-                                <option value="keamanan">Keamanan</option>
-                                <option value="inventaris">Inventaris</option>
-                                <option value="ketua_rt">Ketua RT</option>
-                            </select>
+                            <label class="font-bold text-slate-600 block mb-1">Username</label>
+                            <input id="login-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
                         </div>
                         <div>
                             <label class="font-bold text-slate-600 block mb-1">Password</label>
-                            <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password admin" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
+                            <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
                         </div>
-                        <p class="text-[9px] text-slate-400">Sesi admin berlaku sementara dan otomatis meminta login ulang saat kedaluwarsa.</p>
+                        <p class="text-[9px] text-slate-400">Username dan password tidak diisi otomatis. Gunakan akun yang diberikan Developer.</p>
                     </div>
                 `,
                 showCancelButton: true,
-                confirmButtonText: 'Masuk',
-                cancelButtonText: 'Batal',
+                confirmButtonText: 'LOGIN',
+                cancelButtonText: 'CANCEL',
                 confirmButtonColor: '#2563eb',
                 customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' },
+                didOpen: () => {
+                    const username = document.getElementById('login-username');
+                    const password = document.getElementById('login-password');
+                    if (username) username.value = '';
+                    if (password) password.value = '';
+                },
                 preConfirm: () => {
-                    const role = document.getElementById('login-role')?.value || '';
+                    const username = document.getElementById('login-username')?.value.trim() || '';
                     const password = document.getElementById('login-password')?.value || '';
+                    if (!username) {
+                        Swal.showValidationMessage('Username wajib diisi.');
+                        return false;
+                    }
                     if (!password) {
                         Swal.showValidationMessage('Password wajib diisi.');
                         return false;
                     }
-                    return { role, password };
+                    return { role: username, password };
                 }
             }).then(res => {
                 if (!res.isConfirmed) return;
@@ -1696,6 +1893,12 @@
 
         function switchMainTab(tab) {
             syncRealtimePeriod_();
+            const activeRoleId = ROLES[currentRoleIndex]?.id || 'warga';
+            if (tab === 'scan-jimpitan') {
+                if (!authToken) { openLoginModal(); return; }
+                if (!getPermissions().scanJimpitan) { showAksesDitolak('Modul Scan Jimpitan hanya dapat digunakan oleh Petugas Jimpitan dan Developer.'); return; }
+            }
+            if (currentMainTab === 'scan-jimpitan' && tab !== 'scan-jimpitan') stopJimpitanScanner();
             currentMainTab = tab;
             const sections = ['home', 'iuran', 'jimpitan', 'kas', 'warga', 'rekap', 'inventaris', 'scan-jimpitan'];
             sections.forEach(s => {
@@ -1741,10 +1944,521 @@
             else if (tab === 'jimpitan') renderJimpitan();
             else if (tab === 'iuran') renderDataIuran();
             else if (tab === 'inventaris') renderInventaris();
-            else if (tab === 'scan-jimpitan') { /* Halaman persiapan; belum ada proses pemindaian aktif. */ }
+            else if (tab === 'scan-jimpitan') renderScanJimpitan();
+        }
+
+        function getTodayJimpitanISO_() {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(new Date());
+            const values = {};
+            parts.forEach(part => { if (part.type !== 'literal') values[part.type] = part.value; });
+            return `${values.year}-${values.month}-${values.day}`;
+        }
+
+        function renderScanJimpitan() {
+            if (!authToken || !getPermissions().scanJimpitan) {
+                showAksesDitolak('Modul Scan Jimpitan hanya dapat digunakan oleh Petugas Jimpitan dan Developer.');
+                switchMainTab('home');
+                return;
+            }
+            const dateInput = document.getElementById('jimpitan-scan-date');
+            if (dateInput && !dateInput.value) dateInput.value = getTodayJimpitanISO_();
+            renderJimpitanPointStats_();
+            renderTitikJimpitanList_();
+            renderJimpitanScanLog_();
+            loadJimpitanPoints_();
+        }
+
+        function loadJimpitanPoints_() {
+            if (jimpitanPointsLoading || !authToken) return;
+            jimpitanPointsLoading = true;
+            google.script.run
+                .withSuccessHandler(rows => {
+                    jimpitanPointsLoading = false;
+                    listTitikJimpitan = Array.isArray(rows) ? rows : [];
+                    renderJimpitanPointStats_();
+                    renderTitikJimpitanList_();
+                    renderJimpitanScanLog_();
+                    if (activeScanPoint) {
+                        const latest = listTitikJimpitan.find(p => p.id === activeScanPoint.id && p.status === 'AKTIF');
+                        if (!latest) clearJimpitanScanSelection();
+                        else activeScanPoint = latest;
+                    }
+                })
+                .withFailureHandler(err => {
+                    jimpitanPointsLoading = false;
+                    console.error('getJimpitanPoints:', err);
+                    const list = document.getElementById('titik-jimpitan-list');
+                    if (list) list.innerHTML = `<p class="text-[10px] text-rose-600 text-center py-4">${escapeHtml(err?.message || 'Master titik jimpitan gagal dimuat.')}</p>`;
+                })
+                .getJimpitanPoints(authToken);
+        }
+
+        function getJimpitanScanTransactionsToday_() {
+            const today = getTodayJimpitanISO_();
+            return listPemasukanLain.filter(item =>
+                String(item.kas || '').toLowerCase() === 'jimpitan' &&
+                String(item.status || 'ACTIVE').toUpperCase() !== 'VOID' &&
+                String(item.titikjimpitanid || '').trim() &&
+                String(item.tanggal || '').slice(0, 10) === today
+            );
+        }
+
+        function renderJimpitanPointStats_() {
+            const activePoints = listTitikJimpitan.filter(p => String(p.status).toUpperCase() === 'AKTIF');
+            const scannedRows = getJimpitanScanTransactionsToday_();
+            const scannedIds = new Set(scannedRows.map(row => String(row.titikjimpitanid || '')));
+            const active = document.getElementById('scan-jimpitan-stat-active');
+            const scanned = document.getElementById('scan-jimpitan-stat-scanned');
+            const pending = document.getElementById('scan-jimpitan-stat-pending');
+            const total = document.getElementById('scan-jimpitan-total-today');
+            if (active) active.textContent = activePoints.length;
+            if (scanned) scanned.textContent = scannedIds.size;
+            if (pending) pending.textContent = Math.max(0, activePoints.length - scannedIds.size);
+            if (total) total.textContent = formatRupiah(scannedRows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0));
+        }
+
+        function renderTitikJimpitanList_() {
+            const container = document.getElementById('titik-jimpitan-list');
+            if (!container) return;
+            const sorted = [...listTitikJimpitan].sort((a, b) => String(a.id).localeCompare(String(b.id), 'id', { numeric: true }));
+            if (!sorted.length) {
+                container.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center"><i class="fas fa-house-circle-check text-amber-500 text-xl mb-2"></i><p class="text-[10px] font-bold text-slate-700">Belum ada titik jimpitan.</p><p class="text-[9px] text-slate-500 mt-1">Tambahkan rumah yang benar-benar memiliki kotak jimpitan.</p></div>`;
+                return;
+            }
+            container.innerHTML = sorted.map(point => {
+                const active = String(point.status).toUpperCase() === 'AKTIF';
+                return `<div class="border ${active ? 'border-slate-100' : 'border-slate-200 opacity-70'} rounded-xl p-2.5 flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl ${active ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-400'} flex items-center justify-center shrink-0"><i class="fas fa-house"></i></div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap"><p class="text-[10px] font-extrabold text-slate-800">${escapeHtml(point.id)}</p><span class="text-[8px] px-1.5 py-0.5 rounded-full ${active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'} font-extrabold">${active ? 'AKTIF' : 'NONAKTIF'}</span></div>
+                        <p class="text-[10px] font-bold text-slate-700 truncate">${escapeHtml(point.namaPenghuni)}</p>
+                        <p class="text-[9px] text-slate-500 truncate">${escapeHtml(point.lokasiRumah)}${point.alamat ? ' • ' + escapeHtml(point.alamat) : ''}</p>
+                    </div>
+                    <div class="flex flex-col gap-1 shrink-0">
+                        <button type="button" onclick="showTitikJimpitanQR('${escapeHtml(point.id)}')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 text-[8px] font-extrabold"><i class="fas fa-qrcode mr-1"></i>QR</button>
+                        <button type="button" onclick="openTitikJimpitanForm('${escapeHtml(point.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[8px] font-bold"><i class="fas fa-pen mr-1"></i>Ubah</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderJimpitanScanLog_() {
+            const container = document.getElementById('scan-jimpitan-log');
+            if (!container) return;
+            const today = getTodayJimpitanISO_();
+            const rows = getJimpitanScanTransactionsToday_().sort((a, b) => String(b.id || '').localeCompare(String(a.id || ''))).slice(0, 8);
+            if (!rows.length) {
+                container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada setoran hasil scan hari ini.</p>`;
+                return;
+            }
+            const dailyOfficers = getJimpitanDailyRecord_(today)?.petugas || [];
+            const officerLabel = dailyOfficers.length ? `Petugas hari ini: ${dailyOfficers.join(', ')}` : 'Nama petugas dicatat pada rekap harian';
+            container.innerHTML = rows.map(row => `<div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 last:border-0">
+                <div class="min-w-0"><p class="text-[10px] font-bold text-slate-800 truncate">${escapeHtml(row.namapenghuni || row.keterangan || 'Titik jimpitan')}</p><p class="text-[9px] text-slate-500">${escapeHtml(row.titikjimpitanid || '')} • ${escapeHtml(officerLabel)}</p></div>
+                <p class="text-[10px] font-black text-emerald-700 shrink-0">${formatRupiah(Number(row.nominal) || 0)}</p>
+            </div>`).join('');
+        }
+
+        function openTitikJimpitanForm(pointId = '') {
+            if (!authToken || ROLES[currentRoleIndex]?.id !== 'super_admin') { showAksesDitolak('Master Titik Jimpitan hanya dapat dikelola Developer. Petugas Jimpitan hanya dapat melakukan pemindaian.'); return; }
+            const existing = pointId ? listTitikJimpitan.find(p => p.id === pointId) : null;
+            if (pointId && !existing) return;
+            Swal.fire({
+                title: existing ? 'Ubah Titik Jimpitan' : 'Form Jimpitan Rumah',
+                html: `<div class="text-left space-y-2.5 text-xs">
+                    <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5"><p class="text-[9px] font-extrabold text-amber-700">DATABASE JIMPITAN</p><p class="text-[9px] text-slate-600 mt-1">Data Warga & Rumah Yang Terdaftar Jimpitan</p></div>
+                    ${existing ? `<p class="text-[10px] font-black text-slate-700">Kode: ${escapeHtml(existing.id)} (tetap)</p>` : ''}
+                    <div><label class="block font-bold text-slate-600 mb-1">Nama *</label><input id="jp-nama" maxlength="100" value="${escapeHtml(existing?.namaPenghuni || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nama pemilik rumah"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">No Rumah / Lokasi *</label><input id="jp-lokasi" maxlength="120" value="${escapeHtml(existing?.lokasiRumah || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh: No. 03 / Dekat Pos Ronda"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Alamat (opsional)</label><input id="jp-alamat" maxlength="200" value="${escapeHtml(existing?.alamat || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Alamat atau RT/RW"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Nomor HP (opsional)</label><input id="jp-hp" maxlength="30" value="${escapeHtml(existing?.noHp || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nomor kontak"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal pemasangan</label><input id="jp-tanggal" type="date" value="${escapeHtml(existing?.tanggalPasang || getTodayJimpitanISO_())}" class="w-full border border-slate-200 rounded-xl p-2.5"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Status</label><select id="jp-status" class="w-full border border-slate-200 rounded-xl p-2.5"><option value="AKTIF" ${!existing || existing.status === 'AKTIF' ? 'selected' : ''}>Aktif</option><option value="NONAKTIF" ${existing?.status === 'NONAKTIF' ? 'selected' : ''}>Nonaktif</option></select></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Keterangan (opsional)</label><textarea id="jp-keterangan" rows="2" maxlength="300" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan lokasi atau pemasangan">${escapeHtml(existing?.keterangan || '')}</textarea></div>
+                </div>`,
+                showCancelButton: true,
+                confirmButtonText: existing ? 'Simpan Perubahan' : 'Daftarkan & Buat QR',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#d97706',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                preConfirm: () => {
+                    const namaPenghuni = document.getElementById('jp-nama')?.value.trim() || '';
+                    const lokasiRumah = document.getElementById('jp-lokasi')?.value.trim() || '';
+                    if (!namaPenghuni) { Swal.showValidationMessage('Nama penghuni utama wajib diisi.'); return false; }
+                    if (!lokasiRumah) { Swal.showValidationMessage('Lokasi atau patokan rumah wajib diisi.'); return false; }
+                    return {
+                        id: existing?.id || '', namaPenghuni, lokasiRumah,
+                        alamat: document.getElementById('jp-alamat')?.value.trim() || '',
+                        noHp: document.getElementById('jp-hp')?.value.trim() || '',
+                        tanggalPasang: document.getElementById('jp-tanggal')?.value || getTodayJimpitanISO_(),
+                        status: document.getElementById('jp-status')?.value || 'AKTIF',
+                        keterangan: document.getElementById('jp-keterangan')?.value.trim() || ''
+                    };
+                }
+            }).then(result => {
+                if (!result.isConfirmed) return;
+                Swal.fire({ title:'Menyimpan Titik Jimpitan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+                google.script.run.withSuccessHandler(resp => {
+                    if (!resp || resp.status !== 'success' || !resp.point) { Swal.fire({ icon:'error', title:'Gagal', text:'Titik jimpitan tidak berhasil disimpan.' }); return; }
+                    const index = listTitikJimpitan.findIndex(p => p.id === resp.point.id);
+                    if (index >= 0) listTitikJimpitan[index] = resp.point; else listTitikJimpitan.push(resp.point);
+                    renderJimpitanPointStats_(); renderTitikJimpitanList_();
+                    Swal.fire({ icon:'success', title:'Titik Tersimpan', text:`${resp.point.id} • ${resp.point.namaPenghuni}`, confirmButtonText:'Lihat QR', confirmButtonColor:'#d97706', customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2'} }).then(() => showTitikJimpitanQR(resp.point.id));
+                }).withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan', text:err?.message || 'Titik jimpitan gagal disimpan.' })).saveJimpitanPoint(result.value, authToken);
+            });
+        }
+
+        function showTitikJimpitanQR(pointId) {
+            const point = listTitikJimpitan.find(p => p.id === pointId);
+            if (!point || !point.qrPayload) {
+                Swal.fire({ icon:'error', title:'QR Tidak Tersedia', text:'Data QR titik jimpitan tidak ditemukan. Muat ulang daftar titik.' });
+                return;
+            }
+            Swal.fire({
+                title: 'Label QR ' + point.id,
+                html: `<div class="text-center">
+                    <div id="jimpitan-qr-preview" class="inline-flex items-center justify-center bg-white p-3 rounded-xl border border-slate-200"></div>
+                    <div class="mt-3 rounded-xl bg-slate-50 border border-slate-100 p-3 text-left">
+                        <p class="text-[9px] font-extrabold text-slate-500 uppercase">${escapeHtml(point.id)}</p>
+                        <p class="text-sm font-black text-slate-900 mt-1">${escapeHtml(point.namaPenghuni)}</p>
+                        <p class="text-[10px] text-slate-600 mt-0.5">${escapeHtml(point.lokasiRumah || '-')}</p>
+                        ${point.alamat ? `<p class="text-[9px] text-slate-500 mt-0.5">${escapeHtml(point.alamat)}</p>` : ''}
+                    </div>
+                    <p class="text-[9px] text-slate-400 mt-2">QR tetap sama meskipun nama penghuni diperbarui. File unduhan memuat QR, nama, lokasi/nomor rumah, dan kode titik.</p>
+                    <button type="button" onclick="downloadTitikJimpitanQR('${escapeHtml(point.id)}')" class="mt-3 w-full px-4 py-2.5 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold"><i class="fas fa-download mr-1"></i>Unduh Label QR Siap Cetak (PNG)</button>
+                </div>`,
+                showConfirmButton: true, confirmButtonText: 'Tutup', confirmButtonColor: '#334155',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                didOpen: () => {
+                    const target = document.getElementById('jimpitan-qr-preview');
+                    if (target && window.QRCode) {
+                        target.innerHTML = '';
+                        new QRCode(target, { text: point.qrPayload, width: 210, height: 210, correctLevel: QRCode.CorrectLevel.H });
+                    } else if (target) {
+                        target.innerHTML = '<p class="text-xs text-rose-600">Library QR belum berhasil dimuat.</p>';
+                    }
+                }
+            });
+        }
+
+        function drawJimpitanLabelText_(ctx, text, centerX, startY, maxWidth, lineHeight, font, maxLines) {
+            ctx.font = font;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            const words = String(text || '-').trim().split(/\s+/).filter(Boolean);
+            const lines = [];
+            let current = '';
+            words.forEach(word => {
+                const candidate = current ? current + ' ' + word : word;
+                if (current && ctx.measureText(candidate).width > maxWidth) {
+                    lines.push(current);
+                    current = word;
+                } else {
+                    current = candidate;
+                }
+            });
+            if (current) lines.push(current);
+            const visible = lines.slice(0, maxLines || 3);
+            if (lines.length > visible.length && visible.length) {
+                let last = visible[visible.length - 1];
+                while (last && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+                visible[visible.length - 1] = (last || '').trimEnd() + '…';
+            }
+            visible.forEach((line, index) => ctx.fillText(line, centerX, startY + index * lineHeight, maxWidth));
+            return startY + visible.length * lineHeight;
+        }
+
+        function downloadTitikJimpitanQR(pointId) {
+            const point = listTitikJimpitan.find(p => p.id === pointId);
+            if (!point || !point.qrPayload) {
+                Swal.fire({ icon:'error', title:'QR Tidak Tersedia', text:'Data titik jimpitan tidak ditemukan.' });
+                return;
+            }
+            if (!window.QRCode) {
+                Swal.fire({ icon:'error', title:'Generator QR Tidak Tersedia', text:'Library QR belum dimuat. Muat ulang halaman lalu coba kembali.' });
+                return;
+            }
+
+            const holder = document.createElement('div');
+            holder.style.position = 'fixed';
+            holder.style.left = '-10000px';
+            holder.style.top = '0';
+            holder.style.width = '1px';
+            holder.style.height = '1px';
+            holder.style.overflow = 'hidden';
+            document.body.appendChild(holder);
+
+            try {
+                // Buat QR resolusi tinggi secara terpisah agar label unduhan tidak bergantung
+                // pada ukuran preview kecil di jendela modal.
+                new QRCode(holder, {
+                    text: point.qrPayload,
+                    width: 560,
+                    height: 560,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                const qrCanvas = holder.querySelector('canvas');
+                if (!qrCanvas) throw new Error('QR belum berhasil dirender. Coba tutup lalu buka kembali QR titik ini.');
+
+                // Kanvas 1000 x 1500 px: label potret dengan ruang putih untuk dicetak dan dipasang.
+                const label = document.createElement('canvas');
+                label.width = 1000;
+                label.height = 1500;
+                const ctx = label.getContext('2d');
+                if (!ctx) throw new Error('Browser tidak mendukung pembuatan label PNG.');
+
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(0, 0, label.width, label.height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(28, 28, 944, 1444);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(30, 30, 940, 1440);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillRect(30, 30, 940, 18);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.textAlign = 'center';
+                ctx.font = '900 42px Arial, sans-serif';
+                ctx.fillText('E-IURAN RT03', 500, 112);
+                ctx.fillStyle = '#64748b';
+                ctx.font = '700 20px Arial, sans-serif';
+                ctx.fillText('IDENTITAS TITIK JIMPITAN', 500, 151);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(100, 184); ctx.lineTo(900, 184); ctx.stroke();
+
+                let y = 238;
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '800 18px Arial, sans-serif';
+                ctx.fillText('NAMA PENGHUNI / PENANGGUNG JAWAB', 500, y);
+                y += 55;
+                ctx.fillStyle = '#0f172a';
+                y = drawJimpitanLabelText_(ctx, point.namaPenghuni || '-', 500, y, 840, 48, '900 38px Arial, sans-serif', 3);
+
+                y += 18;
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '800 18px Arial, sans-serif';
+                ctx.fillText('NOMOR / LOKASI RUMAH', 500, y);
+                y += 40;
+                ctx.fillStyle = '#334155';
+                y = drawJimpitanLabelText_(ctx, point.lokasiRumah || '-', 500, y, 840, 34, '700 25px Arial, sans-serif', 2);
+
+                if (point.alamat) {
+                    y += 8;
+                    ctx.fillStyle = '#64748b';
+                    y = drawJimpitanLabelText_(ctx, point.alamat, 500, y, 840, 28, '500 19px Arial, sans-serif', 2);
+                }
+
+                const qrSize = 560;
+                const qrY = Math.max(520, y + 28);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(190, qrY - 20, 620, 600);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(190, qrY - 20, 620, 600);
+                ctx.drawImage(qrCanvas, 220, qrY, qrSize, qrSize);
+
+                const codeY = qrY + qrSize + 72;
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '900 48px Arial, sans-serif';
+                ctx.fillText(point.id, 500, codeY);
+                ctx.fillStyle = '#b45309';
+                ctx.font = '800 19px Arial, sans-serif';
+                ctx.fillText('TERIMA KASIH SUDAH BERKENAN MENGISI HARI INI', 500, codeY + 48);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '500 16px Arial, sans-serif';
+                ctx.fillText('QR Resmi E-Iuran RT03 • Developed by Elvero', 500, codeY + 84);
+
+                const safePart = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toUpperCase().slice(0, 36);
+                const fileName = ['JIMPITAN', safePart(point.id), safePart(point.namaPenghuni), safePart(point.lokasiRumah)].filter(Boolean).join('_') + '.png';
+                const link = document.createElement('a');
+                link.href = label.toDataURL('image/png');
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                Swal.fire({ icon:'success', title:'Label QR Diunduh', text:'File PNG sudah berisi QR, nama penghuni, nomor/lokasi rumah, dan kode titik.', timer:1700, showConfirmButton:false });
+            } catch (err) {
+                console.error('downloadTitikJimpitanQR:', err);
+                Swal.fire({ icon:'error', title:'Gagal Membuat Label', text:err?.message || 'Label QR gagal dibuat.' });
+            } finally {
+                try { holder.remove(); } catch (e) {}
+            }
+        }
+
+        async function startJimpitanScanner() {
+            const status = document.getElementById('jimpitan-camera-status');
+            const startButton = document.getElementById('btn-start-jimpitan-camera');
+            const stopButton = document.getElementById('btn-stop-jimpitan-camera');
+            if (!window.Html5Qrcode) {
+                if (status) status.textContent = 'Library scanner gagal dimuat. Gunakan input QR manual atau muat ulang halaman.';
+                Swal.fire({ icon:'error', title:'Scanner Tidak Tersedia', text:'Library pemindaian QR belum berhasil dimuat. Kamu masih bisa memakai input QR manual.' });
+                return;
+            }
+            try {
+                if (jimpitanQrScanner) await stopJimpitanScanner();
+                jimpitanQrScanner = new Html5Qrcode('jimpitan-reader');
+                if (status) status.textContent = 'Meminta izin kamera...';
+                const cameras = await Html5Qrcode.getCameras();
+                if (!cameras || !cameras.length) throw new Error('Kamera tidak ditemukan pada perangkat ini.');
+                const backCamera = cameras.find(camera => /back|rear|environment|belakang/i.test(camera.label || '')) || cameras[cameras.length - 1];
+                await jimpitanQrScanner.start(
+                    backCamera.id,
+                    { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1.0 },
+                    decodedText => {
+                        const payload = String(decodedText || '').trim();
+                        const manual = document.getElementById('jimpitan-qr-manual');
+                        if (manual) manual.value = payload;
+                        stopJimpitanScanner();
+                        identifyJimpitanQr(payload);
+                    },
+                    () => {}
+                );
+                if (startButton) startButton.disabled = true;
+                if (stopButton) stopButton.disabled = false;
+                if (status) status.textContent = 'Kamera aktif. Arahkan QR titik jimpitan ke dalam kotak pemindaian.';
+            } catch (err) {
+                console.error('startJimpitanScanner:', err);
+                jimpitanQrScanner = null;
+                if (startButton) startButton.disabled = false;
+                if (stopButton) stopButton.disabled = true;
+                if (status) status.textContent = err?.message || 'Kamera tidak dapat diaktifkan.';
+                Swal.fire({ icon:'warning', title:'Kamera Tidak Dapat Dibuka', text:err?.message || 'Pastikan browser mendapat izin kamera dan halaman dibuka melalui HTTPS.' });
+            }
+        }
+
+        async function stopJimpitanScanner() {
+            const startButton = document.getElementById('btn-start-jimpitan-camera');
+            const stopButton = document.getElementById('btn-stop-jimpitan-camera');
+            if (jimpitanQrScanner) {
+                try { if (jimpitanQrScanner.isScanning) await jimpitanQrScanner.stop(); } catch (e) { console.warn('stopJimpitanScanner:', e); }
+                try { await jimpitanQrScanner.clear(); } catch (e) {}
+                jimpitanQrScanner = null;
+            }
+            if (startButton) startButton.disabled = false;
+            if (stopButton) stopButton.disabled = true;
+            const status = document.getElementById('jimpitan-camera-status');
+            if (status && currentMainTab === 'scan-jimpitan') status.textContent = 'Kamera tidak aktif. Aktifkan kamera untuk pemindaian berikutnya.';
+        }
+
+        function identifyJimpitanQr(qrPayload) {
+            let input = String(qrPayload || '').replace(/^\uFEFF/, '').trim();
+            if (!input) {
+                Swal.fire({ icon:'warning', title:'Kode Belum Diisi', text:'Masukkan kode titik seperti JP-0001 atau tempel teks QR lengkap.' });
+                return;
+            }
+
+            // Menerima hasil salin-tempel dari beberapa aplikasi yang mengubah delimiter menjadi URL encoding.
+            try {
+                if (/%7c/i.test(input)) input = decodeURIComponent(input);
+            } catch (e) {}
+            input = input.replace(/^['"]|['"]$/g, '').trim();
+
+            let point = null;
+            let canonicalPayload = '';
+            const compact = input.replace(/[\r\n\t]/g, '').trim();
+            const parts = compact.split('|').map(part => part.trim());
+
+            if (parts.length === 3 && parts[0].toUpperCase() === 'EIURAN-JIMPITAN') {
+                const qrId = parts[1].toUpperCase();
+                const qrToken = parts[2].toUpperCase();
+                point = listTitikJimpitan.find(p =>
+                    String(p.id || '').trim().toUpperCase() === qrId &&
+                    String(p.tokenQR || '').trim().toUpperCase() === qrToken
+                );
+                if (point) canonicalPayload = point.qrPayload;
+            } else {
+                // Kode manusia yang tercetak pada label (JP-0001) boleh dipakai untuk input manual.
+                // Saat disimpan, aplikasi tetap mengirim payload QR resmi lengkap dengan token untuk divalidasi backend.
+                const codeMatch = compact.toUpperCase().match(/^(?:JP\s*[-–—]?\s*)?(\d{1,})$/);
+                if (codeMatch) {
+                    const normalizedId = 'JP-' + codeMatch[1].padStart(4, '0');
+                    point = listTitikJimpitan.find(p => String(p.id || '').trim().toUpperCase() === normalizedId);
+                    if (point) canonicalPayload = point.qrPayload;
+                }
+            }
+
+            if (!point || !canonicalPayload) {
+                const looksLikePayload = parts.length > 1 && parts[0].toUpperCase() === 'EIURAN-JIMPITAN';
+                Swal.fire({
+                    icon:'error',
+                    title: looksLikePayload ? 'QR Tidak Cocok' : 'Kode Titik Tidak Ditemukan',
+                    text: looksLikePayload
+                        ? 'Teks QR terbaca, tetapi tokennya tidak cocok dengan Master Titik Jimpitan. Gunakan QR resmi dari aplikasi.'
+                        : 'Masukkan kode yang tertera pada label, misalnya JP-0001, atau tempel seluruh teks QR resmi. Pastikan daftar master titik sudah termuat.'
+                });
+                return;
+            }
+
+            if (String(point.status).toUpperCase() !== 'AKTIF') {
+                Swal.fire({ icon:'warning', title:'Titik Nonaktif', text:`${point.id} • ${point.namaPenghuni} sudah berstatus NONAKTIF.` });
+                return;
+            }
+
+            const dateInput = document.getElementById('jimpitan-scan-date');
+            const dateValue = dateInput?.value || getTodayJimpitanISO_();
+            const duplicate = listPemasukanLain.find(row =>
+                String(row.titikjimpitanid || '').trim() === point.id &&
+                String(row.kas || '').toLowerCase() === 'jimpitan' &&
+                String(row.tanggal || '').slice(0, 10) === dateValue &&
+                String(row.status || 'ACTIVE').toUpperCase() !== 'VOID'
+            );
+            if (duplicate) {
+                Swal.fire({ icon:'warning', title:'Sudah Tercatat', text:`${point.id} • ${point.namaPenghuni} sudah memiliki transaksi jimpitan pada ${dateValue}.` });
+                return;
+            }
+
+            // Simpan payload resmi pada objek aktif agar server selalu memeriksa token QR yang benar.
+            activeScanPoint = Object.assign({}, point, { qrPayload: canonicalPayload });
+            document.getElementById('jimpitan-scan-name').textContent = point.namaPenghuni;
+            document.getElementById('jimpitan-scan-location').textContent = point.lokasiRumah + (point.alamat ? ' • ' + point.alamat : '');
+            document.getElementById('jimpitan-scan-code').textContent = point.id;
+            if (dateInput) dateInput.value = dateValue;
+            document.getElementById('jimpitan-scan-result').classList.remove('hidden');
+            document.getElementById('jimpitan-scan-amount').focus();
+        }
+
+        function clearJimpitanScanSelection() {
+            activeScanPoint = null;
+            const result = document.getElementById('jimpitan-scan-result');
+            if (result) result.classList.add('hidden');
+            const amount = document.getElementById('jimpitan-scan-amount');
+            const manual = document.getElementById('jimpitan-qr-manual');
+            if (amount) amount.value = '';
+            if (manual) manual.value = '';
+        }
+
+        function saveScannedJimpitan() {
+            if (!activeScanPoint) { Swal.fire({ icon:'warning', title:'Belum Ada Titik', text:'Pindai QR titik jimpitan terlebih dahulu.' }); return; }
+            const amount = Number(document.getElementById('jimpitan-scan-amount')?.value);
+            const date = document.getElementById('jimpitan-scan-date')?.value || '';
+            if (!Number.isFinite(amount) || amount <= 0) { Swal.fire({ icon:'warning', title:'Nominal Tidak Valid', text:'Masukkan nominal jimpitan lebih besar dari nol.' }); return; }
+            if (!date) { Swal.fire({ icon:'warning', title:'Tanggal Wajib Diisi', text:'Pilih tanggal setoran jimpitan.' }); return; }
+            if (!ensurePeriodOpenClient(Number(date.slice(0, 4)), Number(date.slice(5, 7)))) return;
+            const point = activeScanPoint;
+            const payload = point.qrPayload;
+            const button = document.getElementById('btn-save-jimpitan-scan');
+            if (button) { button.disabled = true; button.textContent = 'Menyimpan...'; }
+            Swal.fire({ title:'Menyimpan Setoran...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+            google.script.run.withSuccessHandler(resp => {
+                if (button) { button.disabled = false; button.innerHTML = '<i class="fas fa-check mr-1"></i>Simpan Setoran'; }
+                if (!resp || resp.status !== 'success') { Swal.fire({ icon:'error', title:'Gagal', text:'Setoran jimpitan tidak berhasil disimpan.' }); return; }
+                Swal.fire({ icon:'success', title:'Setoran Tercatat', html:`<div class="text-xs text-slate-600">${escapeHtml(resp.titikJimpitanId)} • ${escapeHtml(resp.namaPenghuni)}<br>${escapeHtml(resp.tanggal)}<br><b class="text-emerald-700">${formatRupiah(resp.nominal)}</b></div>`, timer:1800, showConfirmButton:false });
+                clearJimpitanScanSelection();
+                refreshDataFromServer();
+                renderJimpitanPointStats_();
+                renderJimpitanScanLog_();
+            }).withFailureHandler(err => {
+                if (button) { button.disabled = false; button.innerHTML = '<i class="fas fa-check mr-1"></i>Simpan Setoran'; }
+                Swal.fire({ icon:'error', title:'Setoran Ditolak', text:err?.message || 'Setoran jimpitan gagal disimpan.' });
+            }).saveJimpitanScan(payload, amount, date, authToken);
         }
 
         function kembaliDariScanJimpitan() {
+            stopJimpitanScanner();
             switchMainTab('home');
         }
 
@@ -2414,6 +3128,172 @@
     }
 }
 
+        function getJimpitanDayRows_(date) {
+            const day = String(date || '').slice(0, 10);
+            return listPemasukanLain.filter(row =>
+                String(row.kas || '').trim().toLowerCase() === 'jimpitan' &&
+                String(row.status || 'ACTIVE').toUpperCase() !== 'VOID' &&
+                String(row.tanggal || '').slice(0, 10) === day
+            );
+        }
+
+        function getJimpitanDailyRecord_(date) {
+            const day = String(date || '').slice(0, 10);
+            return listJimpitanHarian.find(row => String(row.tanggal || '').slice(0, 10) === day) || null;
+        }
+
+        function getJimpitanDailyBreakdown_(date) {
+            const rows = getJimpitanDayRows_(date);
+            const report = getJimpitanDailyRecord_(date);
+            const scans = rows.filter(row => String(row.titikjimpitanid || '').trim());
+            const scanTotal = scans.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const manualIds = new Set(report?.manualTransactionId ? [String(report.manualTransactionId)] : []);
+            const manualRows = rows.filter(row => manualIds.has(String(row.id || '')));
+            const manualTotal = manualRows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const otherRows = rows.filter(row => !String(row.titikjimpitanid || '').trim() && !manualIds.has(String(row.id || '')));
+            const otherTotal = otherRows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            return {
+                rows, report, scans, scanTotal, manualRows, manualTotal,
+                otherRows, otherTotal,
+                total: rows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0)
+            };
+        }
+
+        function renderJimpitanDailyCard_() {
+            const today = getTodayJimpitanISO_();
+            const summary = getJimpitanDailyBreakdown_(today);
+            const monthName = MONTHS[Number(today.slice(5, 7)) - 1]?.name || '';
+            const dateLabel = `${Number(today.slice(8, 10))} ${monthName} ${today.slice(0, 4)}`;
+            const report = summary.report;
+            const officers = Array.isArray(report?.petugas) ? report.petugas : [];
+            const canEdit = !!authToken && ['jimpitan', 'super_admin'].includes(ROLES[currentRoleIndex]?.id);
+            const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+            setText('jimpitan-today-date', dateLabel);
+            setText('jimpitan-today-total', formatRupiah(summary.total));
+            setText('jimpitan-today-scan', formatRupiah(summary.scanTotal));
+            setText('jimpitan-today-scan-count', `${summary.scans.length} titik`);
+            setText('jimpitan-today-manual', formatRupiah(summary.manualTotal));
+            setText('jimpitan-today-other', formatRupiah(summary.otherTotal));
+            setText('jimpitan-today-officer-count', `${officers.length} orang`);
+            const officerBox = document.getElementById('jimpitan-today-officers');
+            if (officerBox) {
+                officerBox.innerHTML = officers.length
+                    ? officers.map(name => `<span class="px-2 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-100 text-[9px] font-bold"><i class="fas fa-user-check mr-1"></i>${escapeHtml(name)}</span>`).join('')
+                    : `<span class="text-[9px] text-slate-400">Nama petugas hari ini belum dicatat.</span>`;
+            }
+            const button = document.getElementById('btn-jimpitan-daily-report');
+            if (button) button.classList.toggle('hidden', !canEdit);
+        }
+
+        function renderJimpitanMonthlyCard_() {
+            const monthSelect = document.getElementById('jimpitan-month-filter');
+            const yearSelect = document.getElementById('jimpitan-year-filter');
+            if (!monthSelect || !yearSelect) return;
+
+            if (!monthSelect.options.length) {
+                monthSelect.innerHTML = MONTHS.map(month => `<option value="${month.id}">${month.name}</option>`).join('');
+                monthSelect.value = String(CURRENT_MONTH);
+            }
+            if (!yearSelect.options.length) {
+                const years = [];
+                for (let y = Math.min(CURRENT_YEAR - 4, 2024); y <= CURRENT_YEAR + 1; y++) years.push(y);
+                yearSelect.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join('');
+                yearSelect.value = String(CURRENT_YEAR);
+            }
+
+            const month = Number(monthSelect.value || CURRENT_MONTH);
+            const year = Number(yearSelect.value || CURRENT_YEAR);
+            const prefix = `${year}-${String(month).padStart(2, '0')}`;
+            const monthName = MONTHS[month - 1]?.name || String(month);
+            const title = document.getElementById('jimpitan-month-title');
+            if (title) title.textContent = `JIMPITAN ${monthName} ${year}`;
+
+            const incomes = listPemasukanLain.filter(row =>
+                String(row.kas || '').trim().toLowerCase() === 'jimpitan' &&
+                String(row.status || 'ACTIVE').toUpperCase() !== 'VOID' &&
+                String(row.tanggal || '').slice(0, 7) === prefix
+            );
+            const expenses = listPengeluaran.filter(row =>
+                String(row.kas || '').trim().toLowerCase() === 'jimpitan' &&
+                String(row.status || 'ACTIVE').toUpperCase() !== 'VOID' &&
+                String(row.tanggal || '').slice(0, 7) === prefix
+            );
+            const scans = incomes.filter(row => String(row.titikjimpitanid || '').trim());
+            const manualIds = new Set(listJimpitanHarian
+                .filter(row => String(row.tanggal || '').slice(0, 7) === prefix && row.manualTransactionId)
+                .map(row => String(row.manualTransactionId)));
+            const manualRows = incomes.filter(row => manualIds.has(String(row.id || '')));
+            const scanTotal = scans.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const manualTotal = manualRows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const totalIncome = incomes.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const otherTotal = Math.max(0, totalIncome - scanTotal - manualTotal);
+            const expenseTotal = expenses.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+            setText('jimpitan-month-total', formatRupiah(totalIncome));
+            setText('jimpitan-month-scan', formatRupiah(scanTotal));
+            setText('jimpitan-month-manual', formatRupiah(manualTotal));
+            setText('jimpitan-month-other', formatRupiah(otherTotal));
+            setText('jimpitan-month-expense', formatRupiah(expenseTotal));
+            setText('jimpitan-month-net', formatRupiah(totalIncome - expenseTotal));
+
+        }
+
+        function openJimpitanDailyReportModal(targetDate = '') {
+            const role = ROLES[currentRoleIndex]?.id || 'warga';
+            if (!authToken || !['jimpitan', 'super_admin'].includes(role)) {
+                showAksesDitolak('Rekap petugas dan pemasukan manual harian hanya dapat dikelola Petugas Jimpitan atau Developer.');
+                return;
+            }
+            const date = targetDate || getTodayJimpitanISO_();
+            const existing = getJimpitanDailyRecord_(date);
+            const names = Array.isArray(existing?.petugas) ? existing.petugas : [];
+            Swal.fire({
+                title: existing ? 'Edit Jimpitan Harian' : 'Rekap Jimpitan Harian',
+                html: `<div class="text-left space-y-3 text-xs">
+                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal Kegiatan</label><input id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">NAMA PETUGAS</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nBudi\nAndi\nSlamet\nRudi">${escapeHtml(names.join('\\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">ISI SEMUA PETUGAS HARI INI PERSIS SEPERTI CONTOH. GUNAKAN ENTER AGAR BARIS MENURUN</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">PEMASUKAN MANUAL (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">ISI JUMLAH PEMASUKAN DILUAR SCAN QR. ISI 0 JIKA SEMUA PEMASUKAN SUDAH TERCATAT MELALUI SCAN</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">KETERANGAN (Opsional)</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan kegiatan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
+                </div>`,
+                showCancelButton: true,
+                confirmButtonText: 'SIMPAN DATA',
+                cancelButtonText: 'BATAL',
+                confirmButtonColor: '#d97706',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                preConfirm: () => {
+                    const selectedDate = document.getElementById('jdh-date')?.value || '';
+                    const rawNames = document.getElementById('jdh-officers')?.value || '';
+                    const petugas = rawNames.split(/[\n,;]+/).map(name => name.trim().replace(/\s+/g, ' ')).filter(Boolean);
+                    const uniqueNames = [...new Map(petugas.map(name => [name.toLowerCase(), name])).values()];
+                    const manual = Number(document.getElementById('jdh-manual')?.value || 0);
+                    if (!selectedDate) { Swal.showValidationMessage('Tanggal wajib dipilih.'); return false; }
+                    if (!uniqueNames.length) { Swal.showValidationMessage('Masukkan minimal satu nama petugas.'); return false; }
+                    if (uniqueNames.length > 8) { Swal.showValidationMessage('Maksimal 8 nama petugas.'); return false; }
+                    if (!Number.isFinite(manual) || manual < 0) { Swal.showValidationMessage('Pemasukan manual harus nol atau lebih.'); return false; }
+                    if (!ensurePeriodOpenClient(Number(selectedDate.slice(0,4)), Number(selectedDate.slice(5,7))) && manual > 0) return false;
+                    return { tanggal:selectedDate, petugas:uniqueNames, pemasukanManual:Math.round(manual), keterangan:document.getElementById('jdh-note')?.value || '' };
+                }
+            }).then(result => {
+                if (!result.isConfirmed) return;
+                Swal.fire({ title:'Menyimpan Rekap...', allowOutsideClick:false, didOpen:()=>Swal.showLoading() });
+                google.script.run
+                    .withSuccessHandler(response => {
+                        if (!response || response.status !== 'success' || !response.daily) {
+                            Swal.fire({ icon:'error', title:'Gagal', text:'Rekap harian tidak berhasil disimpan.' });
+                            return;
+                        }
+                        const idx = listJimpitanHarian.findIndex(row => row.tanggal === response.daily.tanggal);
+                        if (idx >= 0) listJimpitanHarian[idx] = response.daily;
+                        else listJimpitanHarian.push(response.daily);
+                        refreshDataFromServer();
+                        renderJimpitan();
+                        Swal.fire({ icon:'success', title:'Rekap Harian Tersimpan', text:'Nama seluruh petugas dan pemasukan manual telah dicatat untuk tanggal tersebut.', timer:1700, showConfirmButton:false });
+                    })
+                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan Rekap', text:err?.message || 'Rekap harian gagal disimpan.' }))
+                    .saveJimpitanDailyReport(result.value.tanggal, result.value.petugas, result.value.pemasukanManual, result.value.keterangan, authToken);
+            });
+        }
+
         function renderJimpitan() {
     const perms = getPermissions();
     const btnBox = document.getElementById('box-btn-jimpitan');
@@ -2434,6 +3314,8 @@
     itemsKeluar.forEach(p => totalKeluar += Number(p.nominal || 0));
 
     const saldoJimpitan = totalMasuk - totalKeluar;
+    renderJimpitanDailyCard_();
+    renderJimpitanMonthlyCard_();
     
     const statTotal = document.getElementById('stat-jimpitan-total');
     if (statTotal) statTotal.textContent = formatRupiah(saldoJimpitan);
@@ -2460,7 +3342,8 @@
         const textColor = isMasuk ? 'text-amber-600' : 'text-rose-600';
 
         const teksKeterangan = cleanTransactionDisplayText(j.keterangan || j.ket || (isMasuk ? 'Jimpitan Ronda Malam' : 'Pengeluaran Kas'));
-        const namaPetugas = j.petugas || (isMasuk ? 'Petugas' : 'Admin');
+        const dailyRoster = isMasuk ? (getJimpitanDailyRecord_(j.tanggal)?.petugas || []) : [];
+        const namaPetugas = j.petugas || (dailyRoster.length ? dailyRoster.join(', ') : (isMasuk ? 'Petugas belum dicatat' : 'Admin'));
 
         const item = `
             <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center">
