@@ -741,13 +741,13 @@
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>
                             <p class="text-[9px] font-extrabold tracking-wider text-amber-700 uppercase">Rekap Harian</p>
-                            <h3 class="text-sm font-black text-slate-900">Jimpitan Hari Ini</h3>
+                            <h3 class="text-sm font-black text-slate-900">JIMPITAN HARI INI</h3>
                             <p id="jimpitan-today-date" class="text-[9px] text-slate-500 mt-0.5">-</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-calendar-day"></i></span>
                     </div>
                     <p id="jimpitan-today-total" class="text-2xl font-black text-amber-700">Rp 0</p>
-                    <p class="text-[9px] text-slate-500 mb-3">Total pemasukan jimpitan hari ini (hasil scan + pemasukan manual + pemasukan lain).</p>
+                    <p class="text-[9px] text-slate-500 mb-3">TOTAL PEMASUKAN</p>
                     <div class="grid grid-cols-3 gap-2 mb-3">
                         <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
                             <p class="text-[8px] font-bold text-emerald-700 uppercase">Scan QR</p>
@@ -783,7 +783,7 @@
                         <div>
                             <p class="text-[9px] font-extrabold tracking-wider text-slate-500 uppercase">Laporan Periode</p>
                             <h3 id="jimpitan-month-title" class="text-sm font-black text-slate-900">Kartu Jimpitan Bulanan</h3>
-                            <p class="text-[9px] text-slate-500 mt-0.5">Ringkasan seluruh titik dan pemasukan kas jimpitan.</p>
+                            <p class="text-[9px] text-slate-500 mt-0.5">RINGKASAN SELURUH PEMASUKAN</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fas fa-calendar-alt"></i></span>
                     </div>
@@ -819,7 +819,6 @@
                         <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5 col-span-2">
                             <p class="text-[8px] font-bold text-amber-700 uppercase">Selisih Pemasukan - Pengeluaran</p>
                             <p id="jimpitan-month-net" class="text-base font-black text-amber-900 mt-1">Rp 0</p>
-                            <p class="text-[9px] leading-relaxed text-amber-800 mt-1">Cara membaca: total pemasukan bulan ini dikurangi total pengeluaran bulan ini. Jika angkanya minus, berarti pengeluaran bulan ini lebih besar daripada pemasukan. Ini bukan saldo keseluruhan kas.</p>
                         </div>
                     </div>
                 </div>
@@ -959,14 +958,14 @@
                         <button id="btn-start-jimpitan-camera" type="button" onclick="startJimpitanScanner()" class="py-2.5 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold"><i class="fas fa-camera mr-1"></i>AKTIFKAN KAMERA</button>
                         <button id="btn-stop-jimpitan-camera" type="button" onclick="stopJimpitanScanner()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold" disabled><i class="fas fa-stop mr-1"></i>MATIKAN KAMERA</button>
                     </div>
-                    <p id="jimpitan-camera-status" class="text-[9px] text-slate-500 mt-2">Kamera hanya aktif setelah diizinkan oleh pengguna. Halaman perlu dibuka melalui HTTPS.</p>
+                    <p id="jimpitan-camera-status" class="text-[9px] text-slate-500 mt-2">Kamera hanya aktif setelah diizinkan oleh pengguna.</p>
                     <div class="border-t border-slate-100 mt-3 pt-3">
-                        <label for="jimpitan-qr-manual" class="block text-[9px] font-extrabold text-slate-600 mb-1">INPUT KODE TITIK / QR MANUAL</label>
+                        <label for="jimpitan-qr-manual" class="block text-[9px] font-extrabold text-slate-600 mb-1">INPUT KODE / QR MANUAL</label>
                         <div class="flex gap-2">
-                            <input id="jimpitan-qr-manual" type="text" autocomplete="off" autocapitalize="characters" placeholder="Contoh: JP-0001 atau tempel teks QR lengkap" class="min-w-0 flex-1 border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-medium">
-                            <button type="button" onclick="identifyJimpitanQr(document.getElementById('jimpitan-qr-manual').value)" class="px-3 py-2 bg-slate-800 text-white rounded-xl text-[10px] font-bold">Periksa</button>
+                            <input id="jimpitan-qr-manual" type="text" autocomplete="off" autocapitalize="characters" placeholder="Contoh: JP-0001" class="min-w-0 flex-1 border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-medium">
+                            <button type="button" onclick="identifyJimpitanQr(document.getElementById('jimpitan-qr-manual').value)" class="px-3 py-2 bg-slate-800 text-white rounded-xl text-[10px] font-bold">PERIKSA</button>
                         </div>
-                        <p class="text-[9px] text-slate-500 mt-1">Bisa masukkan kode yang tercetak pada label (mis. JP-0001), atau tempel seluruh teks QR resmi.</p>
+                        <p class="text-[9px] text-slate-500 mt-1">Masukkan kode yang tercetak pada QR resmi.</p>
                     </div>
                 </div>
 
@@ -1598,7 +1597,7 @@
                             <label class="font-bold text-slate-600 block mb-1">Password</label>
                             <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
                         </div>
-                        <p class="text-[9px] text-slate-400">Username dan password tidak diisi otomatis. Gunakan akun yang diberikan pengelola.</p>
+                        <p class="text-[9px] text-slate-400">Gunakan akun yang diberikan Developer.</p>
                     </div>
                 `,
                 showCancelButton: true,
@@ -3220,7 +3219,7 @@
             const prefix = `${year}-${String(month).padStart(2, '0')}`;
             const monthName = MONTHS[month - 1]?.name || String(month);
             const title = document.getElementById('jimpitan-month-title');
-            if (title) title.textContent = `Kartu Jimpitan ${monthName} ${year}`;
+            if (title) title.textContent = `Jimpitan ${monthName} ${year}`;
 
             const incomes = listPemasukanLain.filter(row =>
                 String(row.kas || '').trim().toLowerCase() === 'jimpitan' &&
@@ -3264,14 +3263,14 @@
             Swal.fire({
                 title: existing ? 'Ubah Rekap Jimpitan Harian' : 'Rekap Jimpitan Harian',
                 html: `<div class="text-left space-y-3 text-xs">
-                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal kegiatan</label><input id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Nama semua petugas (satu nama per baris)</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nBudi\nAndi\nSlamet\nRudi">${escapeHtml(names.join('\\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua petugas yang bertugas hari itu, meskipun tidak semuanya melakukan scan. Maksimal 8 nama.</p></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan manual tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi hanya uang tambahan yang belum tercatat dari scan QR. Isi 0 bila semua pemasukan sudah tercatat melalui scan.</p></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Keterangan (opsional)</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan kegiatan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal Kegiatan</label><input id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Nama Semua Petugas (Satu nama per baris)</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nBudi\nAndi\nSlamet\nRudi">${escapeHtml(names.join('\\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi pemasukan yang tidak tercatat dari scan QR. Isi 0 bila semua pemasukan sudah tercatat melalui scan.</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Keterangan (Opsional)</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan kegiatan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
                 </div>`,
                 showCancelButton: true,
-                confirmButtonText: 'Simpan Rekap Harian',
-                cancelButtonText: 'Batal',
+                confirmButtonText: 'SIMPAN ',
+                cancelButtonText: 'BATAL',
                 confirmButtonColor: '#d97706',
                 customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
                 preConfirm: () => {
