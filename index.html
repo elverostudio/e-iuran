@@ -989,10 +989,10 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="clearJimpitanScanSelection()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold">Batal</button>
-                        <button id="btn-save-jimpitan-scan" type="button" onclick="saveScannedJimpitan()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold"><i class="fas fa-check mr-1"></i>Simpan Setoran</button>
+                        <button type="button" onclick="clearJimpitanScanSelection()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold">BATAL</button>
+                        <button id="btn-save-jimpitan-scan" type="button" onclick="saveScannedJimpitan()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold"><i class="fas fa-check mr-1"></i>SIMPAN</button>
                     </div>
-                    <p class="text-[9px] text-slate-400">Nama seluruh petugas dicatat sekali pada Rekap Jimpitan Harian. Satu titik hanya dapat dicatat sekali pada tanggal yang sama.</p>
+                    <p class="text-[9px] text-slate-400">Nama seluruh petugas dicatat sekali pada Rekap Jimpitan Harian. Satu QR hanya dapat dicatat sekali pada tanggal yang sama.</p>
                 </div>
 
                 <div id="jimpitan-master-panel" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
@@ -1003,7 +1003,7 @@
                         </div>
                         <button type="button" onclick="openTitikJimpitanForm()" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-[9px] font-extrabold"><i class="fas fa-plus mr-1"></i>TAMBAH TITIK</button>
                     </div>
-                    <p class="text-[9px] text-slate-500 mb-3">Daftar ini terpisah dari direktori warga. Hanya rumah yang benar-benar dipasangi jimpitan yang didaftarkan.</p>
+                    <p class="text-[9px] text-slate-500 mb-3">Daftar ini terpisah dari direktori warga. Hanya rumah yang dipasangi jimpitan yang didaftarkan.</p>
                     <div id="titik-jimpitan-list" class="space-y-2">
                         <p class="text-[10px] text-slate-400 text-center py-4">Memuat master titik jimpitan...</p>
                     </div>
@@ -2456,7 +2456,7 @@
             const payload = point.qrPayload;
             const button = document.getElementById('btn-save-jimpitan-scan');
             if (button) { button.disabled = true; button.textContent = 'Menyimpan...'; }
-            Swal.fire({ title:'Menyimpan Setoran...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+            Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
             google.script.run.withSuccessHandler(resp => {
                 if (button) { button.disabled = false; button.innerHTML = '<i class="fas fa-check mr-1"></i>Simpan Setoran'; }
                 if (!resp || resp.status !== 'success') { Swal.fire({ icon:'error', title:'Gagal', text:'Setoran jimpitan tidak berhasil disimpan.' }); return; }
