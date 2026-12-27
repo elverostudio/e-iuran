@@ -2103,7 +2103,7 @@
                 }
             }).then(result => {
                 if (!result.isConfirmed) return;
-                Swal.fire({ title:'Menyimpan Titik Jimpitan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+                Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
                 google.script.run.withSuccessHandler(resp => {
                     if (!resp || resp.status !== 'success' || !resp.point) { Swal.fire({ icon:'error', title:'Gagal', text:'Titik jimpitan tidak berhasil disimpan.' }); return; }
                     const index = listTitikJimpitan.findIndex(p => p.id === resp.point.id);
