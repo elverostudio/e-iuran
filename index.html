@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id-ID">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9, user-scalable=no">
@@ -981,7 +981,7 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label for="jimpitan-scan-date" class="block text-[9px] font-bold text-slate-600 mb-1">Tanggal Setor</label>
-                            <input id="jimpitan-scan-date" type="date" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
+                            <input lang="id-ID" id="jimpitan-scan-date" type="date" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
                         </div>
                         <div>
                             <label for="jimpitan-scan-amount" class="block text-[9px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
@@ -1162,6 +1162,49 @@
             { id: 7, name: 'Juli' }, { id: 8, name: 'Agustus' }, { id: 9, name: 'September' },
             { id: 10, name: 'Oktober' }, { id: 11, name: 'November' }, { id: 12, name: 'Desember' }
         ];
+
+        // Standar tampilan tanggal aplikasi: DD/MM/YYYY.
+        // Nilai internal/API tetap ISO (YYYY-MM-DD) agar sinkronisasi dan pengurutan aman.
+        function formatTanggalDisplay_(value, includeTime = false) {
+            if (value === null || value === undefined || value === '') return '-';
+            if (value instanceof Date && !Number.isNaN(value.getTime())) {
+                const dd = String(value.getDate()).padStart(2, '0');
+                const mm = String(value.getMonth() + 1).padStart(2, '0');
+                const yyyy = value.getFullYear();
+                const time = includeTime
+                    ? ` ${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}${value.getSeconds() ? ':' + String(value.getSeconds()).padStart(2, '0') : ''}`
+                    : '';
+                return `${dd}/${mm}/${yyyy}${time}`;
+            }
+
+            const text = String(value).trim();
+            if (!text || text === '-') return '-';
+
+            // YYYY-MM-DD / YYYY/MM/DD, dengan atau tanpa jam.
+            let match = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s](\d{2}:\d{2}(?::\d{2})?))?/);
+            if (match) {
+                const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+                const check = new Date(year, month - 1, day);
+                if (check.getFullYear() === year && check.getMonth() + 1 === month && check.getDate() === day) {
+                    return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}${includeTime && match[4] ? ' ' + match[4] : ''}`;
+                }
+            }
+
+            // DD/MM/YYYY atau DD-MM-YYYY (format lama/format Indonesia).
+            match = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:[T\s](\d{2}:\d{2}(?::\d{2})?))?/);
+            if (match) {
+                const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+                const check = new Date(year, month - 1, day);
+                if (check.getFullYear() === year && check.getMonth() + 1 === month && check.getDate() === day) {
+                    return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}${includeTime && match[4] ? ' ' + match[4] : ''}`;
+                }
+            }
+
+            // Fallback untuk nilai Date string yang masih valid.
+            const parsed = new Date(text);
+            if (!Number.isNaN(parsed.getTime())) return formatTanggalDisplay_(parsed, includeTime);
+            return text;
+        }
 
         // Periode berjalan mengikuti tanggal aktual di zona waktu RT 03 (Asia/Jakarta).
         function getRealtimePeriod_() {
@@ -1777,8 +1820,7 @@
                 const statusClass = status === 'AKTIF' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : status === 'DIPINJAM' ? 'bg-sky-50 text-sky-700 border-sky-200' : status === 'HILANG' || status === 'TIDAK_AKTIF' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200';
                 const kindLabel = item.jenis === 'HABIS_PAKAI' ? 'Barang Habis Pakai' : 'Aset RT';
                 const tanggalRaw = String(item.tanggalPerolehan || '').trim();
-                const tanggalMatch = tanggalRaw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                const tanggalLabel = tanggalMatch ? `${tanggalMatch[3]}/${tanggalMatch[2]}/${tanggalMatch[1]}` : (tanggalRaw || 'Belum dicatat');
+                const tanggalLabel = tanggalRaw ? formatTanggalDisplay_(tanggalRaw) : 'Belum dicatat';
                 const keteranganLabel = String(item.keterangan || '').trim();
                 return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5">
                     <div class="flex items-start gap-3">
@@ -1825,7 +1867,7 @@
                         <div><label class="font-bold text-slate-600 block mb-1">Kondisi Barang</label><select id="inv-kondisi" class="swal2-select !m-0 !w-full !text-xs"><option value="BAIK" ${item.kondisi === 'BAIK' ? 'selected' : ''}>Baik</option><option value="PERLU_PERBAIKAN" ${item.kondisi === 'PERLU_PERBAIKAN' ? 'selected' : ''}>Perlu Perbaikan</option><option value="RUSAK" ${item.kondisi === 'RUSAK' ? 'selected' : ''}>Rusak</option><option value="HABIS" ${item.kondisi === 'HABIS' ? 'selected' : ''}>Habis / Kosong</option></select></div>
                         <div><label class="font-bold text-slate-600 block mb-1">Status Barang</label><select id="inv-status" class="swal2-select !m-0 !w-full !text-xs"><option value="AKTIF" ${(item.status || 'AKTIF') === 'AKTIF' ? 'selected' : ''}>Aktif</option><option value="TIDAK_AKTIF" ${item.status === 'TIDAK_AKTIF' ? 'selected' : ''}>Tidak Aktif</option><option value="DIPINJAM" ${item.status === 'DIPINJAM' ? 'selected' : ''}>Dipinjam</option><option value="DALAM_PERBAIKAN" ${item.status === 'DALAM_PERBAIKAN' ? 'selected' : ''}>Dalam Perbaikan</option><option value="HILANG" ${item.status === 'HILANG' ? 'selected' : ''}>Hilang</option><option value="HABIS" ${item.status === 'HABIS' ? 'selected' : ''}>Habis</option><option value="LAINNYA" ${item.status === 'LAINNYA' ? 'selected' : ''}>Lainnya</option></select></div>
                     </div>
-                    <div><label class="font-bold text-slate-600 block mb-1">Tanggal Perolehan</label><input id="inv-tanggal" type="date" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.tanggalPerolehan || '')}"></div>
+                    <div><label class="font-bold text-slate-600 block mb-1">Tanggal Perolehan</label><input lang="id-ID" id="inv-tanggal" type="date" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.tanggalPerolehan || '')}"></div>
                     <div><label class="font-bold text-slate-600 block mb-1">Lokasi Penyimpanan</label><input id="inv-lokasi" class="swal2-input !m-0 !w-full !text-xs" value="${escapeHtml(item.lokasi || '')}" placeholder="Balai RT / Pos Ronda"></div>
                     <div><label class="font-bold text-slate-600 block mb-1">Keterangan</label><textarea id="inv-keterangan" class="swal2-textarea !m-0 !w-full !text-xs" placeholder="Catatan tambahan">${escapeHtml(item.keterangan || '')}</textarea></div>
                 </div>`,
@@ -2075,15 +2117,15 @@
                     ${existing ? `<p class="text-[10px] font-black text-slate-700">Kode: ${escapeHtml(existing.id)} (tetap)</p>` : ''}
                     <div><label class="block font-bold text-slate-600 mb-1">Nama *</label><input id="jp-nama" maxlength="100" value="${escapeHtml(existing?.namaPenghuni || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nama pemilik rumah"></div>
                     <div><label class="block font-bold text-slate-600 mb-1">No Rumah / Lokasi *</label><input id="jp-lokasi" maxlength="120" value="${escapeHtml(existing?.lokasiRumah || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh: No. 03 / Dekat Pos Ronda"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Alamat (opsional)</label><input id="jp-alamat" maxlength="200" value="${escapeHtml(existing?.alamat || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Alamat atau RT/RW"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Nomor HP (opsional)</label><input id="jp-hp" maxlength="30" value="${escapeHtml(existing?.noHp || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nomor kontak"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal pemasangan</label><input id="jp-tanggal" type="date" value="${escapeHtml(existing?.tanggalPasang || getTodayJimpitanISO_())}" class="w-full border border-slate-200 rounded-xl p-2.5"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Alamat (Opsional)</label><input id="jp-alamat" maxlength="200" value="${escapeHtml(existing?.alamat || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Alamat atau RT/RW"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Nomor HP (Opsional)</label><input id="jp-hp" maxlength="30" value="${escapeHtml(existing?.noHp || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nomor kontak"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal Instalasi</label><input lang="id-ID" id="jp-tanggal" type="date" value="${escapeHtml(existing?.tanggalPasang || getTodayJimpitanISO_())}" class="w-full border border-slate-200 rounded-xl p-2.5"></div>
                     <div><label class="block font-bold text-slate-600 mb-1">Status</label><select id="jp-status" class="w-full border border-slate-200 rounded-xl p-2.5"><option value="AKTIF" ${!existing || existing.status === 'AKTIF' ? 'selected' : ''}>Aktif</option><option value="NONAKTIF" ${existing?.status === 'NONAKTIF' ? 'selected' : ''}>Nonaktif</option></select></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Keterangan (opsional)</label><textarea id="jp-keterangan" rows="2" maxlength="300" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan lokasi atau pemasangan">${escapeHtml(existing?.keterangan || '')}</textarea></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Keterangan (Opsional)</label><textarea id="jp-keterangan" rows="2" maxlength="300" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan lokasi atau pemasangan">${escapeHtml(existing?.keterangan || '')}</textarea></div>
                 </div>`,
                 showCancelButton: true,
-                confirmButtonText: existing ? 'Simpan Perubahan' : 'Daftarkan & Buat QR',
-                cancelButtonText: 'Batal',
+                confirmButtonText: existing ? 'Simpan Perubahan' : 'DAFTAR & BUAT QR',
+                cancelButtonText: 'BATAL',
                 confirmButtonColor: '#d97706',
                 customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
                 preConfirm: () => {
@@ -2397,10 +2439,10 @@
                 const looksLikePayload = parts.length > 1 && parts[0].toUpperCase() === 'EIURAN-JIMPITAN';
                 Swal.fire({
                     icon:'error',
-                    title: looksLikePayload ? 'QR Tidak Cocok' : 'Kode Titik Tidak Ditemukan',
+                    title: looksLikePayload ? 'QR Tidak Cocok' : 'Kode Tidak Ditemukan',
                     text: looksLikePayload
-                        ? 'Teks QR terbaca, tetapi tokennya tidak cocok dengan Master Titik Jimpitan. Gunakan QR resmi dari aplikasi.'
-                        : 'Masukkan kode yang tertera pada label, misalnya JP-0001, atau tempel seluruh teks QR resmi. Pastikan daftar master titik sudah termuat.'
+                        ? 'Teks QR terbaca, tetapi token tidak cocok dengan Database. Gunakan QR resmi dari aplikasi.'
+                        : 'Masukkan kode yang tertera pada QR resmi dari aplikasi, Contoh JP-0001.'
                 });
                 return;
             }
@@ -2419,7 +2461,7 @@
                 String(row.status || 'ACTIVE').toUpperCase() !== 'VOID'
             );
             if (duplicate) {
-                Swal.fire({ icon:'warning', title:'Sudah Tercatat', text:`${point.id} • ${point.namaPenghuni} sudah memiliki transaksi jimpitan pada ${dateValue}.` });
+                Swal.fire({ icon:'warning', title:'Sudah Tercatat', text:`${point.id} • ${point.namaPenghuni} sudah memiliki transaksi jimpitan pada ${formatTanggalDisplay_(dateValue)}.` });
                 return;
             }
 
@@ -2486,7 +2528,7 @@
                 Swal.fire({
                     icon:'success',
                     title:'Setoran Tercatat',
-                    html:`<div class="text-xs text-slate-600">${escapeHtml(resp.titikJimpitanId)} • ${escapeHtml(resp.namaPenghuni)}<br>${escapeHtml(resp.tanggal)}<br><b class="text-emerald-700">${formatRupiah(resp.nominal)}</b></div>`,
+                    html:`<div class="text-xs text-slate-600">${escapeHtml(resp.titikJimpitanId)} • ${escapeHtml(resp.namaPenghuni)}<br>${escapeHtml(formatTanggalDisplay_(resp.tanggal))}<br><b class="text-emerald-700">${formatRupiah(resp.nominal)}</b></div>`,
                     timer:1500,
                     showConfirmButton:false
                 });
@@ -2743,7 +2785,7 @@
                         <p><span class="text-slate-500">Nama Warga:</span> <br><strong class="text-slate-800">${warga.nama.toUpperCase()}</strong></p>
                         <div class="pt-2 border-t border-slate-200">
                             <label class="text-slate-500 block mb-1">Tanggal Transaksi:</label>
-                            <input type="date" id="tanggal-transaksi-iuran" value="${new Date().toISOString().slice(0,10)}" class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input lang="id-ID" type="date" id="tanggal-transaksi-iuran" value="${getTodayJimpitanISO_()}" class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
                         <p class="pt-2 border-t border-slate-200"><span class="text-slate-500">Nominal Tagihan:</span> <br><strong class="text-base text-blue-600">${formatRupiah(theme.nominal)}</strong></p>
                     </div>
@@ -2757,7 +2799,7 @@
                 customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' }
             }).then((result) => {
                 if (result.isConfirmed) {
-                    const tanggalTransaksi = document.getElementById('tanggal-transaksi-iuran')?.value || new Date().toISOString().slice(0,10);
+                    const tanggalTransaksi = document.getElementById('tanggal-transaksi-iuran')?.value || getTodayJimpitanISO_();
                     if (!tanggalTransaksi) {
                         Swal.fire({ icon:'warning', title:'Tanggal Transaksi Wajib', text:'Pilih tanggal transaksi sebelum menyimpan pembayaran.' });
                         return;
@@ -2868,10 +2910,10 @@
                 kasType: String(data.kasType || ''),
                 kasName: String(data.kasName || '-'),
                 nominal: Number(data.nominal || 0),
-                periodeLabel: String(data.periodeLabel || '-'),
+                periodeLabel: formatTanggalDisplay_(data.periodeLabel || '-'),
                 refNo: String(data.refNo || ('KUT-' + Date.now().toString().slice(-6))),
                 tanggalTransaksi: String(data.tanggalTransaksi || ''),
-                tanggalVerifikasi: String(data.tanggalVerifikasi || new Date().toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' })),
+                tanggalVerifikasi: formatTanggalDisplay_(data.tanggalVerifikasi || new Date()),
                 keterangan: String(data.keterangan || ''),
                 metode: String(data.metode || ''),
                 kategori: String(data.kategori || '')
@@ -2884,7 +2926,7 @@
             if (!r || String(r.jenis || '').toUpperCase() === 'IURAN') return '';
             const labelUtama = r.jenis === 'PEMASUKAN' ? 'Total Penerimaan' : 'Total Pengeluaran';
             const status = r.jenis === 'PENGELUARAN' ? 'DICATAT' : 'LUNAS';
-            const periodeLabel = String(r.periodeLabel || '-');
+            const periodeLabel = formatTanggalDisplay_(r.periodeLabel || '-');
             return `
                 <div id="kwitansi-export-wrap" class="bg-slate-50 p-2 rounded-xl">
                     <div id="kwitansi-card" style="width:100%;box-sizing:border-box;background:#fff;border:1px solid #e2e8f0;padding:16px;border-radius:14px;text-align:left;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">
@@ -2911,7 +2953,7 @@
                             <span style="font-weight:900;color:#0f172a;font-size:15px;">${formatRupiah(r.nominal)}</span>
                         </div>
                         <div style="padding-top:8px;border-top:1px solid #f1f5f9;margin-top:10px;display:flex;justify-content:space-between;align-items:end;font-size:9px;color:#94a3b8;">
-                            <div><div>Diverifikasi Sistem:</div><div style="font-weight:800;color:#475569;">${escapeReceiptText(r.tanggalVerifikasi)}</div></div>
+                            <div><div>Diverifikasi Sistem:</div><div style="font-weight:800;color:#475569;">${escapeReceiptText(formatTanggalDisplay_(r.tanggalVerifikasi, true))}</div></div>
                             <div style="font-family:monospace;font-size:8px;">[ELDATABASE]</div>
                         </div>
                     </div>
@@ -3005,7 +3047,7 @@
                 </div>
 
                 <div class="flex justify-between items-center mt-5 pt-2 border-t border-dashed border-slate-200 text-[9px] font-bold text-slate-400 uppercase tracking-wider">
-                    <div>System Verified:<br><span class="text-slate-500">${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
+                    <div>System Verified:<br><span class="text-slate-500">${formatTanggalDisplay_(new Date())}</span></div>
                     <div class="text-slate-300">[ ELDATABASE ]</div>
                 </div>
             </div>
@@ -3040,7 +3082,7 @@
         kasType: trx.kas,
         kasName,
         nominal: trx.nominal,
-        periodeLabel: trx.tanggal || '-',
+        periodeLabel: formatTanggalDisplay_(trx.tanggal),
         refNo: 'KU-' + String(trx.id || Date.now()).replace(/[^A-Za-z0-9-]/g, '').slice(-12),
         kategori: trx.kategori || '',
         metode: trx.metode || '',
@@ -3202,9 +3244,22 @@
             const today = getTodayJimpitanISO_();
             const summary = getJimpitanDailyBreakdown_(today);
             const monthName = MONTHS[Number(today.slice(5, 7)) - 1]?.name || '';
-            const dateLabel = `${Number(today.slice(8, 10))} ${monthName} ${today.slice(0, 4)}`;
+            const dateLabel = formatTanggalDisplay_(today);
             const report = summary.report;
-            const officers = Array.isArray(report?.petugas) ? report.petugas : [];
+            const rawOfficers = Array.isArray(report?.petugas) ? report.petugas : [];
+            const officerSeen = new Set();
+            const officers = rawOfficers.flatMap(value => String(value ?? '')
+                .replace(/\\r\\n|\\n|\\r/g, '\n')
+                .replace(/\r\n?/g, '\n')
+                .split(/[\n,;]+/)
+                .map(name => name.trim().replace(/\s+/g, ' '))
+                .filter(Boolean))
+                .filter(name => {
+                    const key = name.toLowerCase();
+                    if (officerSeen.has(key)) return false;
+                    officerSeen.add(key);
+                    return true;
+                });
             const canEdit = !!authToken && getPermissions().scanJimpitan;
             const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
             setText('jimpitan-today-date', dateLabel);
@@ -3288,9 +3343,9 @@
             Swal.fire({
                 title: existing ? 'Ubah Rekap Jimpitan Harian' : 'Rekap Jimpitan Harian',
                 html: `<div class="text-left space-y-3 text-xs">
-                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal Kegiatan</label><input id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Semua Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nAri\nSendor\nKimcil\nAsep">${escapeHtml(names.join('\\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi pemasukan yang tidak tercatat dari scan QR. Isi 0 bila semua pemasukan sudah tercatat melalui scan.</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Tanggal Jimpitan</label><input lang="id-ID" id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nSendor\nAri\nKimcil\nAsep">${escapeHtml(names.join('\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi pemasukan diluar scan QR. Isi 0 bila tidak ada pemasukan tambahan.</p></div>
                     <div><label class="block font-bold text-slate-600 mb-1">Keterangan</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan pemasukan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
                 </div>`,
                 showCancelButton: true,
@@ -3301,7 +3356,8 @@
                 preConfirm: () => {
                     const selectedDate = document.getElementById('jdh-date')?.value || '';
                     const rawNames = document.getElementById('jdh-officers')?.value || '';
-                    const petugas = rawNames.split(/[\n,;]+/).map(name => name.trim().replace(/\s+/g, ' ')).filter(Boolean);
+                    const normalizedNames = rawNames.replace(/\\r\\n|\\n|\\r/g, '\n').replace(/\r\n?/g, '\n');
+                    const petugas = normalizedNames.split(/[\n,;]+/).map(name => name.trim().replace(/\s+/g, ' ')).filter(Boolean);
                     const uniqueNames = [...new Map(petugas.map(name => [name.toLowerCase(), name])).values()];
                     const manual = Number(document.getElementById('jdh-manual')?.value || 0);
                     if (!selectedDate) { Swal.showValidationMessage('Tanggal wajib dipilih.'); return false; }
@@ -3313,7 +3369,7 @@
                 }
             }).then(result => {
                 if (!result.isConfirmed) return;
-                Swal.fire({ title:'Menyimpan Rekap...', allowOutsideClick:false, didOpen:()=>Swal.showLoading() });
+                Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:()=>Swal.showLoading() });
                 google.script.run
                     .withSuccessHandler(response => {
                         if (!response || response.status !== 'success' || !response.daily) {
@@ -3353,7 +3409,7 @@
                         renderLPJ();
                         Swal.fire({ icon:'success', title:'Rekap Harian Tersimpan', text:'Nama seluruh petugas dan pemasukan manual telah dicatat untuk tanggal tersebut.', timer:1700, showConfirmButton:false });
                     })
-                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan Rekap', text:err?.message || 'Rekap harian gagal disimpan.' }))
+                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan', text:err?.message || 'Rekap harian gagal disimpan.' }))
                     .saveJimpitanDailyReport(result.value.tanggal, result.value.petugas, result.value.pemasukanManual, result.value.keterangan, authToken);
             });
         }
@@ -3417,7 +3473,7 @@
                     </div>
                     <div class="min-w-0 flex-1">
                         <h4 class="text-xs font-bold text-slate-800 truncate">${escapeHtml(teksKeterangan)}</h4>
-                        <p class="text-[10px] text-slate-900">${j.tanggal || '-'} • Petugas: ${escapeHtml(namaPetugas)}</p>
+                        <p class="text-[10px] text-slate-900">${escapeHtml(formatTanggalDisplay_(j.tanggal))} • Petugas: ${escapeHtml(namaPetugas)}</p>
                     </div>
                 </div>
                 <p class="font-black ${textColor} text-xs shrink-0 ml-2">${sign} ${formatRupiah(Number(j.nominal) || 0)}</p>
@@ -3443,7 +3499,7 @@
             <div class="text-left space-y-3 text-xs">
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Tanggal Jimpitan</label>
-                    <input type="date" id="j-tgl" value="${dataLama ? dataLama.tanggal : new Date().toISOString().split('T')[0]}" class="w-full border p-2 rounded-xl text-xs font-bold">
+                    <input lang="id-ID" type="date" id="j-tgl" value="${dataLama ? dataLama.tanggal : getTodayJimpitanISO_()}" class="w-full border p-2 rounded-xl text-xs font-bold">
                 </div>
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Petugas Ronda</label>
@@ -3564,7 +3620,7 @@
                 <div class="py-2 border-b border-slate-100 last:border-0">
                     <div class="flex justify-between gap-2">
                         <span class="text-[10px] font-extrabold text-slate-700">${escapeHtml(x.aksi || '-')} • ${escapeHtml(x.modul || '-')}</span>
-                        <span class="text-[9px] text-slate-400 shrink-0">${escapeHtml(x.timestamp || '-')}</span>
+                        <span class="text-[9px] text-slate-400 shrink-0">${escapeHtml(formatTanggalDisplay_(x.timestamp || '-', true))}</span>
                     </div>
                     <div class="text-[9px] text-slate-500 mt-0.5">${escapeHtml(x.role || '-')} ${x.kas ? '• ' + escapeHtml(x.kas) : ''}</div>
                     <div class="text-[10px] text-slate-600 mt-0.5">${escapeHtml(x.detail || '-')}</div>
@@ -3630,7 +3686,7 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-1.5">
                             <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700">PEMASUKAN IURAN</span>
-                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</span>
+                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(formatTanggalDisplay_(t.tanggal))}</span>
                         </div>
                         <p class="text-[10px] text-slate-700 mt-1">${escapeHtml(cleanTransactionDisplayText(t.ket || '-'))}</p>
                     </div>
@@ -3656,7 +3712,7 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-1.5">
                             <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md ${t.jenis === 'PEMASUKAN' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escapeHtml(t.jenis)}</span>
-                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</span>
+                            <span class="text-[9px] font-bold text-slate-500">${escapeHtml(formatTanggalDisplay_(t.tanggal))}</span>
                         </div>
                         <p class="text-[10px] text-slate-700 mt-1">${escapeHtml(cleanTransactionDisplayText(t.ket || '-'))}</p>
                     </div>
@@ -3697,7 +3753,7 @@
                 return `
                 <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-0">
                     <div class="min-w-0 flex-1">
-                        <p class="text-[9px] font-bold text-slate-500">${escapeHtml(t.tanggal || '-')}</p>
+                        <p class="text-[9px] font-bold text-slate-500">${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
                         <p class="text-[10px] text-slate-700 mt-0.5">${escapeHtml(cleanTransactionDisplayText(t.keterangan || t.ket || '-'))}</p>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
@@ -3904,7 +3960,7 @@
             return `
             <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
                 <div class="min-w-0 flex-1">
-                    <p class="text-[10px] font-bold ${t.jenis === 'PEMASUKAN' ? 'text-emerald-700' : 'text-rose-700'}">${t.jenis} • ${t.tanggal || '-'}</p>
+                    <p class="text-[10px] font-bold ${t.jenis === 'PEMASUKAN' ? 'text-emerald-700' : 'text-rose-700'}">${t.jenis} • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
                     <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket))}</p>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -3957,7 +4013,7 @@
                     <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Riwayat Pengeluaran</p>
                     ${pengeluaranKas.length > 0 ? pengeluaranKas.map(p => `
                         <div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
-                            <span class="text-[10px] text-slate-600 truncate pr-2">${p.tanggal || '-'} - ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
+                            <span class="text-[10px] text-slate-600 truncate pr-2">${escapeHtml(formatTanggalDisplay_(p.tanggal))} - ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
                             <span class="text-[10px] font-bold text-rose-600 whitespace-nowrap">- ${formatRupiah(Number(p.nominal) || 0)}</span>
                         </div>
                     `).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada pengeluaran.</p>'}
@@ -4040,7 +4096,7 @@
             return `
                 <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
                     <div class="min-w-0 flex-1">
-                        <p class="text-[10px] font-bold ${isIncome ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel} • ${t.tanggal || '-'}</p>
+                        <p class="text-[10px] font-bold ${isIncome ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel} • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
                         <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket || t.keterangan || '-'))}</p>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
@@ -4055,7 +4111,7 @@
         const iuranHtml = iuranPreview.length ? iuranPreview.map(t => `
             <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
                 <div class="min-w-0 flex-1">
-                    <p class="text-[10px] font-bold text-emerald-700">PEMASUKAN IURAN • ${t.tanggal || '-'}</p>
+                    <p class="text-[10px] font-bold text-emerald-700">PEMASUKAN IURAN • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
                     <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket))}</p>
                 </div>
                 <span class="text-[10px] font-bold text-emerald-600 whitespace-nowrap">${formatRupiah(Number(t.nominal) || 0)}</span>
@@ -4119,7 +4175,7 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
                     ${pemasukanPreview.length ? pemasukanPreview.map(p => `
                         <div class="flex justify-between items-center py-1.5 border-b border-emerald-100 last:border-0 gap-1.5">
                             <div class="min-w-0 flex-1">
-                                <span class="text-[9px] text-slate-600 truncate block">${p.tanggal || '-'} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
+                                <span class="text-[9px] text-slate-600 truncate block">${escapeHtml(formatTanggalDisplay_(p.tanggal))} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <span class="text-[9px] font-black text-emerald-600 whitespace-nowrap">+ ${formatRupiah(Number(p.nominal) || 0)}</span>
@@ -4139,7 +4195,7 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
                     ${pengeluaranPreview.length ? pengeluaranPreview.map(p => `
                         <div class="flex justify-between items-center py-1.5 border-b border-rose-100 last:border-0 gap-1.5">
                             <div class="min-w-0 flex-1">
-                                <span class="text-[9px] text-slate-600 truncate block">${p.tanggal || '-'} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
+                                <span class="text-[9px] text-slate-600 truncate block">${escapeHtml(formatTanggalDisplay_(p.tanggal))} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <span class="text-[9px] font-black text-rose-600 whitespace-nowrap">- ${formatRupiah(Number(p.nominal) || 0)}</span>
@@ -4178,7 +4234,7 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
             <div class="text-left space-y-2.5 text-xs mt-2">
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Tanggal Transaksi</label>
-                    <input type="date" id="in-tgl" value="${new Date().toISOString().split('T')[0]}" class="w-full border border-slate-200 p-2 rounded-xl text-xs font-bold">
+                    <input lang="id-ID" type="date" id="in-tgl" value="${getTodayJimpitanISO_()}" class="w-full border border-slate-200 p-2 rounded-xl text-xs font-bold">
                 </div>
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Kategori Pemasukan</label>
@@ -4260,7 +4316,7 @@ function openModalPengeluaran(kasType) {
             <div class="text-left space-y-2.5 text-xs mt-2">
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Tanggal Pengeluaran</label>
-                    <input type="date" id="exp-tgl" value="${new Date().toISOString().split('T')[0]}" class="w-full border border-slate-200 p-2 rounded-xl text-xs font-bold">
+                    <input lang="id-ID" type="date" id="exp-tgl" value="${getTodayJimpitanISO_()}" class="w-full border border-slate-200 p-2 rounded-xl text-xs font-bold">
                 </div>
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Kategori Pengeluaran</label>
@@ -4340,7 +4396,17 @@ function openModalPengeluaran(kasType) {
         function _lpjNormalizeDate_(raw) {
             const s = String(raw || '').trim();
             if (!s) return null;
-            const dt = new Date(s.length <= 10 ? s + 'T00:00:00' : s);
+            let match = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+            if (match) {
+                const dt = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+                return Number.isNaN(dt.getTime()) ? null : dt;
+            }
+            match = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+            if (match) {
+                const dt = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+                return Number.isNaN(dt.getTime()) ? null : dt;
+            }
+            const dt = new Date(s);
             return Number.isNaN(dt.getTime()) ? null : dt;
         }
 
@@ -4351,10 +4417,7 @@ function openModalPengeluaran(kasType) {
 
         function _lpjFormatDate_(raw) {
             const dt = _lpjNormalizeDate_(raw);
-            if (!dt) return '-';
-            const dd = String(dt.getDate()).padStart(2, '0');
-            const mm = String(dt.getMonth() + 1).padStart(2, '0');
-            return `${dd}-${mm}-${dt.getFullYear()}`;
+            return dt ? formatTanggalDisplay_(dt) : '-';
         }
 
         function _lpjGetIuranEntries_(kasType, year, monthIndexFilter = null) {
@@ -5219,7 +5282,7 @@ function eksekusiHapusTransaksiDariModal() {
     Swal.fire({title:'Membatalkan...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run.withSuccessHandler(response=>{
-            if(response?.status==='success'){ const target=(type==='pemasukan'?listPemasukanLain:listPengeluaran).find(x=>String(x.id)===String(id)); if(target){ target.status='VOID'; target.voidReason=reason; } renderLPJ(); renderJimpitan(); Swal.fire({icon:'success',title:'Transaksi VOID',text:'Transaksi dibatalkan tanpa menghapus histori.',timer:1100,showConfirmButton:false}); }
+            if(response?.status==='success'){ const target=(type==='pemasukan'?listPemasukanLain:listPengeluaran).find(x=>String(x.id)===String(id)); if(target){ target.status='VOID'; target.voidReason=reason; } if(response.dailyCleared && response.daily){ const day=String(response.daily.tanggal||'').slice(0,10); const dailyIndex=listJimpitanHarian.findIndex(row=>String(row.tanggal||'').slice(0,10)===day); const cleared={...response.daily,updatedAt:new Date().toISOString(),updatedBy:ROLES[currentRoleIndex]?.id||''}; if(dailyIndex>=0) listJimpitanHarian[dailyIndex]=cleared; else listJimpitanHarian.push(cleared); } renderLPJ(); renderJimpitan(); Swal.fire({icon:'success',title:'Transaksi VOID',text:response.dailyCleared?'Transaksi dibatalkan dan rekap petugas hari tersebut otomatis dikosongkan.':'Transaksi dibatalkan tanpa menghapus histori.',timer:1300,showConfirmButton:false}); }
             else Swal.fire({icon:'warning',title:'Tidak Ada Perubahan',text:'Transaksi tidak ditemukan atau sudah VOID.'});
         }).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal Membatalkan',text:err?.message||'Transaksi gagal dibatalkan.'})).deleteTransaction(type,id,authToken,reason);
     }
@@ -5245,7 +5308,7 @@ function aksiEditTransaksi(type, idEdit) {
             <div class="text-left space-y-3 text-xs">
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Tanggal Transaksi</label>
-                    <input type="date" id="edit-tx-tgl" value="${dataLama.tanggal || ''}" class="w-full border p-2 rounded-xl text-xs font-bold">
+                    <input lang="id-ID" type="date" id="edit-tx-tgl" value="${dataLama.tanggal || ''}" class="w-full border p-2 rounded-xl text-xs font-bold">
                 </div>
                 <div>
                     <label class="font-bold text-slate-600 block mb-1">Keterangan / Keperluan</label>
