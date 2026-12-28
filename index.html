@@ -362,28 +362,7 @@
             #main-content span {
                 line-height: 1.45;
             }
-            /* Replace tiny Tailwind utility sizes with readable mobile sizes. */
-            #main-content [class*="text-[7px]"],
-            #main-content [class*="text-[8px]"],
-            #main-content [class*="text-[9px]"] {
-                font-size: 13px !important;
-                line-height: 1.45 !important;
-            }
-            #main-content [class*="text-[10px]"],
-            #main-content [class*="text-[11px]"],
-            #main-content .text-xs {
-                font-size: 14px !important;
-                line-height: 1.45 !important;
-            }
-            #main-content [class*="text-[12px]"],
-            #main-content .text-sm {
-                font-size: 15px !important;
-                line-height: 1.45 !important;
-            }
-            #main-content [class*="text-[13px]"],
-            #main-content .text-base {
-                font-size: 16px !important;
-            }
+            /* Keep each component's authored text scale on small screens. */
             /* Make secondary copy dark enough to read on phone brightness. */
             #main-content [class*="text-slate-300"],
             #main-content [class*="text-slate-400"],
@@ -401,11 +380,6 @@
             #app-container > nav [class*="text-slate-400"],
             #app-container > nav [class*="text-slate-500"] {
                 color: #475569 !important;
-            }
-            #app-container header [class*="text-[9px]"],
-            #app-container > nav [class*="text-[9px]"],
-            #app-container > nav [class*="text-[10px]"] {
-                font-size: 12px !important;
             }
             /* Comfortable touch targets and controls. */
             #main-content button,
@@ -454,6 +428,193 @@
             .swal2-popup select,
             .swal2-popup textarea { font-size: 16px !important; min-height: 46px !important; }
         }
+
+
+        /* Mobile-only layout repair for the three standardized cash cards. */
+        @media (max-width: 640px) {
+            #main-content #sec-kas .kas-account-card {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+                padding: 12px !important;
+                border-radius: 16px !important;
+                overflow: hidden;
+            }
+            #main-content #sec-kas .kas-card-header {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                min-width: 0;
+            }
+            #main-content #sec-kas .kas-card-title {
+                min-width: 0;
+                margin: 0;
+                font-size: 13px !important;
+                line-height: 1.35 !important;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-card-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                gap: 8px;
+            }
+            #main-content #sec-kas .kas-card-actions button {
+                min-width: 0;
+                min-height: 40px !important;
+                padding: 8px 6px !important;
+                font-size: 11px !important;
+                line-height: 1.25 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-summary-card {
+                min-width: 0;
+                padding: 12px !important;
+                border-radius: 14px !important;
+            }
+            #main-content #sec-kas .kas-balance-block,
+            #main-content #sec-kas .kas-balance-layout {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 9px;
+                min-width: 0;
+            }
+            #main-content #sec-kas .kas-summary-label {
+                display: inline-block;
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-summary-amount {
+                display: block;
+                max-width: 100%;
+                font-size: 21px !important;
+                line-height: 1.2 !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            #main-content #sec-kas .kas-balance-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                gap: 8px;
+            }
+            #main-content #sec-kas .kas-balance-actions button {
+                min-width: 0;
+                min-height: 42px !important;
+                padding: 8px 6px !important;
+                font-size: 11px !important;
+                line-height: 1.25 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            #main-content #sec-kas .kas-summary-grid > div {
+                min-width: 0;
+                overflow: hidden;
+            }
+            #main-content #sec-kas .kas-summary-value {
+                display: inline-block;
+                max-width: 100%;
+                margin-top: 3px;
+                font-size: 13px !important;
+                line-height: 1.35 !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            #main-content #sec-kas .kas-primary-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            #main-content #sec-kas .kas-primary-actions button {
+                min-width: 0;
+                min-height: 42px !important;
+                padding: 8px 6px !important;
+                font-size: 12px !important;
+                line-height: 1.25 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-report-stack {
+                gap: 9px;
+                margin-top: 12px;
+            }
+            #main-content #sec-kas .kas-report-btn {
+                display: grid;
+                grid-template-columns: 40px minmax(0, 1fr) 13px;
+                align-items: center;
+                gap: 9px;
+                width: 100%;
+                min-width: 0;
+                min-height: 64px !important;
+                box-sizing: border-box;
+                padding: 10px !important;
+                border-radius: 14px !important;
+                text-align: left;
+            }
+            #main-content #sec-kas .kas-report-icon {
+                width: 40px;
+                height: 40px;
+                flex: none;
+                font-size: 16px;
+                border-radius: 11px;
+            }
+            #main-content #sec-kas .kas-report-btn > span:nth-child(2) {
+                display: block;
+                min-width: 0;
+                width: 100%;
+                flex: none;
+                overflow: hidden;
+            }
+            #main-content #sec-kas .kas-report-title {
+                display: block;
+                font-size: 13px !important;
+                line-height: 1.3 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-report-desc {
+                display: block;
+                margin-top: 3px;
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-report-arrow {
+                margin: 0;
+                font-size: 12px;
+                justify-self: end;
+            }
+            #main-content #sec-kas .kas-account-card .mt-3.px-3.py-3 {
+                min-width: 0;
+                font-size: 11px !important;
+                line-height: 1.4 !important;
+            }
+            #main-content #sec-kas .kas-account-card .mt-3.px-3.py-3 > div:first-child {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                row-gap: 5px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            #main-content #sec-kas .kas-summary-amount { font-size: 19px !important; }
+            #main-content #sec-kas .kas-report-btn {
+                grid-template-columns: 36px minmax(0, 1fr) 11px;
+                gap: 7px;
+                padding: 9px !important;
+            }
+            #main-content #sec-kas .kas-report-icon { width: 36px; height: 36px; }
+        }
+
 </style>
   
     <script src="./config.js"></script>
@@ -4062,7 +4223,7 @@
         let actionBtns = '';
         if (canEdit) {
             actionBtns = `
-                <div class="grid grid-cols-2 gap-2 mt-3">
+                <div class="kas-primary-actions grid grid-cols-2 gap-2 mt-3">
                     <button onclick="openModalPemasukanLain('${k.id}')" class="py-2 bg-emerald-600 text-white rounded-xl text-[11px] font-bold hover:bg-emerald-700 shadow transition"><i class="fas fa-plus mr-1"></i> Pemasukan</button>
                     <button onclick="openModalPengeluaran('${k.id}')" class="py-2 bg-rose-600 text-white rounded-xl text-[11px] font-bold hover:bg-rose-700 shadow transition"><i class="fas fa-minus mr-1"></i> Pengeluaran</button>
                 </div>
@@ -4099,30 +4260,30 @@
         window.__kasIuranCache[k.id] = iuranKasTerbaru;
 
         const card = `
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ${k.border} relative overflow-hidden">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h4 class="text-sm font-extrabold text-slate-900"><i class="fas ${k.icon} mr-2 ${k.text}"></i>${k.title}</h4>
-                    <div class="flex items-center gap-2">
+            <div class="kas-account-card bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ${k.border} relative overflow-hidden">
+                <div class="kas-card-header flex flex-wrap justify-between items-center gap-2 mb-3">
+                    <h4 class="kas-card-title text-sm font-extrabold text-slate-900"><i class="fas ${k.icon} mr-2 ${k.text}"></i>${k.title}</h4>
+                    <div class="kas-card-actions flex items-center gap-2">
                         <button onclick="cetakLPJFormal('${k.id}')" class="px-3 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-extrabold" title="Cetak LPJ Tahunan"><i class="fas fa-file-lines mr-1"></i>TAHUNAN</button>
                         <button onclick="openLPJBulananPicker('${k.id}')" class="px-3 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-extrabold" title="Cetak LPJ Bulanan"><i class="fas fa-calendar-days mr-1"></i>BULANAN</button>
                     </div>
                 </div>
 
                 <div class="${k.bg} kas-summary-card mb-3">
-                    <div class="mb-3">
-                        <p class="text-sm font-bold text-slate-700 mb-1">SALDO AKHIR</p>
-                        <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div class="kas-balance-block mb-3">
+                        <p class="kas-summary-label text-sm font-bold text-slate-700 mb-1">SALDO AKHIR</p>
+                        <div class="kas-balance-layout flex flex-wrap items-end justify-between gap-2">
                             <h3 class="text-2xl font-black ${k.text} kas-summary-amount">${formatRupiah(saldoAkhir)}</h3>
-                            ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-scale-balanced mr-1"></i>Cek Saldo</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
+                            ${canEdit ? `<div class="kas-balance-actions flex flex-wrap gap-2"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-scale-balanced mr-1"></i>Cek Saldo</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 border-t border-white/80 pt-3 text-sm">
-                        <div><span class="font-semibold text-slate-700">TOTAL PEMASUKAN</span><br><span class="font-extrabold text-emerald-800">${formatRupiah(totalPemasukan)}</span></div>
-                        <div><span class="font-semibold text-slate-700">TOTAL PENGELUARAN</span><br><span class="font-extrabold text-rose-800">${formatRupiah(totalPengeluaran)}</span></div>
+                    <div class="kas-summary-grid grid grid-cols-2 gap-3 border-t border-white/80 pt-3 text-sm">
+                        <div><span class="kas-summary-label font-semibold text-slate-700">TOTAL PEMASUKAN</span><br><span class="kas-summary-value font-extrabold text-emerald-800">${formatRupiah(totalPemasukan)}</span></div>
+                        <div><span class="kas-summary-label font-semibold text-slate-700">TOTAL PENGELUARAN</span><br><span class="kas-summary-value font-extrabold text-rose-800">${formatRupiah(totalPengeluaran)}</span></div>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 border-t border-white/80 pt-3 mt-3 text-sm">
-                        <div><span class="font-semibold text-slate-700">SALDO AWAL</span><br><span class="font-extrabold text-slate-900">${formatRupiah(saldoAwal)}</span></div>
-                        <div><span class="font-semibold text-slate-700">MUTASI PERIODE</span><br><span class="font-extrabold ${totalMutasi >= 0 ? 'text-emerald-800' : 'text-rose-800'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
+                    <div class="kas-summary-grid grid grid-cols-2 gap-3 border-t border-white/80 pt-3 mt-3 text-sm">
+                        <div><span class="kas-summary-label font-semibold text-slate-700">SALDO AWAL</span><br><span class="kas-summary-value font-extrabold text-slate-900">${formatRupiah(saldoAwal)}</span></div>
+                        <div><span class="kas-summary-label font-semibold text-slate-700">MUTASI PERIODE</span><br><span class="kas-summary-value font-extrabold ${totalMutasi >= 0 ? 'text-emerald-800' : 'text-rose-800'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
                     </div>
                 </div>
 
