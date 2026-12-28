@@ -402,16 +402,7 @@
                 box-sizing: border-box;
                 max-width: 100%;
             }
-            /* Do not impose one large font on every component. Small labels receive only a modest lift. */
-            #main-content [class*="text-[7px]"],
-            #main-content [class*="text-[8px]"] {
-                font-size: 9px !important;
-                line-height: 1.3 !important;
-            }
-            #main-content [class*="text-[9px]"] {
-                font-size: 10px !important;
-                line-height: 1.3 !important;
-            }
+            /* Keep utility font sizes component-specific; no global mobile font inflation. */
             #main-content p,
             #main-content label,
             #main-content li,
@@ -730,6 +721,391 @@
             #main-content #sec-kas .kas-report-icon { width: 34px; height: 34px; }
         }
 
+
+
+        /* ================================================================
+           MOBILE RESPONSIVE V4
+           Scope: layout/typography only. No application logic or API changes.
+           ================================================================ */
+        @media (max-width: 640px) {
+            /* Safe page gutters and shrinkable layout columns. */
+            #main-content > section {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            #main-content .grid,
+            #main-content .flex,
+            #main-content .grid > *,
+            #main-content .flex > * {
+                min-width: 0;
+            }
+            #main-content .rounded-xl,
+            #main-content .rounded-2xl,
+            #main-content .rounded-3xl {
+                box-sizing: border-box;
+                min-width: 0;
+            }
+
+            /* Dashboard: three equal cash cards, no ellipsis on balance figures. */
+            #sec-home .dashboard-balance-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 7px !important;
+                width: 100%;
+            }
+            #sec-home .dashboard-stat {
+                min-width: 0;
+                width: 100%;
+                padding: 8px 6px !important;
+                border-radius: 13px !important;
+                overflow: visible !important;
+            }
+            #sec-home .dashboard-stat > div:first-child {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 5px !important;
+                min-width: 0;
+                margin-bottom: 6px !important;
+            }
+            #sec-home .dashboard-stat > div:first-child > span:first-child {
+                width: 23px !important;
+                height: 23px !important;
+                flex: 0 0 23px !important;
+                border-radius: 7px !important;
+            }
+            #sec-home .dashboard-stat > div:first-child > span:last-child {
+                display: block;
+                min-width: 0;
+                max-width: 100%;
+                font-size: 9px !important;
+                line-height: 1.2 !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: break-word;
+            }
+            #sec-home .dashboard-stat p.text-\[8px\],
+            #sec-home .dashboard-stat p.text-\[8px\].font-bold {
+                font-size: 8px !important;
+                line-height: 1.2 !important;
+                white-space: normal !important;
+                overflow: visible !important;
+            }
+            #sec-home .dashboard-stat [id^="dash-saldo-"] {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 3px !important;
+                font-size: clamp(8.5px, 2.55vw, 10.5px) !important;
+                line-height: 1.25 !important;
+                letter-spacing: -.025em;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }
+            #sec-home .bg-slate-50.rounded-2xl,
+            #sec-home .rounded-xl {
+                min-width: 0;
+                max-width: 100%;
+            }
+            #sec-home .dashboard-iuran-ring {
+                width: 48px;
+                height: 48px;
+                flex-basis: 48px;
+            }
+            #sec-home .dashboard-iuran-ring::after { inset: 6px; }
+            #sec-home .dashboard-iuran-ring > span { font-size: 10px; }
+
+            /* Iuran controls and digital card: let names and amounts wrap rather than clip. */
+            #sec-iuran > div:first-child {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) 96px;
+                gap: 8px !important;
+            }
+            #sec-iuran > div:first-child > div,
+            #sec-iuran > div:first-child .w-28 {
+                width: auto !important;
+                min-width: 0;
+            }
+            #digital-card {
+                padding: 16px !important;
+            }
+            #digital-card > div.relative.z-10.flex.justify-between.items-end {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            #digital-card > div.relative.z-10.flex.justify-between.items-end > div:first-child {
+                flex: 1 1 155px;
+                min-width: 0;
+            }
+            #digital-card > div.relative.z-10.flex.justify-between.items-end > div:last-child {
+                flex: 0 1 auto;
+                min-width: 0;
+                text-align: left;
+            }
+            #card-warga-name {
+                max-width: 100%;
+                font-size: clamp(15px, 4.2vw, 18px) !important;
+                line-height: 1.2 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #card-total-paid {
+                font-size: clamp(15px, 4.2vw, 18px) !important;
+                line-height: 1.2 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            /* Jimpitan's compact three-part cards: labels and rupiah values may wrap. */
+            #sec-jimpitan .grid.grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+            }
+            #sec-jimpitan .grid.grid-cols-3 > div {
+                min-width: 0;
+                padding: 8px 6px !important;
+            }
+            #sec-jimpitan .grid.grid-cols-3 p {
+                max-width: 100%;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: anywhere;
+                line-height: 1.25 !important;
+            }
+            #sec-jimpitan .grid.grid-cols-3 p.text-\[8px\] { font-size: 8px !important; }
+            #sec-jimpitan .grid.grid-cols-3 p.text-\[11px\] { font-size: 10px !important; }
+            #sec-jimpitan #jimpitan-today-total,
+            #sec-jimpitan #jimpitan-month-total {
+                font-size: clamp(19px, 5.2vw, 23px) !important;
+                line-height: 1.2 !important;
+                overflow-wrap: anywhere;
+            }
+            #sec-jimpitan .grid.grid-cols-2 > div {
+                min-width: 0;
+            }
+
+            /* Kas: title and both LPJ actions stay on one line; LPJ buttons stay side by side. */
+            #main-content #sec-kas .kas-account-card {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                padding: 12px !important;
+                overflow: visible !important;
+            }
+            #main-content #sec-kas .kas-card-header {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                align-items: center !important;
+                justify-content: initial !important;
+                gap: 6px !important;
+                min-width: 0;
+            }
+            #main-content #sec-kas .kas-card-title {
+                min-width: 0;
+                margin: 0;
+                font-size: 11.5px !important;
+                line-height: 1.25 !important;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+            #main-content #sec-kas .kas-card-title i { margin-right: 4px !important; }
+            #main-content #sec-kas .kas-card-actions {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 5px !important;
+                width: auto !important;
+                min-width: 0;
+            }
+            #main-content #sec-kas .kas-card-actions button {
+                flex: 0 0 auto;
+                width: auto !important;
+                min-width: 0;
+                min-height: 32px !important;
+                padding: 6px 7px !important;
+                font-size: 9px !important;
+                line-height: 1.1 !important;
+                white-space: nowrap !important;
+            }
+            #main-content #sec-kas .kas-card-actions button i {
+                margin-right: 3px !important;
+            }
+            #main-content #sec-kas .kas-summary-card {
+                min-width: 0;
+                padding: 11px !important;
+                overflow: visible !important;
+            }
+            #main-content #sec-kas .kas-balance-block,
+            #main-content #sec-kas .kas-balance-layout {
+                min-width: 0;
+            }
+            #main-content #sec-kas .kas-summary-label {
+                display: block;
+                max-width: 100%;
+                font-size: 9.5px !important;
+                line-height: 1.3 !important;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+            #main-content #sec-kas .kas-summary-amount {
+                display: block;
+                max-width: 100%;
+                font-size: clamp(18px, 5vw, 21px) !important;
+                line-height: 1.2 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #main-content #sec-kas .kas-balance-actions {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                width: 100%;
+                gap: 6px !important;
+            }
+            #main-content #sec-kas .kas-balance-actions button,
+            #main-content #sec-kas .kas-primary-actions button {
+                min-width: 0;
+                min-height: 38px !important;
+                padding: 7px 5px !important;
+                font-size: 10px !important;
+                line-height: 1.2 !important;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+            #main-content #sec-kas .kas-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+            #main-content #sec-kas .kas-summary-grid > div {
+                min-width: 0;
+                overflow: visible !important;
+            }
+            #main-content #sec-kas .kas-summary-value {
+                display: block;
+                max-width: 100%;
+                margin-top: 3px;
+                font-size: clamp(10px, 3vw, 12px) !important;
+                line-height: 1.3 !important;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }
+            #main-content #sec-kas .kas-report-btn {
+                display: grid !important;
+                grid-template-columns: 36px minmax(0, 1fr) 12px !important;
+                align-items: center;
+                gap: 8px !important;
+                min-width: 0;
+                min-height: 62px !important;
+                padding: 9px !important;
+                overflow: visible !important;
+            }
+            #main-content #sec-kas .kas-report-btn > span:nth-child(2) {
+                min-width: 0;
+                width: auto;
+                overflow: visible !important;
+            }
+            #main-content #sec-kas .kas-report-title,
+            #main-content #sec-kas .kas-report-desc {
+                max-width: 100%;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: break-word;
+            }
+            #main-content #sec-kas .kas-report-title {
+                font-size: 11.5px !important;
+                line-height: 1.3 !important;
+            }
+            #main-content #sec-kas .kas-report-desc {
+                font-size: 10px !important;
+                line-height: 1.35 !important;
+            }
+
+            /* Summary tiles in inventory and other multi-column cards. */
+            #sec-inventaris .grid.grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+            }
+            #sec-inventaris .grid.grid-cols-3 > div {
+                min-width: 0;
+                padding: 9px 7px !important;
+            }
+            #sec-inventaris .grid.grid-cols-3 p {
+                max-width: 100%;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                line-height: 1.25;
+            }
+            #sec-warga > .flex:first-child {
+                flex-wrap: wrap;
+                align-items: center;
+                row-gap: 8px;
+            }
+            #sec-warga > .flex:first-child > div { min-width: 0; }
+
+            /* Do not force card text into a single line; preserve deliberate truncation only on badges/nav. */
+            #main-content .bg-white.rounded-xl p,
+            #main-content .bg-white.rounded-2xl p,
+            #main-content .bg-slate-50.rounded-xl p,
+            #main-content .bg-slate-50.rounded-2xl p {
+                max-width: 100%;
+                overflow-wrap: break-word;
+            }
+            /* Card copy that used Tailwind truncate should remain readable on narrow screens. */
+            #main-content .rounded-xl .truncate:not(.status-warga):not(button),
+            #main-content .rounded-2xl .truncate:not(.status-warga):not(button),
+            #main-content .rounded-3xl .truncate:not(.status-warga):not(button) {
+                max-width: 100%;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: break-word;
+            }
+            #sec-home #dash-iuran-utama-count,
+            #sec-home #dash-iuran-sosial-count,
+            #sec-home #dash-iuran-utama-status,
+            #sec-home #dash-iuran-sosial-status {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                overflow-wrap: break-word;
+            }
+        }
+
+        @media (max-width: 360px) {
+            #main-content > section {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            #sec-home .dashboard-balance-grid { gap: 5px !important; }
+            #sec-home .dashboard-stat { padding-left: 5px !important; padding-right: 5px !important; }
+            #sec-home .dashboard-stat [id^="dash-saldo-"] { font-size: 8.5px !important; }
+            #main-content #sec-kas .kas-card-title { font-size: 10.5px !important; }
+            #main-content #sec-kas .kas-card-actions { gap: 4px !important; }
+            #main-content #sec-kas .kas-card-actions button {
+                padding-left: 5px !important;
+                padding-right: 5px !important;
+                font-size: 8.5px !important;
+            }
+            #main-content #sec-kas .kas-report-btn {
+                grid-template-columns: 33px minmax(0, 1fr) 10px !important;
+                gap: 7px !important;
+            }
+            #main-content #sec-kas .kas-report-icon { width: 33px; height: 33px; }
+        }
+
 </style>
   
     <script src="./config.js"></script>
@@ -993,7 +1369,7 @@
                     <span class="text-[9px] font-bold text-slate-900">REALTIME</span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="dashboard-balance-grid grid grid-cols-3 gap-2 mb-3">
                     <div class="dashboard-stat bg-gradient-to-br from-blue-300 to-indigo-500 rounded-2xl shadow-md shadow-blue-100/70 p-2.5 min-w-0">
                         <div class="flex items-center justify-between gap-1 mb-1.5">
                             <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i class="fas fa-building-columns text-xs"></i></span>
