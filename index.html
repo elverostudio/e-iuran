@@ -342,17 +342,75 @@
             box-shadow: 0 4px 14px rgba(15,23,42,.045);
         }
 
+        /* Mobile baseline: retain component typography; only tune the shell and controls. */
         @media (max-width: 640px) {
-            html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-            body { font-size: 15px !important; }
-            #main-content {
-                font-size: 15px !important;
-                line-height: 1.5 !important;
-                -webkit-overflow-scrolling: touch;
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
             }
-            #main-content section {
+            body {
+                font-size: 14px !important;
+                min-height: 100dvh !important;
+                height: 100dvh !important;
+                overflow: hidden !important;
+                align-items: stretch !important;
+            }
+            #app-container {
+                width: 100% !important;
+                max-width: 448px !important;
+                height: 100dvh !important;
+                min-height: 0 !important;
+                max-height: 100dvh !important;
+                margin: 0 auto;
+            }
+            #app-container > header {
                 padding-left: 16px !important;
                 padding-right: 16px !important;
+            }
+            #main-content {
+                width: 100%;
+                min-width: 0 !important;
+                min-height: 0 !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                flex: 1 1 0% !important;
+                font-size: 14px !important;
+                line-height: 1.4;
+                -webkit-overflow-scrolling: touch;
+            }
+            /* Only top-level pages get compact side gutters. Nested content keeps its own spacing. */
+            #main-content > section {
+                box-sizing: border-box;
+                min-width: 0;
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            /* Let grid/flex columns shrink instead of squeezing neighboring columns. */
+            #main-content .grid,
+            #main-content .flex {
+                min-width: 0;
+            }
+            #main-content .grid > *,
+            #main-content .flex > * {
+                min-width: 0;
+            }
+            #main-content button,
+            #main-content [role="button"],
+            #main-content input,
+            #main-content select,
+            #main-content textarea {
+                box-sizing: border-box;
+                max-width: 100%;
+            }
+            /* Do not impose one large font on every component. Small labels receive only a modest lift. */
+            #main-content [class*="text-[7px]"],
+            #main-content [class*="text-[8px]"] {
+                font-size: 9px !important;
+                line-height: 1.3 !important;
+            }
+            #main-content [class*="text-[9px]"] {
+                font-size: 10px !important;
+                line-height: 1.3 !important;
             }
             #main-content p,
             #main-content label,
@@ -360,77 +418,168 @@
             #main-content td,
             #main-content th,
             #main-content span {
-                line-height: 1.45;
-            }
-            /* Keep each component's authored text scale on small screens. */
-            /* Make secondary copy dark enough to read on phone brightness. */
-            #main-content [class*="text-slate-300"],
-            #main-content [class*="text-slate-400"],
-            #main-content [class*="text-slate-500"],
-            #main-content [class*="text-gray-300"],
-            #main-content [class*="text-gray-400"],
-            #main-content [class*="text-gray-500"] {
-                color: #334155 !important;
-            }
-            #app-container header [class*="text-slate-400"],
-            #app-container header [class*="text-slate-500"] {
-                color: #334155 !important;
-            }
-            #app-container > nav [class*="text-slate-300"],
-            #app-container > nav [class*="text-slate-400"],
-            #app-container > nav [class*="text-slate-500"] {
-                color: #475569 !important;
-            }
-            /* Comfortable touch targets and controls. */
-            #main-content button,
-            #main-content [role="button"] {
-                min-height: 44px;
+                overflow-wrap: break-word;
             }
             #main-content input,
             #main-content select,
             #main-content textarea {
-                min-height: 48px !important;
-                font-size: 16px !important;
-                line-height: 1.35 !important;
-                padding-top: 10px !important;
-                padding-bottom: 10px !important;
+                min-height: 42px !important;
+                font-size: 15px !important;
+                line-height: 1.3 !important;
             }
-            #main-content table { font-size: 13px; }
-            #main-content .rounded-2xl,
-            #main-content .rounded-3xl { border-radius: 18px; }
-            #jimpitan-today-date { font-size: 16px !important; font-weight: 800 !important; color: #334155 !important; }
-            .kas-report-stack { gap: 11px; margin-top: 16px; }
+            #main-content table {
+                font-size: 12px;
+            }
+            #main-content .matrix-scroll {
+                max-width: 100%;
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            #main-content .overflow-x-auto {
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+            }
+            /* Keep existing internal-scroll behavior for these pages. */
+            #main-content.layout-inner-scroll {
+                overflow-y: hidden !important;
+            }
+            #sec-warga:not(.hidden) {
+                height: 100%;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            #sec-warga .directory-scroll {
+                flex: 1 1 0%;
+                min-height: 0;
+                max-height: none;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            #sec-jimpitan:not(.hidden) {
+                display: block;
+                height: auto;
+                min-height: 100%;
+                overflow: visible;
+            }
+            #sec-inventaris:not(.hidden) {
+                height: 100%;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            #sec-inventaris > .inventory-fixed {
+                flex: 0 0 auto;
+                min-height: max-content;
+            }
+            #sec-inventaris > .inventory-list-scroll {
+                flex: 1 1 0%;
+                min-height: 0;
+                max-height: none;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            #app-container > nav {
+                display: flex;
+                flex: 0 0 auto !important;
+                gap: 0;
+                padding: 6px 3px max(6px, env(safe-area-inset-bottom));
+            }
+            #app-container > nav button {
+                flex: 1 1 0%;
+                min-width: 0;
+                min-height: 50px !important;
+                padding: 4px 1px !important;
+                gap: 0;
+            }
+            #app-container > nav button i {
+                font-size: 15px;
+                line-height: 1;
+            }
+            #app-container > nav button span {
+                display: block;
+                max-width: 100%;
+                margin-top: 4px;
+                font-size: 9px !important;
+                line-height: 1.1 !important;
+                letter-spacing: -.01em;
+                white-space: nowrap;
+            }
+            #jimpitan-today-date {
+                font-size: 14px !important;
+                font-weight: 800 !important;
+            }
+            .kas-report-stack {
+                gap: 9px;
+                margin-top: 12px;
+            }
             .kas-report-btn {
-                min-height: 72px !important;
-                padding: 13px 14px !important;
-                border-radius: 17px;
-                gap: 12px;
+                min-height: 62px !important;
+                padding: 10px 11px !important;
+                border-radius: 14px;
+                gap: 10px;
             }
             .kas-report-icon {
-                width: 46px;
-                height: 46px;
-                flex-basis: 46px;
-                font-size: 19px;
+                width: 40px;
+                height: 40px;
+                flex-basis: 40px;
+                font-size: 17px;
             }
-            .kas-report-title { font-size: 15px !important; }
-            .kas-report-desc { font-size: 12px !important; }
-            #sec-kas .kas-summary-card { padding: 15px; }
-            #sec-kas .kas-summary-amount { font-size: 26px !important; line-height: 1.2 !important; }
-            #app-container > nav button { min-height: 58px !important; }
-            .swal2-popup [class*="text-slate-300"],
-            .swal2-popup [class*="text-slate-400"],
-            .swal2-popup [class*="text-slate-500"],
-            .swal2-popup [class*="text-gray-400"],
-            .swal2-popup [class*="text-gray-500"] { color: #334155 !important; }
-            .swal2-popup { width: min(94vw, 560px) !important; padding: 18px !important; }
-            .swal2-popup button { min-height: 44px !important; font-size: 14px !important; }
+            .kas-report-title {
+                font-size: 13px !important;
+                line-height: 1.3 !important;
+            }
+            .kas-report-desc {
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+            }
+            #sec-kas .kas-summary-card { padding: 12px; }
+            #sec-kas .kas-summary-amount { font-size: 22px !important; line-height: 1.2 !important; }
+            #sec-kas .kas-card-actions button,
+            #sec-kas .kas-balance-actions button,
+            #sec-kas .kas-primary-actions button,
+            #sec-jimpitan #btn-jimpitan-daily-report,
+            #sec-warga #btn-tambah-warga,
+            #sec-inventaris #btn-tambah-inventaris {
+                min-height: 40px !important;
+            }
+            .swal2-popup {
+                width: min(94vw, 560px) !important;
+                padding: 15px !important;
+            }
+            .swal2-popup button { min-height: 42px !important; font-size: 14px !important; }
             .swal2-popup input,
             .swal2-popup select,
-            .swal2-popup textarea { font-size: 16px !important; min-height: 46px !important; }
+            .swal2-popup textarea { font-size: 16px !important; min-height: 44px !important; }
+        }
+
+        @media (max-width: 360px) {
+            #main-content > section {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            #app-container > nav button span {
+                font-size: 8px !important;
+            }
+            #sec-kas .kas-summary-amount {
+                font-size: 20px !important;
+            }
+            .kas-report-btn {
+                gap: 8px;
+                padding: 9px !important;
+            }
+            .kas-report-icon {
+                width: 36px;
+                height: 36px;
+                flex-basis: 36px;
+            }
         }
 
 
-        /* Mobile-only layout repair for the three standardized cash cards. */
+        /* Cash card mobile layout: compact, readable, and scoped to the Cash page only. */
         @media (max-width: 640px) {
             #main-content #sec-kas .kas-account-card {
                 width: 100%;
@@ -444,28 +593,31 @@
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 10px;
+                gap: 8px;
                 min-width: 0;
             }
             #main-content #sec-kas .kas-card-title {
                 min-width: 0;
                 margin: 0;
                 font-size: 13px !important;
-                line-height: 1.35 !important;
-                overflow-wrap: anywhere;
+                line-height: 1.3 !important;
             }
-            #main-content #sec-kas .kas-card-actions {
+            #main-content #sec-kas .kas-card-actions,
+            #main-content #sec-kas .kas-balance-actions,
+            #main-content #sec-kas .kas-primary-actions {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 width: 100%;
-                gap: 8px;
+                gap: 7px;
             }
-            #main-content #sec-kas .kas-card-actions button {
+            #main-content #sec-kas .kas-card-actions button,
+            #main-content #sec-kas .kas-balance-actions button,
+            #main-content #sec-kas .kas-primary-actions button {
                 min-width: 0;
                 min-height: 40px !important;
-                padding: 8px 6px !important;
+                padding: 7px 5px !important;
                 font-size: 11px !important;
-                line-height: 1.25 !important;
+                line-height: 1.2 !important;
                 white-space: normal;
                 overflow-wrap: anywhere;
             }
@@ -479,14 +631,13 @@
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 9px;
+                gap: 8px;
                 min-width: 0;
             }
             #main-content #sec-kas .kas-summary-label {
                 display: inline-block;
                 font-size: 11px !important;
-                line-height: 1.35 !important;
-                overflow-wrap: anywhere;
+                line-height: 1.3 !important;
             }
             #main-content #sec-kas .kas-summary-amount {
                 display: block;
@@ -494,26 +645,10 @@
                 font-size: 21px !important;
                 line-height: 1.2 !important;
                 overflow-wrap: anywhere;
-                word-break: break-word;
-            }
-            #main-content #sec-kas .kas-balance-actions {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                width: 100%;
-                gap: 8px;
-            }
-            #main-content #sec-kas .kas-balance-actions button {
-                min-width: 0;
-                min-height: 42px !important;
-                padding: 8px 6px !important;
-                font-size: 11px !important;
-                line-height: 1.25 !important;
-                white-space: normal;
-                overflow-wrap: anywhere;
             }
             #main-content #sec-kas .kas-summary-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
+                gap: 9px;
             }
             #main-content #sec-kas .kas-summary-grid > div {
                 min-width: 0;
@@ -523,68 +658,48 @@
                 display: inline-block;
                 max-width: 100%;
                 margin-top: 3px;
-                font-size: 13px !important;
-                line-height: 1.35 !important;
+                font-size: 12px !important;
+                line-height: 1.3 !important;
                 overflow-wrap: anywhere;
                 word-break: break-word;
             }
-            #main-content #sec-kas .kas-primary-actions {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-            #main-content #sec-kas .kas-primary-actions button {
-                min-width: 0;
-                min-height: 42px !important;
-                padding: 8px 6px !important;
-                font-size: 12px !important;
-                line-height: 1.25 !important;
-                white-space: normal;
-                overflow-wrap: anywhere;
-            }
-            #main-content #sec-kas .kas-report-stack {
-                gap: 9px;
-                margin-top: 12px;
-            }
             #main-content #sec-kas .kas-report-btn {
                 display: grid;
-                grid-template-columns: 40px minmax(0, 1fr) 13px;
+                grid-template-columns: 38px minmax(0, 1fr) 12px;
                 align-items: center;
-                gap: 9px;
+                gap: 8px;
                 width: 100%;
                 min-width: 0;
-                min-height: 64px !important;
+                min-height: 60px !important;
                 box-sizing: border-box;
-                padding: 10px !important;
-                border-radius: 14px !important;
-                text-align: left;
+                padding: 9px !important;
+                border-radius: 13px !important;
             }
             #main-content #sec-kas .kas-report-icon {
-                width: 40px;
-                height: 40px;
+                width: 38px;
+                height: 38px;
                 flex: none;
                 font-size: 16px;
-                border-radius: 11px;
+                border-radius: 10px;
             }
             #main-content #sec-kas .kas-report-btn > span:nth-child(2) {
                 display: block;
                 min-width: 0;
                 width: 100%;
-                flex: none;
                 overflow: hidden;
             }
             #main-content #sec-kas .kas-report-title {
                 display: block;
-                font-size: 13px !important;
+                font-size: 12px !important;
                 line-height: 1.3 !important;
                 white-space: normal;
                 overflow-wrap: anywhere;
             }
             #main-content #sec-kas .kas-report-desc {
                 display: block;
-                margin-top: 3px;
-                font-size: 11px !important;
-                line-height: 1.35 !important;
+                margin-top: 2px;
+                font-size: 10px !important;
+                line-height: 1.3 !important;
                 white-space: normal;
                 overflow-wrap: anywhere;
             }
@@ -596,7 +711,7 @@
             #main-content #sec-kas .kas-account-card .mt-3.px-3.py-3 {
                 min-width: 0;
                 font-size: 11px !important;
-                line-height: 1.4 !important;
+                line-height: 1.35 !important;
             }
             #main-content #sec-kas .kas-account-card .mt-3.px-3.py-3 > div:first-child {
                 flex-wrap: wrap;
@@ -608,11 +723,11 @@
         @media (max-width: 360px) {
             #main-content #sec-kas .kas-summary-amount { font-size: 19px !important; }
             #main-content #sec-kas .kas-report-btn {
-                grid-template-columns: 36px minmax(0, 1fr) 11px;
+                grid-template-columns: 34px minmax(0, 1fr) 10px;
                 gap: 7px;
-                padding: 9px !important;
+                padding: 8px !important;
             }
-            #main-content #sec-kas .kas-report-icon { width: 36px; height: 36px; }
+            #main-content #sec-kas .kas-report-icon { width: 34px; height: 34px; }
         }
 
 </style>
