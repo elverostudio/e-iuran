@@ -2,7 +2,7 @@
 <html lang="id-ID">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>E-Iuran Warga</title>
     
     <!-- Load Tailwind CSS & Fonts -->
@@ -273,7 +273,188 @@
                 display: none !important;
             }
         }
-    </style>
+    
+
+        /* E-Iuran RT03 — refined cash actions and mobile readability */
+        .kas-report-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .kas-report-btn {
+            display: flex;
+            width: 100%;
+            min-height: 66px;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 15px;
+            border: 1px solid #dbe3ed;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            color: #172033;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(15,23,42,.045);
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+        }
+        .kas-report-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(15,23,42,.085);
+        }
+        .kas-report-btn:active { transform: scale(.99); }
+        .kas-report-icon {
+            display: inline-flex;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 18px;
+        }
+        .kas-report-title {
+            display: block;
+            color: #172033;
+            font-size: 15px;
+            line-height: 1.3;
+            font-weight: 800;
+            letter-spacing: -.01em;
+        }
+        .kas-report-desc {
+            display: block;
+            margin-top: 3px;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+        }
+        .kas-report-arrow {
+            margin-left: auto;
+            color: #64748b;
+            font-size: 15px;
+            flex: 0 0 auto;
+        }
+        .kas-summary-card {
+            border-radius: 18px;
+            padding: 16px;
+            border: 1px solid #dbe3ed;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(15,23,42,.045);
+        }
+
+        @media (max-width: 640px) {
+            html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+            body { font-size: 15px !important; }
+            #main-content {
+                font-size: 15px !important;
+                line-height: 1.5 !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            #main-content section {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            #main-content p,
+            #main-content label,
+            #main-content li,
+            #main-content td,
+            #main-content th,
+            #main-content span {
+                line-height: 1.45;
+            }
+            /* Replace tiny Tailwind utility sizes with readable mobile sizes. */
+            #main-content [class*="text-[7px]"],
+            #main-content [class*="text-[8px]"],
+            #main-content [class*="text-[9px]"] {
+                font-size: 13px !important;
+                line-height: 1.45 !important;
+            }
+            #main-content [class*="text-[10px]"],
+            #main-content [class*="text-[11px]"],
+            #main-content .text-xs {
+                font-size: 14px !important;
+                line-height: 1.45 !important;
+            }
+            #main-content [class*="text-[12px]"],
+            #main-content .text-sm {
+                font-size: 15px !important;
+                line-height: 1.45 !important;
+            }
+            #main-content [class*="text-[13px]"],
+            #main-content .text-base {
+                font-size: 16px !important;
+            }
+            /* Make secondary copy dark enough to read on phone brightness. */
+            #main-content [class*="text-slate-300"],
+            #main-content [class*="text-slate-400"],
+            #main-content [class*="text-slate-500"],
+            #main-content [class*="text-gray-300"],
+            #main-content [class*="text-gray-400"],
+            #main-content [class*="text-gray-500"] {
+                color: #334155 !important;
+            }
+            #app-container header [class*="text-slate-400"],
+            #app-container header [class*="text-slate-500"] {
+                color: #334155 !important;
+            }
+            #app-container > nav [class*="text-slate-300"],
+            #app-container > nav [class*="text-slate-400"],
+            #app-container > nav [class*="text-slate-500"] {
+                color: #475569 !important;
+            }
+            #app-container header [class*="text-[9px]"],
+            #app-container > nav [class*="text-[9px]"],
+            #app-container > nav [class*="text-[10px]"] {
+                font-size: 12px !important;
+            }
+            /* Comfortable touch targets and controls. */
+            #main-content button,
+            #main-content [role="button"] {
+                min-height: 44px;
+            }
+            #main-content input,
+            #main-content select,
+            #main-content textarea {
+                min-height: 48px !important;
+                font-size: 16px !important;
+                line-height: 1.35 !important;
+                padding-top: 10px !important;
+                padding-bottom: 10px !important;
+            }
+            #main-content table { font-size: 13px; }
+            #main-content .rounded-2xl,
+            #main-content .rounded-3xl { border-radius: 18px; }
+            #jimpitan-today-date { font-size: 16px !important; font-weight: 800 !important; color: #334155 !important; }
+            .kas-report-stack { gap: 11px; margin-top: 16px; }
+            .kas-report-btn {
+                min-height: 72px !important;
+                padding: 13px 14px !important;
+                border-radius: 17px;
+                gap: 12px;
+            }
+            .kas-report-icon {
+                width: 46px;
+                height: 46px;
+                flex-basis: 46px;
+                font-size: 19px;
+            }
+            .kas-report-title { font-size: 15px !important; }
+            .kas-report-desc { font-size: 12px !important; }
+            #sec-kas .kas-summary-card { padding: 15px; }
+            #sec-kas .kas-summary-amount { font-size: 26px !important; line-height: 1.2 !important; }
+            #app-container > nav button { min-height: 58px !important; }
+            .swal2-popup [class*="text-slate-300"],
+            .swal2-popup [class*="text-slate-400"],
+            .swal2-popup [class*="text-slate-500"],
+            .swal2-popup [class*="text-gray-400"],
+            .swal2-popup [class*="text-gray-500"] { color: #334155 !important; }
+            .swal2-popup { width: min(94vw, 560px) !important; padding: 18px !important; }
+            .swal2-popup button { min-height: 44px !important; font-size: 14px !important; }
+            .swal2-popup input,
+            .swal2-popup select,
+            .swal2-popup textarea { font-size: 16px !important; min-height: 46px !important; }
+        }
+</style>
   
     <script src="./config.js"></script>
     <script>
@@ -610,21 +791,18 @@
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 shadow-sm mb-2">
                     <div class="mb-3">
-                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">INFORMASI ASET & BARANG RT 03</h3>
-                        <p class="text-[9px] text-slate-500 mt-0.5">AKSES INFORMASI & PEMINDAIAN BARCODE</p>
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">INFORMASI ASET & SCAN BARCODE</h3>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="switchMainTab('inventaris')" class="text-left rounded-xl border border-indigo-100 bg-white p-3 shadow-sm hover:bg-indigo-50 active:scale-[.99] transition">
                             <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2"><i class="fas fa-boxes-stacked text-base"></i></span>
                             <span class="block text-[11px] font-extrabold text-slate-800">INVENTARIS RT</span>
-                            <span class="block text-[9px] text-slate-500 mt-0.5">Lihat Aset & Perlengkapan</span>
                             <span class="block text-[9px] font-bold text-indigo-600 mt-2">BUKA HALAMAN <i class="fas fa-arrow-right ml-1"></i></span>
                         </button>
                         <button type="button" onclick="switchMainTab('scan-jimpitan')" class="text-left rounded-xl border border-amber-100 bg-white p-3 shadow-sm hover:bg-amber-50 active:scale-[.99] transition">
                             <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2"><i class="fas fa-qrcode text-base"></i></span>
                             <span class="block text-[11px] font-extrabold text-slate-800">SCAN JIMPITAN</span>
-                            <span class="block text-[9px] text-slate-500 mt-0.5">Akses Halaman Pemindaian</span>
-                            <span class="block text-[9px] font-bold text-amber-700 mt-2">SCAN & CATAT SETORAN <i class="fas fa-arrow-right ml-1"></i></span>
+                            <span class="block text-[9px] font-bold text-amber-700 mt-2">BUKA SCANNER <i class="fas fa-arrow-right ml-1"></i></span>
                         </button>
                     </div>
                 </div>
@@ -728,10 +906,10 @@
                     </div>
                     <div id="box-btn-jimpitan" class="grid grid-cols-2 gap-2 hidden">
                         <button onclick="catatJimpitan()" class="py-2 bg-white text-amber-700 rounded-xl font-extrabold text-xs shadow-md hover:bg-amber-50 transition">
-                            <i class="fas fa-plus mr-1"></i> Pemasukan Ronda
+                            <i class="fas fa-plus mr-1"></i> PEMASUKAN
                         </button>
                         <button onclick="openModalPengeluaran('jimpitan')" class="py-2 bg-amber-900/40 text-white border border-white/30 rounded-xl font-bold text-xs hover:bg-amber-900/60 transition">
-                            <i class="fas fa-minus mr-1"></i> Pengeluaran
+                            <i class="fas fa-minus mr-1"></i> PENGELUARAN
                         </button>
                     </div>
                 </div>
@@ -740,19 +918,18 @@
                 <div class="bg-white border border-amber-200 rounded-2xl p-3 shadow-sm mb-4">
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>
-                            <p class="text-[9px] font-extrabold tracking-wider text-amber-700 uppercase">Rekap Harian</p>
                             <h3 class="text-sm font-black text-slate-900">JIMPITAN HARI INI</h3>
-                            <p id="jimpitan-today-date" class="text-[9px] text-slate-500 mt-0.5">-</p>
+                            <p id="jimpitan-today-date" class="text-sm font-bold text-slate-700 mt-1">-</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-calendar-day"></i></span>
                     </div>
                     <p id="jimpitan-today-total" class="text-2xl font-black text-amber-700">Rp 0</p>
-                    <p class="text-[9px] text-slate-500 mb-3">TOTAL PEMASUKAN</p>
+                    <p class="text-[9px] text-slate-500 mb-3"></p>
                     <div class="grid grid-cols-3 gap-2 mb-3">
                         <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
                             <p class="text-[8px] font-bold text-emerald-700 uppercase">Scan QR</p>
                             <p id="jimpitan-today-scan" class="text-[11px] font-black text-emerald-800 mt-1">Rp 0</p>
-                            <p id="jimpitan-today-scan-count" class="text-[8px] text-emerald-700 mt-0.5">0 titik</p>
+                            <p id="jimpitan-today-scan-count" class="text-[8px] text-emerald-700 mt-0.5">0 KODE</p>
                         </div>
                         <div class="rounded-xl bg-blue-50 border border-blue-100 p-2">
                             <p class="text-[8px] font-bold text-blue-700 uppercase">Manual Harian</p>
@@ -766,10 +943,10 @@
                     <div class="border-t border-slate-100 pt-3">
                         <div class="flex items-center justify-between mb-2">
                             <p class="text-[9px] font-extrabold text-slate-700 uppercase"><i class="fas fa-users text-amber-500 mr-1"></i> Petugas Hari Ini</p>
-                            <span id="jimpitan-today-officer-count" class="text-[8px] font-bold text-slate-400">0 orang</span>
+                            <span id="jimpitan-today-officer-count" class="text-[8px] font-bold text-slate-400">0 Orang</span>
                         </div>
                         <div id="jimpitan-today-officers" class="flex flex-wrap gap-1.5">
-                            <span class="text-[9px] text-slate-400">Nama petugas belum dicatat.</span>
+                            <span class="text-[10px] text-slate-600">Nama petugas belum dicatat.</span>
                         </div>
                     </div>
                     <div class="mt-3">
@@ -781,9 +958,8 @@
                 <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm mb-4">
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>
-                            <p class="text-[9px] font-extrabold tracking-wider text-slate-500 uppercase">Laporan Periode</p>
                             <h3 id="jimpitan-month-title" class="text-sm font-black text-slate-900">Kartu Jimpitan Bulanan</h3>
-                            <p class="text-[9px] text-slate-500 mt-0.5">RINGKASAN SELURUH PEMASUKAN</p>
+                            <p class="text-[9px] text-slate-600 mt-0.5">RINGKASAN SELURUH PEMASUKAN</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fas fa-calendar-alt"></i></span>
                     </div>
@@ -798,7 +974,6 @@
                         </div>
                     </div>
                     <p id="jimpitan-month-total" class="text-2xl font-black text-slate-900">Rp 0</p>
-                    <p class="text-[9px] text-slate-500 mb-3">Total pemasukan kotor pada periode terpilih.</p>
                     <div class="grid grid-cols-2 gap-2 mb-3">
                         <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2.5">
                             <p class="text-[8px] font-bold text-emerald-700 uppercase">Hasil Scan</p>
@@ -834,7 +1009,6 @@
                 <div class="mb-4 flex justify-between items-center">
                     <div>
                         <h3 class="text-sm font-extrabold text-slate-800">LAPORAN REKAPITULASI KEUANGAN</h3>
-                        <p class="text-[10px] text-slate-500">CETAK LAPORAN RESMI</p>
                     </div>
                 </div>
 
@@ -855,7 +1029,7 @@
                         <p class="text-xs text-slate-500">TOTAL: <span id="count-warga" class="font-bold">0</span> KEPALA KELUARGA</p>
                     </div>
                     <button onclick="openModalWarga()" id="btn-tambah-warga" class="text-xs font-bold px-3 py-2 bg-blue-600 text-white rounded-xl shadow-md shadow-blue-500/20 hover:bg-blue-700 transition">
-                        <i class="fas fa-user-plus mr-1"></i>Tambah Warga
+                        <i class="fas fa-user-plus mr-1"></i>TAMBAH WARGA
                     </button>
                 </div>
 
@@ -875,24 +1049,23 @@
                 <div class="flex justify-between items-center gap-2 mb-4 inventory-fixed">
                     <div class="min-w-0">
                         <h3 class="text-sm font-extrabold text-slate-800">INVENTARIS RT 03</h3>
-                        <p class="text-[10px] text-slate-500">Daftar Aset & Barang Milik RT 03.</p>
                     </div>
                     <button id="btn-tambah-inventaris" onclick="openModalInventaris()" class="text-[10px] font-bold px-2.5 py-2 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition shrink-0">
-                        <i class="fas fa-plus mr-1"></i>Tambah
+                        <i class="fas fa-plus mr-1"></i>TAMBAH
                     </button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2 mb-3 inventory-fixed">
                     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase">Jenis Barang</p>
+                        <p class="text-[9px] font-bold text-slate-600 uppercase">Jenis Barang</p>
                         <p id="inv-total-jenis" class="text-lg font-black text-slate-800">0</p>
                     </div>
                     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase">Total Stok</p>
+                        <p class="text-[9px] font-bold text-slate-600 uppercase">Total Stok</p>
                         <p id="inv-total-stok" class="text-lg font-black text-indigo-700">0</p>
                     </div>
                     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase">Perlu Cek</p>
+                        <p class="text-[9px] font-bold text-slate-600 uppercase">Perlu Cek</p>
                         <p id="inv-perlu-cek" class="text-lg font-black text-amber-600">0</p>
                     </div>
                 </div>
@@ -916,7 +1089,7 @@
                     </select>
                 </div>
                 <div id="container-list-inventaris" class="inventory-list-scroll space-y-2.5 pr-0.5 pb-2">
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Memuat data inventaris...</div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Memuat data...</div>
                 </div>
             </section>
 
@@ -924,16 +1097,14 @@
             <section id="sec-scan-jimpitan" class="px-4 py-4 hidden fade-in space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[9px] font-extrabold tracking-widest text-amber-600 uppercase">PETUGAS JIMPITAN RT03</p>
                         <h3 class="text-base font-black text-slate-900">SCAN JIMPITAN</h3>
-                        <p class="text-[10px] text-slate-500">Auto-Sync | Auto-Bookkeeping</p>
                     </div>
-                    <button id="btn-back-scan-jimpitan" type="button" onclick="kembaliDariScanJimpitan()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold"><i class="fas fa-arrow-left mr-1"></i>KEMBALI</button>
+                    <button id="btn-back-scan-jimpitan" type="button" onclick="kembaliDariScanJimpitan()" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 text-slate-50 text-[10px] font-bold"><i class="fas fa-arrow-left mr-1"></i>KEMBALI</button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2">
                     <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5 min-w-0">
-                        <p class="text-[8px] font-extrabold text-amber-700 uppercase">Titik Aktif</p>
+                        <p class="text-[8px] font-extrabold text-amber-700 uppercase">Kode Aktif</p>
                         <p id="scan-jimpitan-stat-active" class="text-xl font-black text-amber-950 mt-1">0</p>
                     </div>
                     <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5 min-w-0">
@@ -948,7 +1119,6 @@
                 <div class="bg-white border border-amber-100 rounded-2xl p-3 shadow-sm">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <div>
-                            <p class="text-[9px] font-extrabold text-amber-700 uppercase">Pemindaian QR Code</p>
                             <p class="text-xs font-bold text-slate-800">ARAHKAN KAMERA KE QR CODE JIMPITAN</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-camera text-base"></i></span>
@@ -958,21 +1128,19 @@
                         <button id="btn-start-jimpitan-camera" type="button" onclick="startJimpitanScanner()" class="py-2.5 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold"><i class="fas fa-camera mr-1"></i>AKTIFKAN KAMERA</button>
                         <button id="btn-stop-jimpitan-camera" type="button" onclick="stopJimpitanScanner()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold" disabled><i class="fas fa-stop mr-1"></i>MATIKAN KAMERA</button>
                     </div>
-                    <p id="jimpitan-camera-status" class="text-[9px] text-slate-500 mt-2">Kamera hanya aktif setelah diizinkan oleh pengguna.</p>
                     <div class="border-t border-slate-100 mt-3 pt-3">
                         <label for="jimpitan-qr-manual" class="block text-[9px] font-extrabold text-slate-600 mb-1">INPUT KODE / QR MANUAL</label>
                         <div class="flex gap-2">
                             <input id="jimpitan-qr-manual" type="text" autocomplete="off" autocapitalize="characters" placeholder="Contoh: JP-0001" class="min-w-0 flex-1 border border-slate-200 rounded-xl px-3 py-2 text-[10px] font-medium">
                             <button type="button" onclick="identifyJimpitanQr(document.getElementById('jimpitan-qr-manual').value)" class="px-3 py-2 bg-slate-800 text-white rounded-xl text-[10px] font-bold">PERIKSA</button>
                         </div>
-                        <p class="text-[9px] text-slate-500 mt-1">Masukkan kode yang tercetak pada QR resmi.</p>
                     </div>
                 </div>
 
                 <div id="jimpitan-scan-result" class="hidden bg-white border border-emerald-200 rounded-2xl p-3 shadow-sm space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Titik Jimpitan Teridentifikasi</p>
+                            <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Kode Jimpitan Teridentifikasi</p>
                             <h4 id="jimpitan-scan-name" class="text-sm font-black text-slate-900 mt-1">-</h4>
                             <p id="jimpitan-scan-location" class="text-[10px] text-slate-500 mt-0.5">-</p>
                         </div>
@@ -980,11 +1148,11 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="jimpitan-scan-date" class="block text-[9px] font-bold text-slate-600 mb-1">Tanggal Setor</label>
+                            <label for="jimpitan-scan-date" class="block text-[10px] font-bold text-slate-600 mb-1">TANGGAL</label>
                             <input lang="id-ID" id="jimpitan-scan-date" type="date" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
                         </div>
                         <div>
-                            <label for="jimpitan-scan-amount" class="block text-[9px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+                            <label for="jimpitan-scan-amount" class="block text-[10px] font-bold text-slate-600 mb-1">NOMINAL (Rp)</label>
                             <input id="jimpitan-scan-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 2000" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-[10px] font-bold">
                         </div>
                     </div>
@@ -992,30 +1160,28 @@
                         <button type="button" onclick="clearJimpitanScanSelection()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold">BATAL</button>
                         <button id="btn-save-jimpitan-scan" type="button" onclick="saveScannedJimpitan()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold"><i class="fas fa-check mr-1"></i>SIMPAN</button>
                     </div>
-                    <p class="text-[9px] text-slate-400">Nama seluruh petugas dicatat sekali pada Rekap Jimpitan Harian. Satu QR hanya dapat dicatat sekali pada tanggal yang sama.</p>
+                    
                 </div>
 
                 <div id="jimpitan-master-panel" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <div>
-                            <p class="text-[9px] font-extrabold text-slate-500 uppercase">Database Jimpitan</p>
-                            <h4 class="text-xs font-black text-slate-900">MASTER TITIK JIMPITAN</h4>
+                            <h4 class="text-xs font-black text-slate-900">MASTER KODE JIMPITAN</h4>
                         </div>
-                        <button type="button" onclick="openTitikJimpitanForm()" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-[9px] font-extrabold"><i class="fas fa-plus mr-1"></i>TAMBAH TITIK</button>
+                        <button type="button" onclick="openTitikJimpitanForm()" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-[9px] font-extrabold"><i class="fas fa-plus mr-1"></i>TAMBAH KODE</button>
                     </div>
-                    <p class="text-[9px] text-slate-500 mb-3">Daftar ini terpisah dari direktori warga. Hanya rumah yang dipasangi jimpitan yang didaftarkan.</p>
                     <div id="titik-jimpitan-list" class="space-y-2">
-                        <p class="text-[10px] text-slate-400 text-center py-4">Memuat master titik jimpitan...</p>
+                        <p class="text-[10px] text-slate-400 text-center py-4">Memuat kode...</p>
                     </div>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
                     <div class="flex items-center justify-between mb-2">
-                        <h4 class="text-xs font-black text-slate-900">SETORAN HASIL SCAN HARI INI</h4>
+                        <h4 class="text-xs font-black text-slate-900">HASIL SCAN HARI INI</h4>
                         <span id="scan-jimpitan-total-today" class="text-[10px] font-black text-emerald-700">Rp 0</span>
                     </div>
                     <div id="scan-jimpitan-log" class="space-y-2">
-                        <p class="text-[10px] text-slate-400 text-center py-3">Belum ada setoran hasil scan hari ini.</p>
+                        <p class="text-[10px] text-slate-400 text-center py-3">Belum ada hasil scan hari ini.</p>
                     </div>
                 </div>
             </section>
@@ -1629,7 +1795,7 @@
 
         function openLoginModal() {
             Swal.fire({
-                title: 'Login Admin',
+                title: 'LOGIN ADMIN',
                 html: `
                     <div class="text-left space-y-3 text-xs mt-2">
                         <div>
@@ -1640,12 +1806,12 @@
                             <label class="font-bold text-slate-600 block mb-1">Password</label>
                             <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
                         </div>
-                        <p class="text-[9px] text-slate-400">Gunakan akun yang diberikan Developer.</p>
+                        <p class="text-[10px] text-slate-600">Gunakan akun yang diberikan Developer.</p>
                     </div>
                 `,
                 showCancelButton: true,
-                confirmButtonText: 'Masuk',
-                cancelButtonText: 'Batal',
+                confirmButtonText: 'LOGIN',
+                cancelButtonText: 'CANCEL',
                 confirmButtonColor: '#2563eb',
                 customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' },
                 didOpen: () => {
@@ -1698,23 +1864,23 @@
 
         function openDeveloperLoginModal() {
             Swal.fire({
-                title: 'Developer Login',
+                title: 'DEVELOPER LOGIN',
                 html: `
                     <div class="text-left space-y-3 text-xs mt-2">
                         <div class="rounded-xl bg-purple-50 border border-purple-100 p-2.5">
-                            <p class="font-extrabold text-purple-700">Developer / Super Admin</p>
-                            <p class="text-[9px] text-purple-500 mt-0.5">Mode akses penuh sistem</p>
+                            <p class="font-extrabold text-purple-700">DEVELOPER / SUPER ADMIN</p>
+                            <p class="text-[9px] text-purple-500 mt-0.5">Username</p>
                         </div>
                         <div>
                             <label class="font-bold text-slate-600 block mb-1">Password Developer</label>
                             <input id="developer-login-password" type="password" autocomplete="current-password" placeholder="Masukkan password Developer" class="w-full border border-slate-200 p-2.5 rounded-xl text-xs font-semibold">
                         </div>
-                        <p class="text-[9px] text-slate-400">Role Developer All Access.</p>
+                        <p class="text-[9px] text-slate-400">Elvero Studio</p>
                     </div>
                 `,
                 showCancelButton: true,
-                confirmButtonText: 'Masuk sebagai Developer',
-                cancelButtonText: 'Batal',
+                confirmButtonText: 'LOGIN',
+                cancelButtonText: 'CANCEL',
                 confirmButtonColor: '#7c3aed',
                 customClass: {
                     popup: 'rounded-2xl',
@@ -2095,7 +2261,7 @@
             const today = getTodayJimpitanISO_();
             const rows = getJimpitanScanTransactionsToday_().sort((a, b) => String(b.id || '').localeCompare(String(a.id || ''))).slice(0, 8);
             if (!rows.length) {
-                container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada setoran hasil scan hari ini.</p>`;
+                container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada hasil scan hari ini.</p>`;
                 return;
             }
             const dailyOfficers = getJimpitanDailyRecord_(today)?.petugas || [];
@@ -2111,9 +2277,9 @@
             const existing = pointId ? listTitikJimpitan.find(p => p.id === pointId) : null;
             if (pointId && !existing) return;
             Swal.fire({
-                title: existing ? 'Ubah Titik Jimpitan' : 'Form Jimpitan Rumah',
+                title: existing ? 'Ubah Kode Jimpitan' : 'Form Jimpitan Rumah',
                 html: `<div class="text-left space-y-2.5 text-xs">
-                    <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5"><p class="text-[9px] font-extrabold text-amber-700">DATABASE JIMPITAN</p><p class="text-[9px] text-slate-600 mt-1">Data Warga & Rumah Yang Terdaftar Jimpitan</p></div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5"><p class="text-[10px] font-extrabold text-amber-700">DATABASE JIMPITAN</p><p class="text-[10px] text-slate-600 mt-1">Data warga & rumah yang terdaftar jimpitan</p></div>
                     ${existing ? `<p class="text-[10px] font-black text-slate-700">Kode: ${escapeHtml(existing.id)} (tetap)</p>` : ''}
                     <div><label class="block font-bold text-slate-600 mb-1">Nama *</label><input id="jp-nama" maxlength="100" value="${escapeHtml(existing?.namaPenghuni || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Nama pemilik rumah"></div>
                     <div><label class="block font-bold text-slate-600 mb-1">No Rumah / Lokasi *</label><input id="jp-lokasi" maxlength="120" value="${escapeHtml(existing?.lokasiRumah || '')}" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh: No. 03 / Dekat Pos Ronda"></div>
@@ -3265,15 +3431,15 @@
             setText('jimpitan-today-date', dateLabel);
             setText('jimpitan-today-total', formatRupiah(summary.total));
             setText('jimpitan-today-scan', formatRupiah(summary.scanTotal));
-            setText('jimpitan-today-scan-count', `${summary.scans.length} titik`);
+            setText('jimpitan-today-scan-count', `${summary.scans.length} Kode`);
             setText('jimpitan-today-manual', formatRupiah(summary.manualTotal));
             setText('jimpitan-today-other', formatRupiah(summary.otherTotal));
-            setText('jimpitan-today-officer-count', `${officers.length} orang`);
+            setText('jimpitan-today-officer-count', `${officers.length} Orang`);
             const officerBox = document.getElementById('jimpitan-today-officers');
             if (officerBox) {
                 officerBox.innerHTML = officers.length
                     ? officers.map(name => `<span class="px-2 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-100 text-[9px] font-bold"><i class="fas fa-user-check mr-1"></i>${escapeHtml(name)}</span>`).join('')
-                    : `<span class="text-[9px] text-slate-400">Nama petugas hari ini belum dicatat.</span>`;
+                    : `<span class="text-[10px] text-slate-600">Nama petugas hari ini belum dicatat.</span>`;
             }
             const button = document.getElementById('btn-jimpitan-daily-report');
             if (button) button.classList.toggle('hidden', !canEdit);
@@ -3344,8 +3510,8 @@
                 title: existing ? 'Ubah Rekap Jimpitan Harian' : 'Rekap Jimpitan Harian',
                 html: `<div class="text-left space-y-3 text-xs">
                     <div><label class="block font-bold text-slate-600 mb-1">Tanggal Jimpitan</label><input lang="id-ID" id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nSendor\nAri\nKimcil\nAsep">${escapeHtml(names.join('\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi pemasukan diluar scan QR. Isi 0 bila tidak ada pemasukan tambahan.</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nSendor\nAri\nKimcil\nAsep">${escapeHtml(names.join('\n'))}</textarea><p class="text-[10px] text-slate-600 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[10px] text-slate-600 mt-1">Isi pemasukan diluar scan QR. Isi 0 bila tidak ada pemasukan tambahan.</p></div>
                     <div><label class="block font-bold text-slate-600 mb-1">Keterangan</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan pemasukan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
                 </div>`,
                 showCancelButton: true,
@@ -3407,7 +3573,7 @@
 
                         renderJimpitan();
                         renderLPJ();
-                        Swal.fire({ icon:'success', title:'Rekap Harian Tersimpan', text:'Nama seluruh petugas dan pemasukan manual telah dicatat untuk tanggal tersebut.', timer:1700, showConfirmButton:false });
+                        Swal.fire({ icon:'success', title:'Data Jimpitan Tersimpan', text:'Nama seluruh petugas dan pemasukan manual telah dicatat untuk tanggal tersebut.', timer:1700, showConfirmButton:false });
                     })
                     .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan', text:err?.message || 'Rekap harian gagal disimpan.' }))
                     .saveJimpitanDailyReport(result.value.tanggal, result.value.petugas, result.value.pemasukanManual, result.value.keterangan, authToken);
@@ -3433,7 +3599,7 @@
     itemsMasuk.forEach(m => totalMasuk += Number(m.nominal || 0));
     itemsKeluar.forEach(p => totalKeluar += Number(p.nominal || 0));
 
-    const saldoJimpitan = totalMasuk - totalKeluar;
+    const saldoJimpitan = getKasSystemBalance('jimpitan');
     renderJimpitanDailyCard_();
     renderJimpitanMonthlyCard_();
     
@@ -3605,6 +3771,8 @@
                     .withSuccessHandler(() => {
                         saldoAwalKas[kasType] = Number(res.value) || 0;
                         renderLPJ();
+                        renderDashboard();
+                        if (kasType === 'jimpitan') renderJimpitan();
                         Swal.fire({ icon:'success', title:'Saldo Awal Tersimpan', timer:1100, showConfirmButton:false });
                     })
                     .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan', text:err?.message || 'Saldo awal gagal disimpan.' }))
@@ -3730,24 +3898,36 @@
             });
         }
 
-        function openKasTransactionListModal(kasType, type) {
+        function openKasTransactionListModal(kasType, type, filterMode = '') {
             const theme = THEMES[kasType] || {};
             const isIncome = type === 'pemasukan';
-            const rows = isIncome
+            let rows = isIncome
                 ? (window.__kasPemasukanCache?.[kasType] || [])
                 : (window.__kasPengeluaranCache?.[kasType] || []);
-            const title = isIncome ? 'Pemasukan Di Luar Iuran' : 'Pengeluaran Kas';
+            if (kasType === 'jimpitan' && isIncome && filterMode === 'jimpitan') {
+                rows = rows.filter(row => !/^JL-/i.test(String(row.id || '')));
+            } else if (kasType === 'jimpitan' && isIncome && filterMode === 'tambahan') {
+                rows = rows.filter(row => /^JL-/i.test(String(row.id || '')));
+            }
+            const title = kasType === 'jimpitan'
+                ? (isIncome ? (filterMode === 'tambahan' ? 'Pemasukan Di Luar Jimpitan' : 'Jurnal Pemasukan Jimpitan') : 'Riwayat Pengeluaran')
+                : (isIncome ? 'Pemasukan Di Luar Iuran' : 'Riwayat Pengeluaran');
             const amountClass = isIncome ? 'text-emerald-600' : 'text-rose-600';
             const prefix = isIncome ? '+' : '-';
             const html = rows.length ? rows.map(t => {
                 const sid = String(t.id || '');
                 const safeId = sid.replace(/'/g, "\\'");
-                const actionHtml = (kasType !== 'jimpitan' && sid && getPermissions()[kasType]) ? `
-                    <button onclick="aksiEditTransaksi('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')" class="h-6 w-6 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition" title="Ubah Transaksi">
-                        <i class="fas fa-pen text-[8px]"></i>
+                const canManageTransaction = Boolean(sid && getPermissions()[kasType]);
+                const isJimpitanAdditionalIncome = kasType === 'jimpitan' && /^JL-/i.test(sid);
+                const editTransactionCall = kasType === 'jimpitan' && !isJimpitanAdditionalIncome
+                    ? `catatJimpitan('${safeId}')`
+                    : `aksiEditTransaksi('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')`;
+                const actionHtml = canManageTransaction ? `
+                    <button onclick="${editTransactionCall}" class="h-9 w-9 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 flex items-center justify-center transition" title="Ubah Transaksi">
+                        <i class="fas fa-pen text-sm"></i>
                     </button>
-                    <button onclick="bukaModalKonfirmasiHapus('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition" title="Batalkan Transaksi">
-                        <i class="fas fa-trash text-[8px]"></i>
+                    <button onclick="bukaModalKonfirmasiHapus('${isIncome ? 'pemasukan' : 'pengeluaran'}','${safeId}')" class="h-9 w-9 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 flex items-center justify-center transition" title="Batalkan Transaksi">
+                        <i class="fas fa-trash text-sm"></i>
                     </button>
                 ` : '';
                 return `
@@ -3761,11 +3941,18 @@
                         ${actionHtml}
                     </div>
                 </div>`;
-            }).join('') : `<p class="text-[10px] text-slate-400 italic py-5 text-center">Belum ada ${isIncome ? 'pemasukan di luar iuran' : 'pengeluaran'}.</p>`;
+            }).join('') : `<p class="text-[10px] text-slate-400 italic py-5 text-center">Belum ada ${isIncome ? (kasType === 'jimpitan' ? (filterMode === 'tambahan' ? 'pemasukan di luar jimpitan' : 'pemasukan jimpitan') : 'pemasukan di luar iuran') : 'pengeluaran'}.</p>`;
+
+            const canAdd = Boolean(getPermissions()[kasType]) && !(kasType === 'jimpitan' && filterMode === 'jimpitan');
+            const addButton = canAdd ? `
+                <button type="button" onclick="Swal.close(); setTimeout(function(){ ${isIncome ? `openModalPemasukanLain('${kasType}')` : `openModalPengeluaran('${kasType}')`}; }, 120)"
+                    class="w-full mb-3 min-h-[48px] rounded-xl px-4 py-3 text-sm font-extrabold text-white shadow-sm ${isIncome ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}">
+                    <i class="fas ${isIncome ? 'fa-plus' : 'fa-minus'} mr-2"></i>${isIncome ? 'Tambah Pemasukan' : 'Catat Pengeluaran'}
+                </button>` : '';
 
             Swal.fire({
                 title,
-                html: `<div class="text-left bg-slate-50 rounded-xl border border-slate-200 p-2.5 max-h-[60vh] overflow-y-auto">${html}</div>`,
+                html: `<div class="text-left">${addButton}<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 max-h-[60vh] overflow-y-auto">${html}</div></div>`,
                 width: 540,
                 confirmButtonText: 'Tutup',
                 confirmButtonColor: theme.btnColor || '#1e293b',
@@ -3874,341 +4061,96 @@
 
         let actionBtns = '';
         if (canEdit) {
-            if (k.id === 'jimpitan') {
-                actionBtns = `
-                    <div class="grid grid-cols-2 gap-2 mt-3">
-                        <button onclick="if(typeof catatJimpitan === 'function'){ catatJimpitan(); } else { alert('Fungsi catatJimpitan tidak ditemukan di file!'); }" class="py-2 bg-amber-500 text-white rounded-xl text-[11px] font-bold hover:bg-amber-600 shadow transition">
-                            <i class="fas fa-plus mr-1"></i> Pemasukan Ronda
-                        </button>
-                        <button onclick="openModalPengeluaran('${k.id}')" class="py-2 bg-rose-600 text-white rounded-xl text-[11px] font-bold hover:bg-rose-700 shadow transition">
-                            <i class="fas fa-minus mr-1"></i> Pengeluaran
-                        </button>
-                    </div>
-                `;
-            } else {
-                actionBtns = `
-                    <div class="grid grid-cols-2 gap-2 mt-3">
-                        <button onclick="openModalPemasukanLain('${k.id}')" class="py-2 bg-emerald-600 text-white rounded-xl text-[11px] font-bold hover:bg-emerald-700 shadow transition"><i class="fas fa-plus mr-1"></i> Pemasukan</button>
-                        <button onclick="openModalPengeluaran('${k.id}')" class="py-2 bg-rose-600 text-white rounded-xl text-[11px] font-bold hover:bg-rose-700 shadow transition"><i class="fas fa-minus mr-1"></i> Pengeluaran</button>
-                    </div>
-                `;
-            }
+            actionBtns = `
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <button onclick="openModalPemasukanLain('${k.id}')" class="py-2 bg-emerald-600 text-white rounded-xl text-[11px] font-bold hover:bg-emerald-700 shadow transition"><i class="fas fa-plus mr-1"></i> Pemasukan</button>
+                    <button onclick="openModalPengeluaran('${k.id}')" class="py-2 bg-rose-600 text-white rounded-xl text-[11px] font-bold hover:bg-rose-700 shadow transition"><i class="fas fa-minus mr-1"></i> Pengeluaran</button>
+                </div>
+            `;
         } else {
             actionBtns = `<div class="mt-3 text-center text-[10px] text-slate-400 p-2 bg-slate-50 rounded-lg border border-slate-100"><i class="fas fa-lock mr-1"></i>Akses Khusus Pengurus</div>`;
         }
 
         /*
-         * KAS JIMPITAN:
-         * Jangan diubah layout/struktur. Tetap memakai pola Index(5) lama.
-         */
-        if (k.id === 'jimpitan') {
-
-        const transaksiKwitansi = [
-            ...iuranWargaList,
-            ...pemasukanKas.map(m => ({
-                id: m.id || '',
-                tanggal: m.tanggal || '-',
-                kas: m.kas,
-                ket: m.keterangan || m.ket || 'Pemasukan Lain',
-                nominal: Number(m.nominal) || 0,
-                jenis: 'PEMASUKAN',
-                isIuranWarga: false
-            })),
-            ...pengeluaranKas.map(p => ({
-                id: p.id || '',
-                tanggal: p.tanggal || '-',
-                kas: p.kas,
-                ket: p.keterangan || p.ket || 'Pengeluaran Kas',
-                nominal: Number(p.nominal) || 0,
-                jenis: 'PENGELUARAN',
-                isIuranWarga: false
-            }))
-        ].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-
-        const transaksiHtml = transaksiKwitansi.length ? transaksiKwitansi.map(t => {
-            const stringId = String(t.id || '');
-            const txTypeLower = t.jenis === 'PEMASUKAN' ? 'pemasukan' : 'pengeluaran';
-
-            let tombolKwitansi = '';
-            if (!t.isIuranWarga && stringId !== '') {
-                tombolKwitansi = `
-                    <button onclick="cetakKwitansiTransaksi('${t.jenis}', '${stringId.replace(/'/g, "\\'")}')" class="h-6 w-6 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center shrink-0" title="Kwitansi Digital">
-                        <i class="fas fa-receipt text-[9px]"></i>
-                    </button>
-                `;
-            }
-
-            let actionButtons = '';
-            if (!t.isIuranWarga && canEdit && stringId !== '') {
-                
-                const isJimpitan = String(t.kas).trim().toLowerCase() === 'jimpitan';
-                
-                const fungsiEdit = isJimpitan 
-                    ? `catatJimpitan('${stringId}')` 
-                    : `aksiEditTransaksi('${txTypeLower}', '${stringId}')`;
-
-                actionButtons = `
-                    <button onclick="${fungsiEdit}" class="h-6 w-6 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition shrink-0" title="Ubah Transaksi">
-                        <i class="fas fa-pen text-[8px]"></i>
-                    </button>
-                    <button onclick="bukaModalKonfirmasiHapus('${txTypeLower}', '${stringId}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition shrink-0" title="Batalkan Transaksi">
-                        <i class="fas fa-trash text-[8px]"></i>
-                    </button>
-                `;
-            }
-
-            return `
-            <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
-                <div class="min-w-0 flex-1">
-                    <p class="text-[10px] font-bold ${t.jenis === 'PEMASUKAN' ? 'text-emerald-700' : 'text-rose-700'}">${t.jenis} • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
-                    <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket))}</p>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                    <span class="text-[10px] font-bold mr-1 ${t.jenis === 'PEMASUKAN' ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(Number(t.nominal) || 0)}</span>
-                    ${tombolKwitansi}
-                    ${actionButtons}
-                </div>
-            </div>`;
-        }).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada transaksi berkwitansi.</p>';
-
-        const card = `
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ${k.border} relative overflow-hidden">
-                <div class="flex justify-between items-center mb-3">
-                    <h4 class="text-xs font-extrabold text-slate-800"><i class="fas ${k.icon} mr-1.5 ${k.text}"></i> ${k.title}</h4>
-                    <div class="flex items-center gap-1">
-                        <button onclick="cetakLPJFormal('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Tahunan">
-                            <i class="fas fa-file-lines mr-1 text-slate-500"></i> TAHUNAN
-                        </button>
-                        <button onclick="openLPJBulananPicker('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Bulanan">
-                            <i class="fas fa-calendar-days mr-1"></i> BULANAN
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="${k.bg} p-3 rounded-xl mb-3">
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <p class="text-[10px] uppercase font-bold text-slate-500 mb-0.5">Saldo Akhir Kas</p>
-                            <h3 class="text-xl font-black ${k.text}">${formatRupiah(saldoAkhir)}</h3>
-                        </div>
-                        ${canEdit ? `<div class="flex gap-1"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/80 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-scale-balanced mr-1"></i>Cek</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/70 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-white/60 text-[10px]">
-                        <div><span class="text-slate-500">Saldo Awal:</span><br><span class="font-bold text-slate-700">${formatRupiah(saldoAwal)}</span></div>
-                        <div><span class="text-slate-500">Mutasi:</span><br><span class="font-bold ${totalMutasi >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
-                        <div><span class="text-slate-500">Saldo Akhir:</span><br><span class="font-bold ${k.text}">${formatRupiah(saldoAkhir)}</span></div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/60 text-[10px]">
-                        <div><span class="text-slate-500">Total Masuk:</span> <br><span class="font-bold text-emerald-600">${formatRupiah(totalPemasukan)}</span></div>
-                        <div><span class="text-slate-500">Total Keluar:</span> <br><span class="font-bold text-rose-600">${formatRupiah(totalPengeluaran)}</span></div>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 rounded-xl p-2.5 max-h-44 overflow-y-auto no-scrollbar">
-                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Jurnal Pemasukan Harian</p>
-                    ${transaksiHtml}
-                </div>
-                ${(() => { const lastR=listRekonsiliasi.find(x=>String(x.kas)===String(k.id)); if(!lastR)return ''; const diff=Number(lastR.selisih||0); return `<div class="mt-2 px-2.5 py-2 rounded-xl border ${Math.abs(diff)<1?'bg-emerald-50 border-emerald-100':'bg-amber-50 border-amber-100'} text-[9px]"><div class="flex justify-between"><span class="font-extrabold ${Math.abs(diff)<1?'text-emerald-700':'text-amber-700'}">REKONSILIASI TERAKHIR</span><span class="font-black">${Math.abs(diff)<1?'SEIMBANG':'SELISIH '+formatRupiah(diff)}</span></div><div class="text-slate-500 mt-0.5">Fisik ${formatRupiah(lastR.saldoFisik)} • Sistem ${formatRupiah(lastR.saldoSistem)}</div></div>`; })()}
-                <div class="bg-slate-50 rounded-xl p-2.5 mt-2 max-h-32 overflow-y-auto no-scrollbar">
-                    <p class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5 border-b border-slate-200 pb-1">Riwayat Pengeluaran</p>
-                    ${pengeluaranKas.length > 0 ? pengeluaranKas.map(p => `
-                        <div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
-                            <span class="text-[10px] text-slate-600 truncate pr-2">${escapeHtml(formatTanggalDisplay_(p.tanggal))} - ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
-                            <span class="text-[10px] font-bold text-rose-600 whitespace-nowrap">- ${formatRupiah(Number(p.nominal) || 0)}</span>
-                        </div>
-                    `).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada pengeluaran.</p>'}
-                </div>
-                ${actionBtns}
-            </div>
-        `;
-        container.insertAdjacentHTML('beforeend', card);
-            return;
-        }
-
-        /*
-         * KAS UTAMA / KAS SOSIAL:
-         * Tetap memakai kartu dan scroll dari Index_EIURAN_KAS_RAPI.html,
-         * hanya memisahkan riwayat menjadi beberapa bagian.
+         * Semua kartu kas memakai satu template yang seragam.
+         * Jimpitan memakai jurnal setoran sebagai pengganti jurnal iuran warga.
          */
         const iuranKasTerbaru = sortTransactionsNewest(iuranWargaList);
         const pemasukanKasTerbaru = sortTransactionsNewest(pemasukanKas);
         const pengeluaranKasTerbaru = sortTransactionsNewest(pengeluaranKas);
 
-        // Riwayat transaksi di sini = transaksi kas biasa (non-iuran), terpisah dari jurnal iuran.
+        // Data cache dipakai oleh modal jurnal, sehingga kartu dapat tetap ringkas.
         const riwayatTransaksiKas = sortTransactionsNewest([
             ...pemasukanKas.map(m => ({
-                id: m.id || '',
-                tanggal: m.tanggal || '-',
-                kas: m.kas,
+                id: m.id || '', tanggal: m.tanggal || '-', kas: m.kas,
                 ket: m.keterangan || m.ket || 'Pemasukan Lain',
-                nominal: Number(m.nominal) || 0,
-                jenis: 'PEMASUKAN',
-                isIuranWarga: false
+                nominal: Number(m.nominal) || 0, jenis: 'PEMASUKAN', isIuranWarga: false
             })),
             ...pengeluaranKas.map(p => ({
-                id: p.id || '',
-                tanggal: p.tanggal || '-',
-                kas: p.kas,
+                id: p.id || '', tanggal: p.tanggal || '-', kas: p.kas,
                 ket: p.keterangan || p.ket || 'Pengeluaran Kas',
-                nominal: Number(p.nominal) || 0,
-                jenis: 'PENGELUARAN',
-                isIuranWarga: false
+                nominal: Number(p.nominal) || 0, jenis: 'PENGELUARAN', isIuranWarga: false
             }))
         ]);
-
         window.__kasJournalCache[k.id] = riwayatTransaksiKas;
         window.__kasPemasukanCache[k.id] = pemasukanKasTerbaru;
         window.__kasPengeluaranCache[k.id] = pengeluaranKasTerbaru;
         window.__kasIuranCache = window.__kasIuranCache || {};
         window.__kasIuranCache[k.id] = iuranKasTerbaru;
 
-        const iuranPreview = iuranKasTerbaru.slice(0, 7);
-        const pemasukanPreview = pemasukanKasTerbaru.slice(0, 4);
-        const transaksiPreview = riwayatTransaksiKas.slice(0, 7);
-        const pengeluaranPreview = pengeluaranKasTerbaru.slice(0, 4);
-
-        const renderSmallRow = (t, typeLabel) => {
-            const isIncome = typeLabel === 'PEMASUKAN';
-            const stringId = String(t.id || '');
-            const txTypeLower = isIncome ? 'pemasukan' : 'pengeluaran';
-
-            let receiptButton = '';
-            if (stringId) {
-                receiptButton = `
-                    <button onclick="cetakKwitansiTransaksi('${typeLabel}', '${stringId.replace(/'/g, "\\'")}')" class="h-6 w-6 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center shrink-0" title="Kwitansi Digital">
-                        <i class="fas fa-receipt text-[9px]"></i>
-                    </button>
-                `;
-            }
-
-            let actionButtons = '';
-            if (canEdit && stringId) {
-                actionButtons = `
-                    <button onclick="aksiEditTransaksi('${txTypeLower}', '${stringId}')" class="h-6 w-6 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition shrink-0" title="Ubah Transaksi">
-                        <i class="fas fa-pen text-[8px]"></i>
-                    </button>
-                    <button onclick="bukaModalKonfirmasiHapus('${txTypeLower}', '${stringId}')" class="h-6 w-6 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition shrink-0" title="Batalkan Transaksi">
-                        <i class="fas fa-trash text-[8px]"></i>
-                    </button>
-                `;
-            }
-
-            return `
-                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
-                    <div class="min-w-0 flex-1">
-                        <p class="text-[10px] font-bold ${isIncome ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel} • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
-                        <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket || t.keterangan || '-'))}</p>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <span class="text-[10px] font-bold mr-1 ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(Number(t.nominal) || 0)}</span>
-                        ${receiptButton}
-                        ${actionButtons}
-                    </div>
-                </div>
-            `;
-        };
-
-        const iuranHtml = iuranPreview.length ? iuranPreview.map(t => `
-            <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 gap-2">
-                <div class="min-w-0 flex-1">
-                    <p class="text-[10px] font-bold text-emerald-700">PEMASUKAN IURAN • ${escapeHtml(formatTanggalDisplay_(t.tanggal))}</p>
-                    <p class="text-[10px] text-slate-600 truncate">${escapeHtml(cleanTransactionDisplayText(t.ket))}</p>
-                </div>
-                <span class="text-[10px] font-bold text-emerald-600 whitespace-nowrap">${formatRupiah(Number(t.nominal) || 0)}</span>
-            </div>
-        `).join('') : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada pembayaran iuran.</p>';
-
-        const transaksiHtml = transaksiPreview.length
-            ? transaksiPreview.map(t => renderSmallRow(t, t.jenis)).join('')
-            : '<p class="text-[10px] text-slate-400 italic py-1">Belum ada riwayat transaksi.</p>';
-
         const card = `
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ${k.border} relative overflow-hidden">
-                <div class="flex justify-between items-center mb-3">
-                    <h4 class="text-xs font-extrabold text-slate-800"><i class="fas ${k.icon} mr-1.5 ${k.text}"></i> ${k.title}</h4>
-                    <div class="flex items-center gap-1">
-                        <button onclick="cetakLPJFormal('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Tahunan">
-                            <i class="fas fa-file-lines mr-1 text-slate-500"></i> TAHUNAN
-                        </button>
-                        <button onclick="openLPJBulananPicker('${k.id}')" class="px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-[9px] font-bold transition flex items-center" title="Cetak LPJ Bulanan">
-                            <i class="fas fa-calendar-days mr-1"></i> BULANAN
-                        </button>
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                    <h4 class="text-sm font-extrabold text-slate-900"><i class="fas ${k.icon} mr-2 ${k.text}"></i>${k.title}</h4>
+                    <div class="flex items-center gap-2">
+                        <button onclick="cetakLPJFormal('${k.id}')" class="px-3 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-extrabold" title="Cetak LPJ Tahunan"><i class="fas fa-file-lines mr-1"></i>TAHUNAN</button>
+                        <button onclick="openLPJBulananPicker('${k.id}')" class="px-3 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-extrabold" title="Cetak LPJ Bulanan"><i class="fas fa-calendar-days mr-1"></i>BULANAN</button>
                     </div>
                 </div>
 
-                <div class="${k.bg} p-3 rounded-xl mb-3">
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <p class="text-[10px] uppercase font-bold text-slate-500 mb-0.5">Saldo Akhir Kas</p>
-                            <h3 class="text-xl font-black ${k.text}">${formatRupiah(saldoAkhir)}</h3>
+                <div class="${k.bg} kas-summary-card mb-3">
+                    <div class="mb-3">
+                        <p class="text-sm font-bold text-slate-700 mb-1">SALDO AKHIR</p>
+                        <div class="flex flex-wrap items-end justify-between gap-2">
+                            <h3 class="text-2xl font-black ${k.text} kas-summary-amount">${formatRupiah(saldoAkhir)}</h3>
+                            ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-scale-balanced mr-1"></i>Cek Saldo</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
                         </div>
-                        ${canEdit ? `<div class="flex gap-1"><button onclick="openRekonsiliasiModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/80 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-scale-balanced mr-1"></i>Cek</button><button onclick="openSaldoAwalModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white/70 border border-white/80 text-[9px] font-bold text-slate-600 hover:bg-white"><i class="fas fa-sliders-h mr-1"></i>Saldo Awal</button></div>` : ''}
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-white/60 text-[10px]">
-                        <div><span class="text-slate-500">Saldo Awal:</span><br><span class="font-bold text-slate-700">${formatRupiah(saldoAwal)}</span></div>
-                        <div><span class="text-slate-500">Mutasi:</span><br><span class="font-bold ${totalMutasi >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
-                        <div><span class="text-slate-500">Saldo Akhir:</span><br><span class="font-bold ${k.text}">${formatRupiah(saldoAkhir)}</span></div>
+                    <div class="grid grid-cols-2 gap-3 border-t border-white/80 pt-3 text-sm">
+                        <div><span class="font-semibold text-slate-700">TOTAL PEMASUKAN</span><br><span class="font-extrabold text-emerald-800">${formatRupiah(totalPemasukan)}</span></div>
+                        <div><span class="font-semibold text-slate-700">TOTAL PENGELUARAN</span><br><span class="font-extrabold text-rose-800">${formatRupiah(totalPengeluaran)}</span></div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/60 text-[10px]">
-                        <div><span class="text-slate-500">Total Masuk:</span> <br><span class="font-bold text-emerald-600">${formatRupiah(totalPemasukan)}</span></div>
-                        <div><span class="text-slate-500">Total Keluar:</span> <br><span class="font-bold text-rose-600">${formatRupiah(totalPengeluaran)}</span></div>
+                    <div class="grid grid-cols-2 gap-3 border-t border-white/80 pt-3 mt-3 text-sm">
+                        <div><span class="font-semibold text-slate-700">SALDO AWAL</span><br><span class="font-extrabold text-slate-900">${formatRupiah(saldoAwal)}</span></div>
+                        <div><span class="font-semibold text-slate-700">MUTASI PERIODE</span><br><span class="font-extrabold ${totalMutasi >= 0 ? 'text-emerald-800' : 'text-rose-800'}">${totalMutasi >= 0 ? '+' : '-'} ${formatRupiah(Math.abs(totalMutasi))}</span></div>
                     </div>
                 </div>
 
-                <!-- 1. JURNAL KHUSUS PEMASUKAN IURAN BULANAN -->
-                <div class="bg-slate-50 rounded-xl p-2.5 max-h-44 overflow-y-auto no-scrollbar mb-2">
-                    <div class="flex items-center justify-between mb-1.5 border-b border-slate-200 pb-1">
-                        <p class="text-[9px] font-extrabold text-slate-400 uppercase">Pemasukan Iuran Bulanan</p>
-                        <button onclick="openKasIuranModal('${k.id}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[8px] font-extrabold text-slate-600 hover:bg-slate-100">BUKA</button>
-                    </div>
-                    ${iuranHtml}
-                    ${iuranKasTerbaru.length > iuranPreview.length ? `<div class="pt-1.5 text-center"><button onclick="openKasIuranModal('${k.id}')" class="text-[9px] font-extrabold text-slate-500 hover:text-slate-700">+ ${iuranKasTerbaru.length - iuranPreview.length} iuran lainnya</button></div>` : ''}
+                <div class="kas-report-stack">
+                    ${k.id === 'jimpitan' ? `
+                    <button type="button" onclick="openKasTransactionListModal('jimpitan','pemasukan','jimpitan')" class="kas-report-btn">
+                        <span class="kas-report-icon bg-amber-100 text-amber-800"><i class="fas fa-coins"></i></span>
+                        <span class="min-w-0 flex-1"><span class="kas-report-title">Jurnal Pemasukan Jimpitan</span><span class="kas-report-desc">Lihat setoran QR dan pemasukan manual harian</span></span>
+                        <i class="fas fa-chevron-right kas-report-arrow"></i>
+                    </button>` : `
+                    <button type="button" onclick="openKasIuranModal('${k.id}')" class="kas-report-btn">
+                        <span class="kas-report-icon bg-blue-100 text-blue-800"><i class="fas fa-calendar-check"></i></span>
+                        <span class="min-w-0 flex-1"><span class="kas-report-title">Pemasukan Iuran Bulanan</span><span class="kas-report-desc">Buka jurnal pembayaran iuran warga</span></span>
+                        <i class="fas fa-chevron-right kas-report-arrow"></i>
+                    </button>`}
+                    <button type="button" onclick="openKasTransactionListModal('${k.id}','pemasukan',${k.id === 'jimpitan' ? '\'tambahan\'' : 'null'})" class="kas-report-btn">
+                        <span class="kas-report-icon bg-emerald-100 text-emerald-800"><i class="fas fa-circle-plus"></i></span>
+                        <span class="min-w-0 flex-1"><span class="kas-report-title">${k.id === 'jimpitan' ? 'Pemasukan Di Luar Jimpitan' : 'Pemasukan Di Luar Iuran'}</span><span class="kas-report-desc">Lihat dan catat pemasukan tambahan</span></span>
+                        <i class="fas fa-chevron-right kas-report-arrow"></i>
+                    </button>
+                    <button type="button" onclick="openKasTransactionListModal('${k.id}','pengeluaran')" class="kas-report-btn">
+                        <span class="kas-report-icon bg-rose-100 text-rose-800"><i class="fas fa-receipt"></i></span>
+                        <span class="min-w-0 flex-1"><span class="kas-report-title">Riwayat Pengeluaran</span><span class="kas-report-desc">Lihat dan catat pengeluaran kas</span></span>
+                        <i class="fas fa-chevron-right kas-report-arrow"></i>
+                    </button>
                 </div>
 
-                <!-- 2. PEMASUKAN DI LUAR IURAN -->
-                <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-100 mb-2 max-h-32 overflow-y-auto no-scrollbar">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Pemasukan Di Luar Iuran</p>
-<button onclick="openKasTransactionListModal('${k.id}','pemasukan')" class="px-2 py-1 rounded-lg bg-emerald 
-border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-slate-100">BUKA</button>
-                    </div>
-                    ${pemasukanPreview.length ? pemasukanPreview.map(p => `
-                        <div class="flex justify-between items-center py-1.5 border-b border-emerald-100 last:border-0 gap-1.5">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[9px] text-slate-600 truncate block">${escapeHtml(formatTanggalDisplay_(p.tanggal))} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <span class="text-[9px] font-black text-emerald-600 whitespace-nowrap">+ ${formatRupiah(Number(p.nominal) || 0)}</span>
-                                
-                            </div>
-                        </div>
-                    `).join('') : '<p class="text-[9px] text-slate-400 italic py-1">Belum ada pemasukan lain.</p>'}
-                    ${pemasukanKasTerbaru.length > pemasukanPreview.length ? `<div class="pt-1 text-center"><button onclick="openKasTransactionListModal('${k.id}','pemasukan')" class="text-[8px] font-extrabold text-slate-500">+ ${pemasukanKasTerbaru.length - pemasukanPreview.length} lainnya</button></div>` : ''}
-                </div>
-
-                <!-- 3. RIWAYAT PENGELUARAN -->
-                <div class="bg-rose-50 rounded-xl p-2.5 max-h-32 overflow-y-auto no-scrollbar">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <p class="text-[9px] font-extrabold text-rose-700 uppercase">Riwayat Pengeluaran</p>
-                        <button onclick="openKasTransactionListModal('${k.id}','pengeluaran')" class="px-2 py-1 rounded-lg bg-rose border border-rose-200 text-[8px] font-extrabold text-rose-600 hover:bg-slate-100">BUKA</button>
-                    </div>
-                    ${pengeluaranPreview.length ? pengeluaranPreview.map(p => `
-                        <div class="flex justify-between items-center py-1.5 border-b border-rose-100 last:border-0 gap-1.5">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[9px] text-slate-600 truncate block">${escapeHtml(formatTanggalDisplay_(p.tanggal))} • ${escapeHtml(cleanTransactionDisplayText(p.keterangan || p.ket || '-'))}</span>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <span class="text-[9px] font-black text-rose-600 whitespace-nowrap">- ${formatRupiah(Number(p.nominal) || 0)}</span>
-                                
-                            </div>
-                        </div>
-                    `).join('') : '<p class="text-[9px] text-slate-400 italic py-1">Belum ada pengeluaran.</p>'}
-                    ${pengeluaranKasTerbaru.length > pengeluaranPreview.length ? `<div class="pt-1 text-center"><button onclick="openKasTransactionListModal('${k.id}','pengeluaran')" class="text-[8px] font-extrabold text-slate-500">+ ${pengeluaranKasTerbaru.length - pengeluaranPreview.length} lainnya</button></div>` : ''}
-                </div>
-
-                ${(() => { const lastR=listRekonsiliasi.find(x=>String(x.kas)===String(k.id)); if(!lastR)return ''; const diff=Number(lastR.selisih||0); return `<div class="mt-2 px-2.5 py-2 rounded-xl border ${Math.abs(diff)<1?'bg-emerald-50 border-emerald-100':'bg-amber-50 border-amber-100'} text-[9px]"><div class="flex justify-between"><span class="font-extrabold ${Math.abs(diff)<1?'text-emerald-700':'text-amber-700'}">REKONSILIASI TERAKHIR</span><span class="font-black">${Math.abs(diff)<1?'SEIMBANG':'SELISIH '+formatRupiah(diff)}</span></div><div class="text-slate-500 mt-0.5">Fisik ${formatRupiah(lastR.saldoFisik)} • Sistem ${formatRupiah(lastR.saldoSistem)}</div></div>`; })()}
-
-                ${actionBtns}
+                ${(() => { const lastR=listRekonsiliasi.find(x=>String(x.kas)===String(k.id)); if(!lastR)return ''; const diff=Number(lastR.selisih||0); return `<div class="mt-3 px-3 py-3 rounded-xl border ${Math.abs(diff)<1?'bg-emerald-50 border-emerald-200':'bg-amber-50 border-amber-200'} text-sm"><div class="flex justify-between gap-2"><span class="font-extrabold ${Math.abs(diff)<1?'text-emerald-800':'text-amber-800'}">REKONSILIASI TERAKHIR</span><span class="font-black">${Math.abs(diff)<1?'SEIMBANG':'SELISIH '+formatRupiah(diff)}</span></div><div class="text-slate-700 mt-1">Fisik ${formatRupiah(lastR.saldoFisik)} • Sistem ${formatRupiah(lastR.saldoSistem)}</div></div>`; })()}
             </div>
         `;
         container.insertAdjacentHTML('beforeend', card);
@@ -4217,18 +4159,7 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
 
         function openModalPemasukanLain(kasType) {
           if (!authToken) { openLoginModal(); return; }
-          if (String(kasType).toLowerCase().trim() === 'jimpitan') {
-        // Jika yang dipanggil adalah kas jimpitan, belokkan paksa ke SweetAlert ronda!
-        if (typeof catatJimpitan === 'function') {
-            catatJimpitan();
-        } else if (typeof bukaFormJimpitanRondaMalam === 'function') {
-            bukaFormJimpitanRondaMalam();
-        } else {
-            alert("Fungsi popup SweetAlert Jimpitan tidak ditemukan!");
-        }
-        return; 
-    }
-    Swal.fire({
+          Swal.fire({
         title: `Pemasukan ${THEMES[kasType].name}`,
         html: `
             <div class="text-left space-y-2.5 text-xs mt-2">
@@ -4283,12 +4214,13 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
             }
 
             const newObj = {
-                id: 'M-' + Date.now() + '-' + Math.floor(Math.random()*1000),
+                id: (String(kasType).toLowerCase() === 'jimpitan' ? 'JL-' : 'M-') + Date.now() + '-' + Math.floor(Math.random()*1000),
                 tanggal,
                 kas: kasType,
                 kategori,
                 metode,
                 ket: `[${kategori}] ${ket} (${metode})`,
+                keterangan: `[${kategori}] ${ket} (${metode})`,
                 nominal,
                 petugas: ROLES[currentRoleIndex].name
             };
@@ -4303,6 +4235,8 @@ border border-emerald-200 text-[8px] font-extrabold text-emerald-600 hover:bg-sl
 
             Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Pemasukan berhasil dicatat dan masuk ke daftar transaksi.', timer: 1500, showConfirmButton: false });
             renderLPJ();
+            renderDashboard();
+            if (kasType === 'jimpitan') renderJimpitan();
         }
     });
 }
@@ -4526,13 +4460,18 @@ function openModalPengeluaran(kasType) {
             });
 
             const totalLain = pemasukanLain.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            const pemasukanDiLuarJimpitan = kasType === 'jimpitan'
+                ? pemasukanLain.filter(x => /^JL-/i.test(String(x.id || '')))
+                : [];
+            const totalPemasukanDiLuarJimpitan = pemasukanDiLuarJimpitan.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            const totalPemasukanJimpitan = kasType === 'jimpitan' ? totalLain - totalPemasukanDiLuarJimpitan : 0;
             const totalKeluar = pengeluaran.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
             const totalMasuk = totalIuran + totalLain;
             const saldoAwal = Number(saldoAwalKas[kasType] || 0);
             const mutasi = totalMasuk - totalKeluar;
             const saldoAkhir = saldoAwal + mutasi;
 
-            return { totalIuran, totalLain, totalMasuk, totalKeluar, saldoAwal, mutasi, saldoAkhir };
+            return { totalIuran, totalLain, totalPemasukanJimpitan, totalPemasukanDiLuarJimpitan, totalMasuk, totalKeluar, saldoAwal, mutasi, saldoAkhir };
         }
 
         function cetakLPJFormal(kasType) {
@@ -4587,14 +4526,23 @@ table{width:100%;border-collapse:collapse}
             <td>Saldo Awal Kas</td>
             <td style="text-align:right">${formatRupiah(totals.saldoAwal)}</td>
         </tr>
+        ${kasType === 'jimpitan' ? `
+        <tr>
+            <td>Total Pemasukan Jimpitan</td>
+            <td style="text-align:right;color:#047857">${formatRupiah(totals.totalPemasukanJimpitan)}</td>
+        </tr>
+        <tr>
+            <td>Pemasukan Di Luar Jimpitan</td>
+            <td style="text-align:right;color:#047857">${formatRupiah(totals.totalPemasukanDiLuarJimpitan)}</td>
+        </tr>` : `
         <tr>
             <td>Total Pemasukan Iuran Warga</td>
             <td style="text-align:right;color:#047857">${formatRupiah(totals.totalIuran)}</td>
         </tr>
         <tr>
-            <td>Total Pemasukan Lain${kasType === 'jimpitan' ? ' / Jimpitan' : ''}</td>
+            <td>Total Pemasukan Lain</td>
             <td style="text-align:right;color:#047857">${formatRupiah(totals.totalLain)}</td>
-        </tr>
+        </tr>`}
         <tr>
             <td>Total Pengeluaran</td>
             <td style="text-align:right;color:#be123c">${formatRupiah(totals.totalKeluar)}</td>
@@ -4698,6 +4646,23 @@ table{width:100%;border-collapse:collapse}
 
             const totalIuran = iuranEntries.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
             const totalLain = pemasukanLain.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            const pemasukanDiLuarJimpitan = kasType === 'jimpitan'
+                ? pemasukanLain.filter(x => /^JL-/i.test(String(x.id || '')))
+                : [];
+            const pemasukanJimpitan = kasType === 'jimpitan'
+                ? pemasukanLain.filter(x => !/^JL-/i.test(String(x.id || '')))
+                : [];
+            const totalPemasukanDiLuarJimpitan = pemasukanDiLuarJimpitan.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+            const totalPemasukanJimpitan = kasType === 'jimpitan' ? pemasukanJimpitan.reduce((s, x) => s + (Number(x.nominal) || 0), 0) : 0;
+            const pemasukanDiLuarJimpitanRows = pemasukanDiLuarJimpitan.length ? pemasukanDiLuarJimpitan.map((x, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${escapeHtml(_lpjFormatDate_(x.tanggal))}</td>
+                    <td>${escapeHtml(getTransactionCategoryForLpj(x))}</td>
+                    <td>${escapeHtml(getTransactionDescriptionForLpj(x))}</td>
+                    <td style="text-align:right;font-weight:700">${formatRupiah(x.nominal || 0)}</td>
+                </tr>
+            `).join('') : `<tr><td colspan="5" class="empty">Belum ada pemasukan di luar jimpitan pada bulan ini.</td></tr>`;
             const totalKeluar = pengeluaran.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
             const totalMasuk = totalIuran + totalLain;
             const mutasiBulan = totalMasuk - totalKeluar;
@@ -4812,8 +4777,11 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
 
     <table class="summary">
         <tr><td>Saldo Awal Bulan</td><td style="text-align:right">${formatRupiah(saldoAwalBulan)}</td></tr>
-        <tr><td>${kasType === 'jimpitan' ? 'Total Pemasukan Jimpitan' : 'Total Pemasukan Iuran'}</td><td style="text-align:right;color:#047857">${formatRupiah(kasType === 'jimpitan' ? totalLain : totalIuran)}</td></tr>
-        <tr><td>Total Pemasukan Lain</td><td style="text-align:right;color:#047857">${formatRupiah(kasType === 'jimpitan' ? 0 : totalLain)}</td></tr>
+        ${kasType === 'jimpitan' ? `
+        <tr><td>Total Pemasukan Jimpitan</td><td style="text-align:right;color:#047857">${formatRupiah(totalPemasukanJimpitan)}</td></tr>
+        <tr><td>Pemasukan Di Luar Jimpitan</td><td style="text-align:right;color:#047857">${formatRupiah(totalPemasukanDiLuarJimpitan)}</td></tr>` : `
+        <tr><td>Total Pemasukan Iuran</td><td style="text-align:right;color:#047857">${formatRupiah(totalIuran)}</td></tr>
+        <tr><td>Total Pemasukan Lain</td><td style="text-align:right;color:#047857">${formatRupiah(totalLain)}</td></tr>`}
         <tr><td>Total Pemasukan Bulan Ini</td><td style="text-align:right;color:#047857;font-weight:900">${formatRupiah(totalMasuk)}</td></tr>
         <tr><td>Total Pengeluaran Bulan Ini</td><td style="text-align:right;color:#be123c">${formatRupiah(totalKeluar)}</td></tr>
         <tr><td>Mutasi Bersih Bulan Ini</td><td style="text-align:right">${formatRupiah(mutasiBulan)}</td></tr>
@@ -4839,16 +4807,15 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             <tbody>
                 <tr class="total-row">
                     <td style="width:65%">Total Pemasukan Jimpitan Bulan Ini</td>
-                    <td style="text-align:right;font-weight:900">${formatRupiah(totalLain)}</td>
+                    <td style="text-align:right;font-weight:900">${formatRupiah(totalPemasukanJimpitan)}</td>
                 </tr>
             </tbody>
         </table>
     </div>
     `}
 
-    ${kasType !== 'jimpitan' ? `
     <div class="section">
-        <h4>Pemasukan Lain</h4>
+        <h4>${kasType === 'jimpitan' ? 'Pemasukan Di Luar Jimpitan' : 'Pemasukan Lain'}</h4>
         <table class="table">
             <thead>
                 <tr>
@@ -4859,16 +4826,15 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                     <th style="width:85px;text-align:right">Nominal</th>
                 </tr>
             </thead>
-            <tbody>${pemasukanRows}</tbody>
+            <tbody>${kasType === 'jimpitan' ? pemasukanDiLuarJimpitanRows : pemasukanRows}</tbody>
             <tfoot>
                 <tr class="total-row">
-                    <td colspan="4">Total Pemasukan Lain</td>
-                    <td style="text-align:right">${formatRupiah(totalLain)}</td>
+                    <td colspan="4">${kasType === 'jimpitan' ? 'Total Pemasukan Di Luar Jimpitan' : 'Total Pemasukan Lain'}</td>
+                    <td style="text-align:right">${formatRupiah(kasType === 'jimpitan' ? totalPemasukanDiLuarJimpitan : totalLain)}</td>
                 </tr>
             </tfoot>
         </table>
     </div>
-    ` : ''}
 
     <div class="section">
         <h4>Rincian Pengeluaran</h4>
@@ -5006,7 +4972,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                 `,
                 showCancelButton: true,
                 confirmButtonColor: '#2563eb',
-                confirmButtonText: 'Simpan Warga Baru',
+                confirmButtonText: 'Simpan Data',
                 cancelButtonText: 'Batal',
                 customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' }
             }).then((res) => {
