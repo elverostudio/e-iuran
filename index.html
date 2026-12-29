@@ -271,6 +271,268 @@
                 display: none !important;
             }
         }
+
+        /* =========================================================
+           ERTETELU — REFINED UI LAYER
+           Kontras lebih jelas, skala tipografi tetap proporsional,
+           dan komponen Inventaris dibuat lebih tenang serta ringkas.
+           Tidak mengubah layout utama, navigasi, maupun perilaku aplikasi.
+        ========================================================= */
+
+        /* Kontras teks sekunder: warna diperjelas, tanpa pembesaran font global. */
+        body .text-slate-300,
+        body .text-slate-400,
+        body .text-gray-300,
+        body .text-gray-400,
+        body .text-zinc-300,
+        body .text-zinc-400 {
+            color: #64748b !important;
+        }
+        body .text-slate-500,
+        body .text-gray-500,
+        body .text-zinc-500 {
+            color: #475569 !important;
+        }
+        body .text-slate-600,
+        body .text-gray-600,
+        body .text-zinc-600 {
+            color: #334155 !important;
+        }
+        body input::placeholder,
+        body textarea::placeholder {
+            color: #64748b !important;
+            opacity: 1;
+        }
+
+        /* Inventaris — komposisi rapi dengan hierarki yang tidak berlebihan. */
+        #sec-inventaris > .inventory-fixed {
+            flex-shrink: 0;
+        }
+        #sec-inventaris > .inventory-fixed:first-child h3 {
+            color: #1e293b !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+            font-weight: 750 !important;
+            letter-spacing: .01em;
+        }
+        #sec-inventaris > .inventory-fixed:first-child p {
+            color: #526174 !important;
+            font-size: 10px !important;
+            line-height: 1.45 !important;
+            font-weight: 500 !important;
+        }
+        #btn-tambah-inventaris {
+            min-height: 35px;
+            padding: 7px 12px !important;
+            border-radius: 10px !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: .005em;
+            box-shadow: 0 1px 3px rgba(49, 46, 129, .12) !important;
+        }
+        #sec-inventaris .grid.grid-cols-3.inventory-fixed > div {
+            min-height: 64px;
+            padding: 9px 10px !important;
+            background: #fff;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .035) !important;
+        }
+        #sec-inventaris .grid.grid-cols-3.inventory-fixed > div p:first-child {
+            color: #64748b !important;
+            font-size: 9px !important;
+            line-height: 1.3 !important;
+            font-weight: 700 !important;
+            letter-spacing: .015em;
+        }
+        #sec-inventaris .grid.grid-cols-3.inventory-fixed > div p:last-child {
+            font-size: 18px !important;
+            line-height: 1.15 !important;
+            font-weight: 750 !important;
+            font-variant-numeric: tabular-nums;
+            margin-top: 4px;
+        }
+        #search-inventaris {
+            min-height: 40px;
+            border-color: #d8e0ea !important;
+            color: #1e293b !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            border-radius: 11px !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .025) !important;
+        }
+        #filter-inventaris-jenis,
+        #filter-inventaris-kondisi {
+            min-height: 38px;
+            border-color: #d8e0ea !important;
+            color: #334155 !important;
+            background: #fff;
+            font-size: 10px !important;
+            font-weight: 600 !important;
+            border-radius: 10px !important;
+        }
+        #search-inventaris:focus,
+        #filter-inventaris-jenis:focus,
+        #filter-inventaris-kondisi:focus {
+            border-color: #a5b4fc !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, .10) !important;
+        }
+
+        /* Kartu aset: batas halus, judul konsisten, detail tidak saling bertumpuk. */
+        #container-list-inventaris {
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        #container-list-inventaris > div.bg-white {
+            padding: 12px !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            background: #fff !important;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, .035) !important;
+        }
+        #container-list-inventaris > div.bg-white > .flex.items-start.gap-3 {
+            gap: 10px !important;
+        }
+        #container-list-inventaris .w-10.h-10 {
+            width: 36px !important;
+            height: 36px !important;
+            flex: 0 0 36px !important;
+            border-radius: 10px !important;
+        }
+        #container-list-inventaris h4 {
+            color: #1e293b !important;
+            font-size: 12px !important;
+            line-height: 1.4 !important;
+            font-weight: 700 !important;
+            overflow-wrap: anywhere;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
+        #container-list-inventaris .font-mono {
+            flex-shrink: 0;
+            color: #64748b !important;
+            font-size: 9px !important;
+            line-height: 1.35 !important;
+            font-weight: 600 !important;
+        }
+        #container-list-inventaris .min-w-0.flex-1 > p {
+            color: #526174 !important;
+            font-size: 10px !important;
+            line-height: 1.4 !important;
+            font-weight: 500 !important;
+            overflow-wrap: anywhere;
+        }
+        #container-list-inventaris .flex.flex-wrap.items-center > span {
+            font-size: 9px !important;
+            line-height: 1.3 !important;
+            font-weight: 650 !important;
+            padding: 3px 7px !important;
+            border-radius: 7px !important;
+        }
+        #container-list-inventaris .flex.flex-wrap.items-center > span:first-child {
+            color: #334155 !important;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: start;
+            column-gap: 10px;
+            row-gap: 6px;
+            padding-top: 8px !important;
+            margin-top: 8px !important;
+            border-color: #edf1f5 !important;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t > p {
+            min-width: 0;
+            margin: 0 !important;
+            color: #526174 !important;
+            font-size: 9.5px !important;
+            line-height: 1.4 !important;
+            overflow-wrap: anywhere;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t > p i,
+        #container-list-inventaris .mt-2.space-y-1.border-t > div i {
+            color: #94a3b8 !important;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t > div {
+            grid-column: 1 / -1;
+            min-width: 0;
+            margin: 0 !important;
+            color: #526174 !important;
+            font-size: 9.5px !important;
+            line-height: 1.4 !important;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t > div > p:first-child {
+            color: #475569 !important;
+            font-weight: 650 !important;
+            margin: 0 0 2px !important;
+        }
+        #container-list-inventaris .mt-2.space-y-1.border-t > div > p:last-child {
+            color: #526174 !important;
+            font-size: 9.5px !important;
+            line-height: 1.4 !important;
+            margin: 0 !important;
+            padding-left: 16px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+        #container-list-inventaris button {
+            min-height: 30px;
+            padding: 5px 10px !important;
+            font-size: 10px !important;
+            font-weight: 650 !important;
+            border-radius: 8px !important;
+        }
+        #container-list-inventaris .border-t {
+            border-color: #edf1f5 !important;
+        }
+
+        /* Popup riwayat: judul dibuat ringkas dan tipografinya konsisten. */
+        .kas-history-popup.swal2-popup {
+            border-radius: 18px !important;
+            padding: 0 0 14px !important;
+        }
+        .kas-history-popup .kas-history-popup-title {
+            margin: 0 auto !important;
+            padding: 19px 44px 11px !important;
+            color: #1e293b !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 15px !important;
+            line-height: 1.35 !important;
+            font-weight: 700 !important;
+            letter-spacing: -.015em !important;
+            text-transform: none !important;
+        }
+        .kas-history-popup .swal2-html-container {
+            margin: 0 1rem .25rem !important;
+            color: #334155;
+        }
+        .kas-history-popup .swal2-close {
+            color: #94a3b8 !important;
+            font-size: 24px !important;
+            box-shadow: none !important;
+        }
+        .kas-history-popup .swal2-close:hover {
+            color: #475569 !important;
+            background: #f1f5f9 !important;
+        }
+
+        @media (max-width: 380px) {
+            #sec-inventaris { padding-left: 16px !important; padding-right: 16px !important; }
+            #sec-inventaris .grid.grid-cols-3.inventory-fixed > div { padding: 8px 8px !important; }
+            #sec-inventaris .grid.grid-cols-3.inventory-fixed > div p:first-child { font-size: 8.5px !important; }
+            #sec-inventaris .grid.grid-cols-3.inventory-fixed > div p:last-child { font-size: 17px !important; }
+            #container-list-inventaris .mt-2.space-y-1.border-t { column-gap: 7px; }
+            .kas-history-popup .kas-history-popup-title { font-size: 14px !important; padding: 17px 42px 10px !important; }
+        }
+
     </style>
   
     <script src="./config.js"></script>
@@ -503,7 +765,7 @@
                             <div>
                                 <p class="text-[9px] font-extrabold tracking-[0.1em] text-amber-500 uppercase">PUSAT INFORMASI TERPADU</p>
                                 <h2 class="text-xl font-black tracking-tight mt-1">KEUANGAN RT 03</h2>
-                                <p id="dashboard-month" class="text-[10px] text-slate-300 mt-1">TRANSPARAN • PROFESIONAL • AKUNTABEL</p>
+                                <p id="dashboard-month" class="text-[10px] text-slate-50 mt-1">TRANSPARAN • PROFESIONAL • AKUNTABEL</p>
                             </div>
                             <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
                                 <i class="fas fa-house text-base"></i>
@@ -761,7 +1023,7 @@
                     <div class="border-t border-slate-100 pt-3">
                         <div class="flex items-center justify-between mb-2">
                             <p class="text-[11px] font-extrabold text-slate-700 uppercase"><i class="fas fa-users text-amber-500 mr-1"></i> Petugas Hari Ini</p>
-                            <span id="jimpitan-today-officer-count" class="text-[8px] font-bold text-slate-400">0 Orang</span>
+                            <span id="jimpitan-today-officer-count" class="text-[9px] font-bold text-slate-600">0 Orang</span>
                         </div>
                         <div id="jimpitan-today-officers" class="flex flex-wrap gap-1.5">
                             <span class="text-[10px] text-slate-600">Nama petugas belum dicatat.</span>
@@ -778,17 +1040,17 @@
                         <div>
                             
                             <h3 id="jimpitan-month-title" class="text-sm font-black text-slate-900">Kartu Jimpitan Bulanan</h3>
-                            <p class="text-[9px] text-slate-500 mt-0.5">RINGKASAN SELURUH TRANSAKSI</p>
+                            <p class="text-[10px] text-slate-600 mt-0.5">RINGKASAN SELURUH TRANSAKSI</p>
                         </div>
                         <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fas fa-calendar-alt"></i></span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 mb-3">
                         <div>
-                            <label for="jimpitan-month-filter" class="block text-[9px] font-bold text-slate-500 mb-1">BULAN</label>
+                            <label for="jimpitan-month-filter" class="block text-[10px] font-bold text-slate-600 mb-1">BULAN</label>
                             <select id="jimpitan-month-filter" onchange="renderJimpitanMonthlyCard_()" class="w-full rounded-lg border border-slate-200 px-2 py-2 text-[10px] font-bold"></select>
                         </div>
                         <div>
-                            <label for="jimpitan-year-filter" class="block text-[9px] font-bold text-slate-500 mb-1">TAHUN</label>
+                            <label for="jimpitan-year-filter" class="block text-[9px] font-bold text-slate-600 mb-1">TAHUN</label>
                             <select id="jimpitan-year-filter" onchange="renderJimpitanMonthlyCard_()" class="w-full rounded-lg border border-slate-200 px-2 py-2 text-[10px] font-bold"></select>
                         </div>
                     </div>
@@ -870,10 +1132,10 @@
                 <div class="flex justify-between items-center gap-2 mb-4 inventory-fixed">
                     <div class="min-w-0">
                         <h3 class="text-sm font-extrabold text-slate-800">INVENTARIS RT 03</h3>
-                        <p class="text-[10px] text-slate-500">Daftar Aset & Barang Milik RT 03.</p>
+                        
                     </div>
                     <button id="btn-tambah-inventaris" onclick="openModalInventaris()" class="text-[10px] font-bold px-2.5 py-2 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition shrink-0">
-                        <i class="fas fa-plus mr-1"></i>Tambah
+                        <i class="fas fa-plus mr-1"></i>INPUT
                     </button>
                 </div>
 
@@ -2955,7 +3217,7 @@
             if (officerBox) {
                 officerBox.innerHTML = officers.length
                     ? officers.map(name => `<span class="px-2 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-100 text-[9px] font-bold"><i class="fas fa-user-check mr-1"></i>${escapeHtml(name)}</span>`).join('')
-                    : `<span class="text-[9px] text-slate-400">Nama petugas hari ini belum dicatat.</span>`;
+                    : `<span class="text-[10px] text-slate-600">Nama petugas hari ini belum dicatat.</span>`;
             }
             const button = document.getElementById('btn-jimpitan-daily-report');
             if (button) button.classList.toggle('hidden', !canEdit);
@@ -3026,8 +3288,8 @@
                 title: existing ? 'Edit Rekap Jimpitan Harian' : 'Rekap Jimpitan Harian',
                 html: `<div class="text-left space-y-3 text-xs">
                     <div><label class="block font-bold text-slate-600 mb-1">Tanggal Jimpitan</label><input lang="id-ID" id="jdh-date" type="date" value="${escapeHtml(date)}" ${existing ? 'readonly' : ''} class="w-full border border-slate-200 rounded-xl p-2.5 font-bold ${existing ? 'bg-slate-100 text-slate-500' : ''}"></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nSendor\nAri\nKimcil\nAsep">${escapeHtml(names.join('\n'))}</textarea><p class="text-[9px] text-slate-400 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
-                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[9px] text-slate-400 mt-1">Isi pemasukan diluar scan QR. Isi 0 bila tidak ada pemasukan tambahan.</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Absensi Petugas</label><textarea id="jdh-officers" rows="4" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Contoh:\nSendor\nAri\nKimcil\nAsep">${escapeHtml(names.join('\n'))}</textarea><p class="text-[10px] text-slate-600 mt-1">Isi semua nama petugas, gunakan ENTER agar baris menurun seperti contoh</p></div>
+                    <div><label class="block font-bold text-slate-600 mb-1">Pemasukan Manual Tambahan (Rp)</label><input id="jdh-manual" type="number" min="0" step="1" value="${Number(existing?.pemasukanManual || 0)}" class="w-full border border-slate-200 rounded-xl p-2.5 font-bold" placeholder="0"><p class="text-[10px] text-slate-600 mt-1">Isi pemasukan diluar scan QR. Isi 0 bila tidak ada pemasukan tambahan.</p></div>
                     <div><label class="block font-bold text-slate-600 mb-1">Keterangan</label><textarea id="jdh-note" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5" placeholder="Catatan pemasukan hari ini">${escapeHtml(existing?.keterangan || '')}</textarea></div>
                 </div>`,
                 showCancelButton: true,
@@ -3541,7 +3803,7 @@
             `;
 
             Swal.fire({
-                title: `<span class="text-slate-800">${escapeHtml(config.title || 'Riwayat Transaksi')}</span>`,
+                title: escapeHtml(config.title || 'Riwayat Transaksi'),
                 html: `
                     <div class="text-left">
                         <div class="grid grid-cols-2 gap-2 mb-3">
@@ -3569,7 +3831,7 @@
                 showCloseButton: true,
                 showConfirmButton: false,
                 confirmButtonColor: theme.btnColor || '#334155',
-                customClass: { popup: 'rounded-2xl', closeButton: 'text-slate-400 hover:text-slate-700' },
+                customClass: { popup: 'kas-history-popup rounded-2xl', title: 'kas-history-popup-title', closeButton: 'text-slate-400 hover:text-slate-700' },
                 didOpen: () => {
                     const input = document.getElementById('kas-history-search');
                     const list = document.getElementById('kas-history-list');
@@ -3596,19 +3858,19 @@
             if (kasType === 'jimpitan') return openKasJimpitanIncomeModal(kasType);
             const theme = THEMES[kasType] || {};
             const rows = Array.isArray(window.__kasIuranCache?.[kasType]) ? window.__kasIuranCache[kasType] : [];
-            _openKasHistoryPopup_({ kasType, rows, listType: 'iuran', title: `IURAN BULANAN • ${theme.name || 'KAS'}` });
+            _openKasHistoryPopup_({ kasType, rows, listType: 'iuran', title: 'IURAN BULANAN' });
         }
 
         function openKasJimpitanIncomeModal(kasType = 'jimpitan') {
             const theme = THEMES[kasType] || THEMES.jimpitan;
             const rows = Array.isArray(window.__kasJimpitanDailyIncomeCache?.[kasType]) ? window.__kasJimpitanDailyIncomeCache[kasType] : [];
-            _openKasHistoryPopup_({ kasType, rows, listType: 'pemasukan', title: `PEMASUKAN • ${theme.name || 'KAS JIMPITAN'}` });
+            _openKasHistoryPopup_({ kasType, rows, listType: 'pemasukan', title: 'PEMASUKAN JIMPITAN' });
         }
 
         function openKasJournalModal(kasType) {
             const theme = THEMES[kasType] || {};
             const rows = Array.isArray(window.__kasJournalCache?.[kasType]) ? window.__kasJournalCache[kasType] : [];
-            _openKasHistoryPopup_({ kasType, rows, listType: '', title: `Jurnal ${theme.name || 'KAS'}` });
+            _openKasHistoryPopup_({ kasType, rows, listType: '', title: 'Jurnal Transaksi' });
         }
 
         function openKasTransactionListModal(kasType, type) {
@@ -3618,9 +3880,9 @@
                 ? (window.__kasPemasukanCache?.[kasType] || [])
                 : (window.__kasPengeluaranCache?.[kasType] || []);
             let title;
-            if (kasType === 'jimpitan' && isIncome) title = 'PEMASUKAN DI LUAR';
+            if (kasType === 'jimpitan' && isIncome) title = 'PEMASUKAN DI LUAR JIMPITAN';
             else title = isIncome ? 'PEMASUKAN DI LUAR IURAN' : 'PENGELUARAN';
-            _openKasHistoryPopup_({ kasType, rows, listType: type, title: `${title} • ${theme.name || 'KAS'}` });
+            _openKasHistoryPopup_({ kasType, rows, listType: type, title });
         }
 
         function cleanTransactionDisplayText(value) {
@@ -3721,11 +3983,11 @@
 
                 const firstTitle = k.id === 'jimpitan' ? 'PEMASUKAN JIMPITAN' : 'PEMASUKAN IURAN BULANAN';
                 const firstSub = k.id === 'jimpitan'
-                    ? 'Seluruh jimpitan scan QR dan pencatatan manual harian.'
+                    ? 'Seluruh jimpitan dan pencatatan manual harian.'
                     : 'Seluruh pembayaran iuran warga yang tersimpan.';
                 const secondTitle = k.id === 'jimpitan' ? 'PEMASUKAN DI LUAR JIMPITAN' : 'PEMASUKAN DI LUAR IURAN';
                 const secondSub = k.id === 'jimpitan'
-                    ? 'Penerimaan tambahan yang bukan pemasukan jimpitan harian.'
+                    ? 'Penerimaan tambahan di luar jimpitan.'
                     : 'Sumbangan, donasi, dan penerimaan kas lainnya.';
                 const firstCount = k.id === 'jimpitan' ? jimpitanDailyIncome.length : iuranHistory.length;
                 const secondCount = pemasukanDiLuar.length;
@@ -3739,7 +4001,7 @@
                         <span class="w-10 h-10 rounded-xl ${tone.iconBg} ${tone.iconText} flex items-center justify-center shrink-0"><i class="fas ${icon} text-sm"></i></span>
                         <span class="min-w-0 flex-1">
                             <span class="block text-[10px] font-extrabold text-slate-800 tracking-wide">${title}</span>
-                            <span class="block text-[9px] text-slate-500 mt-0.5 leading-4">${subtitle}</span>
+                            <span class="block text-[10px] text-slate-600 mt-0.5 leading-4">${subtitle}</span>
                         </span>
                         <span class="flex items-center gap-2 shrink-0">
                             <span class="min-w-7 text-center px-2 py-1 rounded-lg bg-white/90 border border-white text-[9px] font-black text-slate-600">${count}</span>
@@ -3772,10 +4034,10 @@
                             <i class="fas fa-minus mr-1"></i>PENGELUARAN
                         </button>
                     </div>
-                    ${k.id === 'jimpitan' ? '<p class="text-[9px] text-slate-400 leading-4 mt-2">Setoran harian melalui Scan QR dan input petugas tetap tersedia pada modul Jimpitan.</p>' : ''}
+                    ${k.id === 'jimpitan' ? '<p class="text-[9px] text-slate-400 leading-4 mt-2">Jimpitan harian melalui Scan QR dan input petugas tetap tersedia pada modul Jimpitan.</p>' : ''}
                 ` : `
-                    <div class="mt-3 text-center text-[10px] text-slate-400 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                        <i class="fas fa-lock mr-1"></i>Akses perubahan khusus pengurus kas terkait.
+                    <div class="mt-3 text-center text-[10px] text-slate-500 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                        <i class="fas fa-lock mr-1"></i>Akses khusus Admin.
                     </div>
                 `;
 
