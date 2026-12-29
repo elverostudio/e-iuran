@@ -2090,7 +2090,7 @@
             const today = getTodayJimpitanISO_();
             const rows = getJimpitanScanTransactionsToday_().sort((a, b) => String(b.id || '').localeCompare(String(a.id || ''))).slice(0, 8);
             if (!rows.length) {
-                container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada setoran hasil scan hari ini.</p>`;
+                container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada hasil scan hari ini.</p>`;
                 return;
             }
             const dailyOfficers = getJimpitanDailyRecord_(today)?.petugas || [];
