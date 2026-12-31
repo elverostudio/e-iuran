@@ -1457,7 +1457,7 @@
                             <p id="jimpitan-month-manual" class="text-xs font-black text-blue-800 mt-1">Rp 0</p>
                         </div>
                         <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
-                            <p class="text-[8px] font-bold text-slate-600 uppercase">Pemasukan Lain</p>
+                            <p class="text-[8px] font-bold text-slate-600 uppercase">Pemasukan</p>
                             <p id="jimpitan-month-other" class="text-xs font-black text-slate-800 mt-1">Rp 0</p>
                         </div>
                         <div class="rounded-xl bg-rose-50 border border-rose-100 p-2.5">
@@ -1976,6 +1976,7 @@
             if (data.saldoAwal) saldoAwalKas = { ...saldoAwalKas, ...data.saldoAwal };
             if (Array.isArray(data.auditLog)) auditLog = data.auditLog;
             if (data.periodLocks) periodLocks = data.periodLocks;
+            if (typeof updatePeriodLockSummary === 'function') updatePeriodLockSummary();
             if (Array.isArray(data.rekonsiliasi)) listRekonsiliasi = data.rekonsiliasi;
         }
 
@@ -2207,7 +2208,7 @@
         function ensurePeriodOpenClient(tahun, bulan) { if(isPeriodLockedClient(tahun,bulan)){Swal.fire({icon:'warning',title:'Periode Terkunci',text:`Periode ${getPeriodKey(tahun,bulan)} sudah ditutup. Perubahan tidak diperbolehkan.`});return false;} return true; }
         function getCurrentDisplayedYear(){return parseInt(document.getElementById('select-tahun')?.value||CURRENT_YEAR,10);}
         function updatePeriodLockSummary(){const el=document.getElementById('period-lock-summary');if(!el)return;const key=getPeriodKey(CURRENT_YEAR,CURRENT_MONTH);el.textContent=periodLocks[key]?`Periode ${MONTHS[CURRENT_MONTH-1].name} ${CURRENT_YEAR} • TERKUNCI`:`Periode ${MONTHS[CURRENT_MONTH-1].name} ${CURRENT_YEAR} • TERBUKA`;}
-        function openPeriodLockModal(){if(!authToken){openLoginModal();return;}if(ROLES[currentRoleIndex]?.id!=='super_admin'){showAksesDitolak('Kunci periode hanya dapat dikelola Developer.');return;}const years=[2026,2027,2028,2029,2030];window.__periodLockSelection={year:CURRENT_YEAR,month:CURRENT_MONTH};Swal.fire({title:'Kontrol Tutup Buku',html:`<div class="text-left space-y-3 text-xs"><div><label class="font-bold text-slate-600 block mb-1">Tahun</label><select id="pl-year" class="w-full border p-2.5 rounded-xl font-bold">${years.map(y=>`<option value="${y}" ${y===CURRENT_YEAR?'selected':''}>${y}</option>`).join('')}</select></div><div><label class="font-bold text-slate-600 block mb-1">Bulan</label><select id="pl-month" class="w-full border p-2.5 rounded-xl font-bold">${MONTHS.map(m=>`<option value="${m.id}" ${m.id===CURRENT_MONTH?'selected':''}>${m.name}</option>`).join('')}</select></div><p id="pl-status" class="text-[10px] text-slate-500"></p></div>`,showDenyButton:true,showCancelButton:true,confirmButtonText:'Kunci Periode',denyButtonText:'Buka Periode',cancelButtonText:'Batal',confirmButtonColor:'#1e293b',denyButtonColor:'#f59e0b',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',denyButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},didOpen:()=>{const upd=()=>{const y=Number(document.getElementById('pl-year').value),m=Number(document.getElementById('pl-month').value);window.__periodLockSelection={year:y,month:m};const key=getPeriodKey(y,m);document.getElementById('pl-status').textContent=periodLocks[key]?'Status saat ini: TERKUNCI':'Status saat ini: TERBUKA';};document.getElementById('pl-year').onchange=upd;document.getElementById('pl-month').onchange=upd;upd();},preConfirm:()=>({year:Number(document.getElementById('pl-year').value),month:Number(document.getElementById('pl-month').value),locked:true})}).then(res=>{if(!res.isConfirmed&&!res.isDenied)return;const value=res.isConfirmed?res.value:{year:Number(window.__periodLockSelection?.year||CURRENT_YEAR),month:Number(window.__periodLockSelection?.month||CURRENT_MONTH),locked:false};if(!value.year||!value.month)return;Swal.fire({title:value.locked?'Mengunci...':'Membuka...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});google.script.run.withSuccessHandler(()=>{periodLocks[getPeriodKey(value.year,value.month)]=!!value.locked;renderLPJ();updatePeriodLockSummary();Swal.fire({icon:'success',title:value.locked?'Periode Dikunci':'Periode Dibuka',timer:1200,showConfirmButton:false});}).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Status periode gagal diubah.'})).savePeriodLock(value.year,value.month,value.locked,authToken);});}
+        function openPeriodLockModal(){if(!authToken){openLoginModal();return;}if(ROLES[currentRoleIndex]?.id!=='super_admin'){showAksesDitolak('Kunci periode hanya dapat dikelola Developer.');return;}const years=[2026,2027,2028,2029,2030];window.__periodLockSelection={year:CURRENT_YEAR,month:CURRENT_MONTH};Swal.fire({title:'Kontrol Tutup Buku',html:`<div class="text-left space-y-3 text-xs"><div><label class="font-bold text-slate-600 block mb-1">Tahun</label><select id="pl-year" class="w-full border p-2.5 rounded-xl font-bold">${years.map(y=>`<option value="${y}" ${y===CURRENT_YEAR?'selected':''}>${y}</option>`).join('')}</select></div><div><label class="font-bold text-slate-600 block mb-1">Bulan</label><select id="pl-month" class="w-full border p-2.5 rounded-xl font-bold">${MONTHS.map(m=>`<option value="${m.id}" ${m.id===CURRENT_MONTH?'selected':''}>${m.name}</option>`).join('')}</select></div><p id="pl-status" class="text-[10px] text-slate-500"></p></div>`,showDenyButton:true,showCancelButton:true,confirmButtonText:'Kunci Periode',denyButtonText:'Buka Periode',cancelButtonText:'Batal',confirmButtonColor:'#1e293b',denyButtonColor:'#f59e0b',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',denyButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},didOpen:()=>{const upd=()=>{const y=Number(document.getElementById('pl-year').value),m=Number(document.getElementById('pl-month').value);window.__periodLockSelection={year:y,month:m};const key=getPeriodKey(y,m);document.getElementById('pl-status').textContent=periodLocks[key]?'Status saat ini: TERKUNCI':'Status saat ini: TERBUKA';};document.getElementById('pl-year').onchange=upd;document.getElementById('pl-month').onchange=upd;upd();},preConfirm:()=>({year:Number(document.getElementById('pl-year').value),month:Number(document.getElementById('pl-month').value),locked:true})}).then(res=>{if(!res.isConfirmed&&!res.isDenied)return;const value=res.isConfirmed?res.value:{year:Number(window.__periodLockSelection?.year||CURRENT_YEAR),month:Number(window.__periodLockSelection?.month||CURRENT_MONTH),locked:false};if(!value.year||!value.month)return;Swal.fire({title:value.locked?'Mengunci...':'Membuka...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});google.script.run.withSuccessHandler(response=>{if(response?.periodLocks)periodLocks={...response.periodLocks};else periodLocks[getPeriodKey(value.year,value.month)]=!!value.locked;renderLPJ();updatePeriodLockSummary();Swal.fire({icon:'success',title:value.locked?'Periode Dikunci':'Periode Dibuka',timer:1200,showConfirmButton:false});}).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Status periode gagal diubah.'})).savePeriodLock(value.year,value.month,value.locked,authToken);});}
         function getKasSystemBalance(kasType){let masukIuran=0;if(kasType==='utama'||kasType==='sosial')dataWarga.forEach(w=>masukIuran+=(mockDB[kasType]?.[`${w.id}_${CURRENT_YEAR}`]||[]).length*THEMES[kasType].nominal);const masukLain=listPemasukanLain.filter(m=>String(m.kas).trim().toLowerCase()===kasType&&String(m.status||'ACTIVE').toUpperCase()!=='VOID').reduce((s,m)=>s+Number(m.nominal||0),0);const keluar=listPengeluaran.filter(p=>String(p.kas).trim().toLowerCase()===kasType&&String(p.status||'ACTIVE').toUpperCase()!=='VOID').reduce((s,p)=>s+Number(p.nominal||0),0);return Number(saldoAwalKas[kasType]||0)+masukIuran+masukLain-keluar;}
         function openRekonsiliasiModal(kasType){if(!authToken){openLoginModal();return;}const perms=getPermissions();if(!perms[kasType]){showAksesDitolak('Rekonsiliasi hanya dapat dilakukan pengurus kas terkait atau Developer.');return;}const systemBalance=getKasSystemBalance(kasType),last=listRekonsiliasi.find(x=>String(x.kas)===kasType);Swal.fire({title:`Rekonsiliasi ${THEMES[kasType].name}`,html:`<div class="text-left text-xs space-y-3"><div class="bg-slate-50 border rounded-xl p-3"><p class="text-slate-500">Saldo Sistem</p><p class="text-lg font-black text-slate-800">${formatRupiah(systemBalance)}</p></div><div><label class="font-bold text-slate-600 block mb-1">Saldo Fisik / Bank</label><input id="rek-fisik" type="number" min="0" value="${last?last.saldoFisik:systemBalance}" class="w-full border p-2.5 rounded-xl text-sm font-bold"></div><div><label class="font-bold text-slate-600 block mb-1">Catatan</label><textarea id="rek-catatan" class="w-full border p-2.5 rounded-xl text-xs" rows="3" placeholder="Contoh: cash opname setelah penutupan bulan">${last?escapeHtml(last.catatan):''}</textarea></div></div>`,showCancelButton:true,confirmButtonText:'Simpan Rekonsiliasi',cancelButtonText:'Batal',confirmButtonColor:THEMES[kasType].btnColor||'#2563eb',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},preConfirm:()=>{const fisik=Number(document.getElementById('rek-fisik')?.value);if(!Number.isFinite(fisik)||fisik<0){Swal.showValidationMessage('Saldo fisik tidak valid.');return false;}return {fisik,catatan:document.getElementById('rek-catatan')?.value||''};}}).then(res=>{if(!res.isConfirmed)return;Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});google.script.run.withSuccessHandler(resp=>{listRekonsiliasi.unshift({kas:kasType,saldoSistem:systemBalance,saldoFisik:res.value.fisik,selisih:Number(resp.selisih||res.value.fisik-systemBalance),catatan:res.value.catatan});renderLPJ();const d=Number(resp.selisih||0);Swal.fire({icon:Math.abs(d)<1?'success':'warning',title:Math.abs(d)<1?'Rekonsiliasi Seimbang':'Ada Selisih',text:`Selisih: ${formatRupiah(d)}`,timer:1800,showConfirmButton:false});}).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Rekonsiliasi gagal disimpan.'})).saveReconciliation(kasType,CURRENT_YEAR,systemBalance,res.value.fisik,res.value.catatan,authToken);});}
 
@@ -2741,8 +2742,6 @@
             const container = document.getElementById('scan-jimpitan-log');
             if (!container) return;
             const today = getTodayJimpitanISO_();
-            // Render seluruh transaksi hari ini. Container memiliki batas tinggi dan scroll internal,
-            // sehingga delapan baris pertama terlihat tanpa membuang riwayat berikutnya.
             const rows = getJimpitanScanTransactionsToday_().sort((a, b) => {
                 const dateCompare = String(b.tanggal || '').localeCompare(String(a.tanggal || ''));
                 return dateCompare || String(b.id || '').localeCompare(String(a.id || ''));
@@ -2751,12 +2750,29 @@
                 container.innerHTML = `<p class="text-[10px] text-slate-400 text-center py-3">Belum ada hasil scan hari ini.</p>`;
                 return;
             }
+
+            // Tombol koreksi/batal hanya ditampilkan pada hasil scan QR di halaman ini.
+            // Riwayat pemasukan kas tetap berupa rekap harian, bukan daftar per warga.
+            const canManage = !!authToken && ROLES[currentRoleIndex]?.id === 'super_admin';
             const dailyOfficers = getJimpitanDailyRecord_(today)?.petugas || [];
             const officerLabel = dailyOfficers.length ? `Petugas hari ini: ${dailyOfficers.join(', ')}` : 'Nama petugas dicatat pada rekap harian';
-            container.innerHTML = rows.map(row => `<div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 last:border-0">
-                <div class="min-w-0"><p class="text-[10px] font-bold text-slate-800 truncate">${escapeHtml(row.namapenghuni || row.keterangan || 'Titik jimpitan')}</p><p class="text-[9px] text-slate-500">${escapeHtml(row.titikjimpitanid || '')} • ${escapeHtml(officerLabel)}</p></div>
-                <p class="text-[10px] font-black text-emerald-700 shrink-0">${formatRupiah(Number(row.nominal) || 0)}</p>
-            </div>`).join('');
+            container.innerHTML = rows.map(row => {
+                const id = String(row.id || '').trim();
+                const safeId = encodeURIComponent(id).replace(/'/g, '%27');
+                const actions = canManage && id ? `
+                    <div class="flex items-center gap-1 mt-1 justify-end">
+                        <button type="button" onclick="aksiEditTransaksi('pemasukan',decodeURIComponent('${safeId}'))" class="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-100 flex items-center justify-center" title="Edit hasil scan QR" aria-label="Edit hasil scan QR">
+                            <i class="fas fa-pen text-[9px]"></i>
+                        </button>
+                        <button type="button" onclick="bukaModalKonfirmasiHapus('pemasukan',decodeURIComponent('${safeId}'))" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 border border-rose-100 hover:bg-rose-100 flex items-center justify-center" title="Batalkan hasil scan QR" aria-label="Batalkan hasil scan QR">
+                            <i class="fas fa-ban text-[9px]"></i>
+                        </button>
+                    </div>` : '';
+                return `<div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 last:border-0">
+                    <div class="min-w-0 flex-1"><p class="text-[10px] font-bold text-slate-800 truncate">${escapeHtml(row.namapenghuni || row.keterangan || 'Titik jimpitan')}</p><p class="text-[9px] text-slate-500">${escapeHtml(row.titikjimpitanid || '')} • ${escapeHtml(officerLabel)}</p></div>
+                    <div class="shrink-0 text-right"><p class="text-[10px] font-black text-emerald-700">${formatRupiah(Number(row.nominal) || 0)}</p>${actions}</div>
+                </div>`;
+            }).join('');
         }
 
         function openTitikJimpitanForm(pointId = '') {
@@ -3678,7 +3694,7 @@
 
         function openJimpitanDailyReportModal(targetDate = '') {
             if (!authToken || !getPermissions().scanJimpitan) {
-                showAksesDitolak('Fitur rekap petugas dan pemasukan manual harian hanya dapat digunakan oleh akun admin.');
+                showAksesDitolak('Fitur rekap petugas dan pemasukan manual hanya dapat digunakan oleh akun admin.');
                 return;
             }
             const date = targetDate || getTodayJimpitanISO_();
@@ -4155,7 +4171,7 @@
                     petugas: day.petugas,
                     rincian: [
                         day.scanCount ? day.scanCount + ' jimpitan QR' : '',
-                        day.manualCount ? day.manualCount + ' pemasukan manual harian' : '',
+                        day.manualCount ? day.manualCount + ' pemasukan manual' : '',
                         day.legacyCount ? day.legacyCount + ' transaksi jimpitan lama' : ''
                     ].filter(Boolean).join(' • ') || (day.jumlahTransaksi + ' transaksi'),
                     jumlahTransaksi: day.jumlahTransaksi,
@@ -4178,7 +4194,7 @@
             // Scan QR tidak diedit melalui form manual. Rekap manual diedit melalui
             // saveJimpitanDailyReport agar transaksi dan data petugas tetap tersinkron.
             const canEdit = isJimpitanQrScan
-                ? false
+                ? !!perms.scanJimpitan
                 : (isDailyManual ? !!perms.scanJimpitan : !!perms[kasType]);
             if (!canEdit && !canCancel) return '';
 
@@ -5665,7 +5681,22 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             Swal.fire({ icon: 'success', title: 'Diunduh', text: 'File CSV rekapitulasi iuran berhasil diunduh.' });
         }
 
+function isJimpitanQrTransactionClient_(type, id) {
+    if (String(type || '').toLowerCase() !== 'pemasukan') return false;
+    const row = listPemasukanLain.find(item => String(item.id || '') === String(id || ''));
+    return !!row && String(row.kas || '').toLowerCase() === 'jimpitan' &&
+        !!String(row.titikjimpitanid || row.titikJimpitanId || '').trim();
+}
+
+function canManageJimpitanQrClient_(type, id, showMessage = true) {
+    if (!isJimpitanQrTransactionClient_(type, id)) return true;
+    if (ROLES[currentRoleIndex]?.id === 'super_admin') return true;
+    if (showMessage) showAksesDitolak('Edit dan pembatalan hasil scan QR hanya dapat dilakukan Developer. Pemasukan manual tetap mengikuti hak akses admin yang berlaku.');
+    return false;
+}
+
 function bukaModalKonfirmasiHapus(type, id) {
+    if (!canManageJimpitanQrClient_(type, id)) return;
     const modal = document.getElementById('modal-konfirmasi-hapus');
     if (!modal) return;
     document.getElementById('temp-hapus-type').value = type;
@@ -5687,6 +5718,7 @@ function eksekusiHapusTransaksiDariModal() {
         Swal.fire({ icon:'warning', title:'Transaksi Tidak Valid', text:'Jenis atau ID transaksi tidak ditemukan.' });
         return;
     }
+    if (!canManageJimpitanQrClient_(type, id)) return;
     if (!reason) {
         Swal.fire({ icon:'warning', title:'Alasan Wajib', text:'Tuliskan alasan pembatalan transaksi.' });
         return;
@@ -5750,95 +5782,76 @@ function eksekusiHapusTransaksiDariModal() {
 function aksiEditTransaksi(type, idEdit) {
     if (!authToken) { openLoginModal(); return; }
     if (!idEdit) return;
-
     const listTarget = type === 'pemasukan' ? listPemasukanLain : listPengeluaran;
     const dataLama = listTarget.find(item => String(item.id) === String(idEdit));
-
     if (!dataLama) {
-        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Data transaksi tidak ditemukan!' });
+        Swal.fire({ icon:'error', title:'Gagal', text:'Data transaksi tidak ditemukan!' });
+        return;
+    }
+    const isJimpitanQr = type === 'pemasukan' &&
+        String(dataLama.kas || '').toLowerCase() === 'jimpitan' &&
+        !!String(dataLama.titikjimpitanid || dataLama.titikJimpitanId || '').trim();
+    if (isJimpitanQr && ROLES[currentRoleIndex]?.id !== 'super_admin') {
+        showAksesDitolak('Edit hasil scan QR hanya dapat dilakukan Developer. Pemasukan manual tetap mengikuti hak akses admin yang berlaku.');
         return;
     }
 
-    const namaKas = dataLama.kas ? dataLama.kas.toUpperCase() : 'UTAMA';
-
     Swal.fire({
-        title: `Ubah Transaksi Kas ${namaKas}`,
-        html: `
-            <div class="text-left space-y-3 text-xs">
-                <div>
-                    <label class="font-bold text-slate-600 block mb-1">Tanggal Transaksi</label>
-                    <input lang="id-ID" type="date" id="edit-tx-tgl" value="${dataLama.tanggal || ''}" class="w-full border p-2 rounded-xl text-xs font-bold">
-                </div>
-                <div>
-                    <label class="font-bold text-slate-600 block mb-1">Keterangan / Keperluan</label>
-                    <input type="text" id="edit-tx-ket" value="${dataLama.ket || dataLama.keterangan || ''}" class="w-full border p-2 rounded-xl text-xs font-semibold">
-                </div>
-                <div>
-                    <label class="font-bold text-slate-600 block mb-1">Nominal (Rp)</label>
-                    <input type="number" id="edit-tx-nominal" value="${dataLama.nominal || 0}" class="w-full border p-2 rounded-xl text-xs font-bold">
-                </div>
-                <div>
-                    <label class="font-bold text-slate-600 block mb-1">Petugas / Penanggung Jawab</label>
-                    <input type="text" id="edit-tx-petugas" value="${dataLama.petugas || ''}" class="w-full border p-2 rounded-xl text-xs font-semibold">
-                </div>
-            </div>
-        `,
-        showCancelButton: true,
-        confirmButtonColor: '#3b82f6',
-        confirmButtonText: 'SIMPAN',
-        cancelButtonText: 'BATAL',
-        customClass: { 
-            popup: 'rounded-2xl', 
-            confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', 
-            cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' 
+        title: isJimpitanQr ? 'Koreksi Hasil Scan QR' : `Ubah Transaksi Kas ${(dataLama.kas || 'UTAMA').toUpperCase()}`,
+        html: `<div class="text-left space-y-3 text-xs">
+            <div><label class="font-bold text-slate-600 block mb-1">Tanggal Transaksi</label>
+            <input lang="id-ID" type="date" id="edit-tx-tgl" value="${escapeHtml(String(dataLama.tanggal || '').slice(0,10))}" class="w-full border p-2 rounded-xl text-xs font-bold"></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Keterangan / Keperluan</label>
+            <input type="text" id="edit-tx-ket" value="${escapeHtml(dataLama.ket || dataLama.keterangan || '')}" class="w-full border p-2 rounded-xl text-xs font-semibold"></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Nominal (Rp)</label>
+            <input type="number" min="1" step="1" id="edit-tx-nominal" value="${Number(dataLama.nominal || 0)}" class="w-full border p-2 rounded-xl text-xs font-bold"></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Petugas / Penanggung Jawab</label>
+            <input type="text" id="edit-tx-petugas" value="${escapeHtml(dataLama.petugas || '')}" class="w-full border p-2 rounded-xl text-xs font-semibold"></div>
+        </div>`,
+        showCancelButton:true, confirmButtonText:'SIMPAN KOREKSI', cancelButtonText:'BATAL',
+        confirmButtonColor:'#2563eb',
+        customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},
+        preConfirm:() => {
+            const tanggal = document.getElementById('edit-tx-tgl')?.value || '';
+            const keterangan = document.getElementById('edit-tx-ket')?.value.trim() || '';
+            const nominal = Number(document.getElementById('edit-tx-nominal')?.value);
+            const petugas = document.getElementById('edit-tx-petugas')?.value.trim() || '';
+            if (!tanggal || !keterangan || !Number.isFinite(nominal) || nominal <= 0) {
+                Swal.showValidationMessage('Tanggal, keterangan, dan nominal lebih besar dari nol wajib diisi.');
+                return false;
+            }
+            const oldDate = new Date(String(dataLama.tanggal || '').slice(0,10) + 'T00:00:00');
+            const newDate = new Date(tanggal + 'T00:00:00');
+            if (oldDate.getTime() && !ensurePeriodOpenClient(oldDate.getFullYear(), oldDate.getMonth()+1)) return false;
+            if (newDate.getTime() && !ensurePeriodOpenClient(newDate.getFullYear(), newDate.getMonth()+1)) return false;
+            return {tanggal,keterangan,nominal:Math.round(nominal),petugas};
         }
-    }).then((res) => {
-        if (res.isConfirmed) {
-            const tgl = document.getElementById('edit-tx-tgl').value;
-            const ket = document.getElementById('edit-tx-ket').value;
-            const nominal = parseInt(document.getElementById('edit-tx-nominal').value);
-            const petugas = document.getElementById('edit-tx-petugas').value;
-            const dtEdit = new Date(tgl + 'T00:00:00');
-            if (dtEdit.getTime() && !ensurePeriodOpenClient(dtEdit.getFullYear(), dtEdit.getMonth()+1)) return;
-
-            if (!tgl || !ket || !nominal) {
-                Swal.fire({ icon: 'error', title: 'Gagal', text: 'Kolom tanggal, keterangan, dan nominal wajib diisi!' });
+    }).then(res => {
+        if (!res.isConfirmed) return;
+        const payload = {id:idEdit, tanggal:res.value.tanggal, kas:dataLama.kas, nominal:res.value.nominal,
+            ket:res.value.keterangan, keterangan:res.value.keterangan, petugas:res.value.petugas || 'Admin'};
+        Swal.fire({title:'Menyimpan koreksi...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+        const success = response => {
+            if (!response || response.status !== 'success') {
+                Swal.fire({icon:'error',title:'Gagal',text:'Server tidak mengonfirmasi perubahan transaksi.'});
                 return;
             }
-
-            let namaKasBersih = dataLama.kas || 'Utama';
-            namaKasBersih = String(namaKasBersih).replace(/kas/gi, '').trim();
-
-            const transObj = { 
-                id: idEdit, 
-                tanggal: tgl, 
-                kas: namaKasBersih, 
-                nominal: nominal, 
-                ket: ket, 
-                keterangan: ket,
-                petugas: petugas || 'Admin'
-            };
-            
             const index = listTarget.findIndex(item => String(item.id) === String(idEdit));
-            if (index !== -1) {
-                listTarget[index] = transObj;
-            }
-
-            if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.updateTransaction(type, transObj, authToken);
-            }
-
-            Swal.fire({ 
-                icon: 'success', 
-                title: 'Berhasil', 
-                text: 'Transaksi berhasil diperbarui.', 
-                timer: 1500, 
-                showConfirmButton: false 
-            });
-            
-            if (typeof updateAplikasiUI === 'function') updateAplikasiUI();
-            if (typeof renderJimpitan === 'function') renderJimpitan();
-            if (typeof renderLPJ === 'function') renderLPJ();
+            if (index >= 0) listTarget[index] = {...listTarget[index], ...payload, tanggal:response.tanggal || payload.tanggal,
+                nominal:Number(response.nominal || payload.nominal), status:'ACTIVE'};
+            renderJimpitan();
+            renderLPJ();
+            if (currentMainTab === 'home') renderDashboard();
+            refreshAuditLogQuietly();
+            Swal.fire({icon:'success',title:'Koreksi Tersimpan',text:'Transaksi berhasil diperbarui.',timer:1400,showConfirmButton:false});
+        };
+        const failure = err => Swal.fire({icon:'error',title:'Gagal Menyimpan',text:err?.message || 'Koreksi transaksi gagal disimpan.'});
+        if (isJimpitanQr) {
+            google.script.run.withSuccessHandler(success).withFailureHandler(failure)
+                .updateJimpitanTransaction(idEdit, payload, authToken);
+        } else {
+            google.script.run.withSuccessHandler(success).withFailureHandler(failure)
+                .updateTransaction(type, payload, authToken);
         }
     });
 }
