@@ -820,22 +820,6 @@
             font-variant-numeric: tabular-nums;
             overflow-wrap: anywhere;
         }
-        #container-lpj .kas-opening-balance-btn {
-            display: inline-flex;
-            flex: 0 0 auto;
-            min-height: 31px;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 9px;
-            border: 1px solid rgba(148,163,184,.3);
-            border-radius: 9px;
-            background: rgba(255,255,255,.9);
-            color: #334155;
-            font-size: 8.5px;
-            line-height: 1.2;
-            font-weight: 750;
-            white-space: nowrap;
-        }
         #container-lpj .kas-ledger-metrics {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -930,7 +914,6 @@
             .kas-history-popup .kas-history-row { grid-template-columns: minmax(0, 1fr) 106px; gap: 8px; }
             .kas-history-popup .kas-history-amount { font-size: 10.5px; }
             #container-lpj .kas-ledger-hero { align-items: flex-start; }
-            #container-lpj .kas-opening-balance-btn { padding: 6px 7px; font-size: 8px; }
         }
     </style>
   
@@ -1305,7 +1288,7 @@
                         <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1 ml-1">Tahun</label>
                         <div class="relative">
                             <select id="select-tahun" onchange="renderDataIuran()" class="w-full bg-white border border-slate-200 text-xs font-bold rounded-xl pl-3 pr-7 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm appearance-none text-slate-700 cursor-pointer">
-                                <option value="2026" selected>2026</option>
+                                <option value="2026">2026</option>
                                 <option value="2027">2027</option>
                                 <option value="2028">2028</option>
                                 <option value="2029">2029</option>
@@ -1559,14 +1542,19 @@
 
             <!-- SECTION 3: KAS & PEMBUKUAN RT (LPJ MANDIRI & PRINTABLE) -->
             <section id="sec-kas" class="px-5 py-4 hidden fade-in">
-                <div class="mb-4 flex justify-between items-center">
-                    <div>
+                <div class="mb-4 space-y-2">
+                    <div class="min-w-0">
                         <h3 class="text-sm font-extrabold text-slate-800">LAPORAN REKAPITULASI KEUANGAN</h3>
-                        
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5">
+                        <label for="kas-report-year" class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 shadow-sm">
+                            <i class="fas fa-calendar-alt text-[10px] text-slate-400" aria-hidden="true"></i>
+                            <span class="text-[9px] font-extrabold tracking-wider text-slate-500 uppercase">Tahun</span>
+                            <select id="kas-report-year" onchange="changeKasReportYear(this.value)" aria-label="Tahun laporan keuangan" class="h-full min-w-[54px] border-0 bg-transparent py-0 pl-0 pr-1 text-[11px] font-extrabold text-slate-800 outline-none focus:ring-0"></select>
+                        </label>
+                        <button onclick="openPeriodLockModal()" id="btn-period-lock" class="hidden h-8 px-2.5 rounded-lg bg-slate-800 text-white text-[9px] font-extrabold whitespace-nowrap"><i class="fas fa-lock mr-1"></i>PERIODE</button>
                     </div>
                 </div>
-
-                <div class="bg-white rounded-2xl border border-slate-200 p-3 mb-4 shadow-sm"><div class="flex items-center justify-between gap-2"><div><p class="text-[9px] font-extrabold text-slate-400 uppercase">FINANCIAL CONTROL</p><p id="period-lock-summary" class="text-[10px] font-bold text-slate-700 mt-0.5">DOKUMEN ADMINISTRASI KEUANGAN</p></div><button onclick="openPeriodLockModal()" id="btn-period-lock" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-[9px] font-extrabold"><i class="fas fa-lock mr-1"></i>PERIODE</button></div></div>
                 <div id="container-lpj" class="space-y-5">
                     <!-- Dynamic LPJ Cards for Utama, Sosial, Jimpitan -->
                 </div>
@@ -1589,7 +1577,7 @@
 
                 <!-- Input Pencarian Warga -->
                 <div class="relative mb-2">
-                    <input type="text" id="search-warga" oninput="renderListWarga()" placeholder="Cari nama atau nomor nrm..." class="w-full bg-white border border-slate-200 text-xs font-semibold rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                    <input type="text" id="search-warga" oninput="renderListWarga()" placeholder="Cari nama atau NRM lama..." class="w-full bg-white border border-slate-200 text-xs font-semibold rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
                     <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                 </div>
                 <!-- Container List Warga -->
@@ -1663,19 +1651,19 @@
                         <div class="relative z-10 mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-[1.7rem] border border-rose-100 bg-white text-rose-600 shadow-lg shadow-rose-200/50">
                             <i class="fas fa-people-group text-3xl"></i>
                         </div>
-                        <div class="relative z-10 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/85 px-3 py-1.5 text-[9px] font-extrabold tracking-[.18em] text-rose-700">
+                        <div class="relative z-10 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/85 px-3 py-1.5 text-[10px] font-extrabold tracking-[.18em] text-rose-700">
                             <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
                             RUANG ADMINISTRASI PKK RT03
                         </div>
-                        <h2 class="relative z-10 mt-5 text-xl sm:text-2xl font-black tracking-tight text-slate-900">Halaman Sedang Dikembangkan</h2>
-                        <p class="relative z-10 mx-auto mt-3 max-w-md text-[11px] sm:text-xs leading-6 text-slate-600">
-                            Ruang administrasi PKK RT03 sedang dipersiapkan. Halaman ini akan diaktifkan setelah proses pengembangan dan penyempurnaan selesai.
+                        <h2 class="relative z-10 mt-5 text-xl sm:text-2xl font-black tracking-tight text-slate-900">UNDER CONSTRUCTION</h2>
+                        <p class="relative z-10 mx-auto mt-3 max-w-md text-[11px] sm:text-xs leading-6 text-slate-700">
+                            Ruang administrasi PKK RT03 sedang dibangun. Halaman ini akan diaktifkan setelah proses pembangunan dan pengembangan selesai.
                         </p>
                         <div class="relative z-10 mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 rounded-2xl border border-white/90 bg-white/75 px-4 py-3 shadow-sm">
                             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-600"><i class="fas fa-heart"></i></span>
-                            <span class="text-left"><span class="block text-[9px] font-extrabold tracking-widest text-rose-700">PKK RT03</span><span class="mt-0.5 block text-[9px] font-semibold text-slate-500">Pemberdayaan dan Kesejahteraan Keluarga</span></span>
+                            <span class="text-left"><span class="block text-[10px] font-extrabold tracking-widest text-rose-700">PKK RT03</span><span class="mt-0.5 block text-[10px] font-semibold text-slate-500">Pemberdayaan dan Kesejahteraan Keluarga</span></span>
                         </div>
-                        <p class="relative z-10 mt-6 text-[8px] font-extrabold tracking-[.24em] text-slate-400">ELVERO STUDIO • DEVELOPMENT SPACE</p>
+                        <p class="relative z-10 mt-6 text-[10px] font-extrabold tracking-[.24em] text-slate-500">ELVERO STUDIO • DEVELOPMENT SPACE</p>
                     </div>
                 </div>
             </section>
@@ -1836,13 +1824,52 @@
         const __initialPeriod = getRealtimePeriod_();
         let CURRENT_MONTH = __initialPeriod.month;
         let CURRENT_YEAR = __initialPeriod.year;
+        // Penanda agar tahun iuran diinisialisasi ke tahun berjalan sekali saat aplikasi dibuka.
+        // Setelah itu, pilihan tahun historis pengguna tetap dipertahankan.
+        let __iuranYearSelectorInitialized = false;
+        // Tahun LPJ terpisah dari tahun iuran warga; default mengikuti tahun berjalan,
+        // tetapi pilihan tahun lama tetap dipertahankan selama pengguna meninjaunya.
+        let selectedKasReportYear = CURRENT_YEAR;
+
+        function syncIuranYearSelector_(previousYear = null) {
+            const select = document.getElementById('select-tahun');
+            if (!select) return false;
+
+            // Siapkan opsi tahun berjalan walaupun sudah melewati daftar tahun statis di HTML.
+            const availableYears = Array.from(select.options)
+                .map(option => Number(option.value))
+                .filter(year => Number.isInteger(year) && year > 0);
+            if (!availableYears.includes(CURRENT_YEAR)) {
+                const years = [...new Set([...availableYears, CURRENT_YEAR])].sort((a, b) => a - b);
+                select.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join('');
+            }
+
+            // Pada pemuatan aplikasi pertama, selalu mulai dari tahun kalender RT03.
+            if (!__iuranYearSelectorInitialized) {
+                select.value = String(CURRENT_YEAR);
+                __iuranYearSelectorInitialized = true;
+                return true;
+            }
+
+            // Saat tahun berganti, ikut pindah hanya jika dropdown masih mengikuti tahun
+            // aktif sebelumnya. Pilihan tahun historis yang disengaja tidak ditimpa.
+            const selectedYear = Number(select.value);
+            if (previousYear !== null && Number(previousYear) !== CURRENT_YEAR && selectedYear === Number(previousYear)) {
+                select.value = String(CURRENT_YEAR);
+                return true;
+            }
+            return false;
+        }
 
         function syncRealtimePeriod_() {
             const next = getRealtimePeriod_();
+            const previousYear = CURRENT_YEAR;
             const changed = next.month !== CURRENT_MONTH || next.year !== CURRENT_YEAR;
             if (changed) {
                 CURRENT_MONTH = next.month;
                 CURRENT_YEAR = next.year;
+                if (selectedKasReportYear === previousYear) selectedKasReportYear = next.year;
+                if (next.year !== previousYear) syncIuranYearSelector_(previousYear);
             }
 
             const monthName = MONTHS[CURRENT_MONTH - 1]?.name || String(CURRENT_MONTH);
@@ -1903,6 +1930,7 @@
         let currentRoleIndex = 0;
         let authToken = sessionStorage.getItem('eiuranAuthToken') || '';
         let saldoAwalKas = { utama: 0, sosial: 0, jimpitan: 0 };
+        let saldoAwalTahunan = { utama: {}, sosial: {}, jimpitan: {} };
         let auditLog = [];
         let periodLocks = {};
         let listRekonsiliasi = [];
@@ -1950,6 +1978,7 @@
             return {
                 ...w,
                 id: String(w.id || ''),
+                niw: String(w.niw || ''),
                 nama: String(w.nama || ''),
                 nrm: String(w.nrm || ''),
                 nph: String(w.nph || ''),
@@ -1974,6 +2003,13 @@
             if (Array.isArray(data.pengeluaran)) listPengeluaran = data.pengeluaran;
             if (Array.isArray(data.jimpitanHarian)) listJimpitanHarian = data.jimpitanHarian;
             if (data.saldoAwal) saldoAwalKas = { ...saldoAwalKas, ...data.saldoAwal };
+            if (data.saldoAwalTahunan && typeof data.saldoAwalTahunan === 'object') {
+                saldoAwalTahunan = {
+                    utama: { ...(data.saldoAwalTahunan.utama || {}) },
+                    sosial: { ...(data.saldoAwalTahunan.sosial || {}) },
+                    jimpitan: { ...(data.saldoAwalTahunan.jimpitan || {}) }
+                };
+            }
             if (Array.isArray(data.auditLog)) auditLog = data.auditLog;
             if (data.periodLocks) periodLocks = data.periodLocks;
             if (typeof updatePeriodLockSummary === 'function') updatePeriodLockSummary();
@@ -2042,6 +2078,7 @@
 
         function updateAplikasiUI() {
             syncRealtimePeriod_();
+            syncIuranYearSelector_();
             if (currentMainTab === 'scan-jimpitan') currentMainTab = 'jimpitan';
             initSelectWarga();
             if (currentMainTab === 'home') {
@@ -2209,8 +2246,44 @@
         function getCurrentDisplayedYear(){return parseInt(document.getElementById('select-tahun')?.value||CURRENT_YEAR,10);}
         function updatePeriodLockSummary(){const el=document.getElementById('period-lock-summary');if(!el)return;const key=getPeriodKey(CURRENT_YEAR,CURRENT_MONTH);el.textContent=periodLocks[key]?`Periode ${MONTHS[CURRENT_MONTH-1].name} ${CURRENT_YEAR} • TERKUNCI`:`Periode ${MONTHS[CURRENT_MONTH-1].name} ${CURRENT_YEAR} • TERBUKA`;}
         function openPeriodLockModal(){if(!authToken){openLoginModal();return;}if(ROLES[currentRoleIndex]?.id!=='super_admin'){showAksesDitolak('Kunci periode hanya dapat dikelola Developer.');return;}const years=[2026,2027,2028,2029,2030];window.__periodLockSelection={year:CURRENT_YEAR,month:CURRENT_MONTH};Swal.fire({title:'Kontrol Tutup Buku',html:`<div class="text-left space-y-3 text-xs"><div><label class="font-bold text-slate-600 block mb-1">Tahun</label><select id="pl-year" class="w-full border p-2.5 rounded-xl font-bold">${years.map(y=>`<option value="${y}" ${y===CURRENT_YEAR?'selected':''}>${y}</option>`).join('')}</select></div><div><label class="font-bold text-slate-600 block mb-1">Bulan</label><select id="pl-month" class="w-full border p-2.5 rounded-xl font-bold">${MONTHS.map(m=>`<option value="${m.id}" ${m.id===CURRENT_MONTH?'selected':''}>${m.name}</option>`).join('')}</select></div><p id="pl-status" class="text-[10px] text-slate-500"></p></div>`,showDenyButton:true,showCancelButton:true,confirmButtonText:'Kunci Periode',denyButtonText:'Buka Periode',cancelButtonText:'Batal',confirmButtonColor:'#1e293b',denyButtonColor:'#f59e0b',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',denyButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},didOpen:()=>{const upd=()=>{const y=Number(document.getElementById('pl-year').value),m=Number(document.getElementById('pl-month').value);window.__periodLockSelection={year:y,month:m};const key=getPeriodKey(y,m);document.getElementById('pl-status').textContent=periodLocks[key]?'Status saat ini: TERKUNCI':'Status saat ini: TERBUKA';};document.getElementById('pl-year').onchange=upd;document.getElementById('pl-month').onchange=upd;upd();},preConfirm:()=>({year:Number(document.getElementById('pl-year').value),month:Number(document.getElementById('pl-month').value),locked:true})}).then(res=>{if(!res.isConfirmed&&!res.isDenied)return;const value=res.isConfirmed?res.value:{year:Number(window.__periodLockSelection?.year||CURRENT_YEAR),month:Number(window.__periodLockSelection?.month||CURRENT_MONTH),locked:false};if(!value.year||!value.month)return;Swal.fire({title:value.locked?'Mengunci...':'Membuka...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});google.script.run.withSuccessHandler(response=>{if(response?.periodLocks)periodLocks={...response.periodLocks};else periodLocks[getPeriodKey(value.year,value.month)]=!!value.locked;renderLPJ();updatePeriodLockSummary();Swal.fire({icon:'success',title:value.locked?'Periode Dikunci':'Periode Dibuka',timer:1200,showConfirmButton:false});}).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Status periode gagal diubah.'})).savePeriodLock(value.year,value.month,value.locked,authToken);});}
-        function getKasSystemBalance(kasType){let masukIuran=0;if(kasType==='utama'||kasType==='sosial')dataWarga.forEach(w=>masukIuran+=(mockDB[kasType]?.[`${w.id}_${CURRENT_YEAR}`]||[]).length*THEMES[kasType].nominal);const masukLain=listPemasukanLain.filter(m=>String(m.kas).trim().toLowerCase()===kasType&&String(m.status||'ACTIVE').toUpperCase()!=='VOID').reduce((s,m)=>s+Number(m.nominal||0),0);const keluar=listPengeluaran.filter(p=>String(p.kas).trim().toLowerCase()===kasType&&String(p.status||'ACTIVE').toUpperCase()!=='VOID').reduce((s,p)=>s+Number(p.nominal||0),0);return Number(saldoAwalKas[kasType]||0)+masukIuran+masukLain-keluar;}
-        function openRekonsiliasiModal(kasType){if(!authToken){openLoginModal();return;}const perms=getPermissions();if(!perms[kasType]){showAksesDitolak('Rekonsiliasi hanya dapat dilakukan pengurus kas terkait atau Developer.');return;}const systemBalance=getKasSystemBalance(kasType),last=listRekonsiliasi.find(x=>String(x.kas)===kasType);Swal.fire({title:`Rekonsiliasi ${THEMES[kasType].name}`,html:`<div class="text-left text-xs space-y-3"><div class="bg-slate-50 border rounded-xl p-3"><p class="text-slate-500">Saldo Sistem</p><p class="text-lg font-black text-slate-800">${formatRupiah(systemBalance)}</p></div><div><label class="font-bold text-slate-600 block mb-1">Saldo Fisik / Bank</label><input id="rek-fisik" type="number" min="0" value="${last?last.saldoFisik:systemBalance}" class="w-full border p-2.5 rounded-xl text-sm font-bold"></div><div><label class="font-bold text-slate-600 block mb-1">Catatan</label><textarea id="rek-catatan" class="w-full border p-2.5 rounded-xl text-xs" rows="3" placeholder="Contoh: cash opname setelah penutupan bulan">${last?escapeHtml(last.catatan):''}</textarea></div></div>`,showCancelButton:true,confirmButtonText:'Simpan Rekonsiliasi',cancelButtonText:'Batal',confirmButtonColor:THEMES[kasType].btnColor||'#2563eb',customClass:{popup:'rounded-2xl',confirmButton:'rounded-xl text-xs font-bold px-4 py-2',cancelButton:'rounded-xl text-xs font-bold px-4 py-2'},preConfirm:()=>{const fisik=Number(document.getElementById('rek-fisik')?.value);if(!Number.isFinite(fisik)||fisik<0){Swal.showValidationMessage('Saldo fisik tidak valid.');return false;}return {fisik,catatan:document.getElementById('rek-catatan')?.value||''};}}).then(res=>{if(!res.isConfirmed)return;Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});google.script.run.withSuccessHandler(resp=>{listRekonsiliasi.unshift({kas:kasType,saldoSistem:systemBalance,saldoFisik:res.value.fisik,selisih:Number(resp.selisih||res.value.fisik-systemBalance),catatan:res.value.catatan});renderLPJ();const d=Number(resp.selisih||0);Swal.fire({icon:Math.abs(d)<1?'success':'warning',title:Math.abs(d)<1?'Rekonsiliasi Seimbang':'Ada Selisih',text:`Selisih: ${formatRupiah(d)}`,timer:1800,showConfirmButton:false});}).withFailureHandler(err=>Swal.fire({icon:'error',title:'Gagal',text:err?.message||'Rekonsiliasi gagal disimpan.'})).saveReconciliation(kasType,CURRENT_YEAR,systemBalance,res.value.fisik,res.value.catatan,authToken);});}
+        function getKasSystemBalance(kasType, tahun = CURRENT_YEAR) {
+            return _lpjAnnualTotals_(kasType, Number(tahun) || CURRENT_YEAR).saldoAkhir;
+        }
+
+        function openRekonsiliasiModal(kasType) {
+            if (!authToken) { openLoginModal(); return; }
+            const perms = getPermissions();
+            if (!perms[kasType]) { showAksesDitolak('Rekonsiliasi hanya dapat dilakukan pengurus kas terkait atau Developer.'); return; }
+            const reportYear = Number(selectedKasReportYear || CURRENT_YEAR);
+            const systemBalance = getKasSystemBalance(kasType, reportYear);
+            const last = listRekonsiliasi.find(x => String(x.kas) === kasType && Number(x.tahun) === reportYear);
+            Swal.fire({
+                title: `Rekonsiliasi ${THEMES[kasType].name} ${reportYear}`,
+                html: `<div class="text-left text-xs space-y-3"><div class="bg-slate-50 border rounded-xl p-3"><p class="text-slate-500">Saldo Sistem ${reportYear}</p><p class="text-lg font-black text-slate-800">${formatRupiah(systemBalance)}</p></div><div><label class="font-bold text-slate-600 block mb-1">Saldo Fisik / Bank</label><input id="rek-fisik" type="number" min="0" value="${last ? last.saldoFisik : systemBalance}" class="w-full border p-2.5 rounded-xl text-sm font-bold"></div><div><label class="font-bold text-slate-600 block mb-1">Catatan</label><textarea id="rek-catatan" class="w-full border p-2.5 rounded-xl text-xs" rows="3" placeholder="Contoh: cash opname setelah penutupan tahun">${last ? escapeHtml(last.catatan) : ''}</textarea></div></div>`,
+                showCancelButton: true,
+                confirmButtonText: 'Simpan Rekonsiliasi',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: THEMES[kasType].btnColor || '#2563eb',
+                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
+                preConfirm: () => {
+                    const fisik = Number(document.getElementById('rek-fisik')?.value);
+                    if (!Number.isFinite(fisik) || fisik < 0) { Swal.showValidationMessage('Saldo fisik tidak valid.'); return false; }
+                    return { fisik, catatan: document.getElementById('rek-catatan')?.value || '' };
+                }
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+                google.script.run
+                    .withSuccessHandler(resp => {
+                        listRekonsiliasi.unshift({ kas:kasType, tahun:reportYear, saldoSistem:systemBalance, saldoFisik:res.value.fisik, selisih:Number(resp.selisih || res.value.fisik - systemBalance), catatan:res.value.catatan });
+                        renderLPJ();
+                        const d = Number(resp.selisih || 0);
+                        Swal.fire({ icon:Math.abs(d) < 1 ? 'success' : 'warning', title:Math.abs(d) < 1 ? 'Rekonsiliasi Seimbang' : 'Ada Selisih', text:`Selisih: ${formatRupiah(d)}`, timer:1800, showConfirmButton:false });
+                    })
+                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal', text:err?.message || 'Rekonsiliasi gagal disimpan.' }))
+                    .saveReconciliation(kasType, reportYear, systemBalance, res.value.fisik, res.value.catatan, authToken);
+            });
+        }
 
         function renderRoleSensitiveUI() {
             syncRealtimePeriod_();
@@ -3317,6 +3390,14 @@
             return `<span class="status-warga ${cfg.cls}"><i class="fas ${cfg.icon}"></i>${cfg.text}</span>`;
         }
 
+        function getWargaSortedForDisplay_() {
+            const collator = new Intl.Collator('id', { sensitivity: 'base', numeric: true });
+            return [...(Array.isArray(dataWarga) ? dataWarga : [])].sort((a, b) => {
+                const byName = collator.compare(String(a?.nama || '').trim(), String(b?.nama || '').trim());
+                return byName || String(a?.id || '').localeCompare(String(b?.id || ''));
+            });
+        }
+
         function initSelectWarga() {
             const select = document.getElementById('select-warga');
             if (!select) return;
@@ -3324,10 +3405,10 @@
             const previousValue = String(select.value || '').trim();
             select.innerHTML = '';
 
-            dataWarga.forEach(w => {
+            getWargaSortedForDisplay_().forEach(w => {
                 const opt = document.createElement('option');
                 opt.value = w.id;
-                opt.textContent = w.nama.toUpperCase();
+                opt.textContent = String(w.nama || '').toUpperCase();
                 select.appendChild(opt);
             });
 
@@ -3340,13 +3421,15 @@
         }
 
         function renderDataIuran() {
+            // Pastikan kartu iuran memakai tahun berjalan pada pemuatan pertama.
+            syncIuranYearSelector_();
             const wargaId = document.getElementById('select-warga').value;
             const tahun = parseInt(document.getElementById('select-tahun').value);
             const warga = dataWarga.find(w => w.id === wargaId) || dataWarga[0];
             const theme = THEMES[currentActiveKas];
 
             document.getElementById('card-warga-name').textContent = warga.nama.toUpperCase();
-            document.getElementById('card-warga-nrm').textContent = `${warga.nrm} • ${normalizeStatus(warga.status)}`;
+            document.getElementById('card-warga-nrm').textContent = `${warga.niw || 'NIW belum tersedia'} • ${normalizeStatus(warga.status)}`;
 
             const key = `${wargaId}_${tahun}`;
             const paidMonths = mockDB[currentActiveKas][key] || [];
@@ -3370,15 +3453,26 @@
                 badge.innerHTML = `${paidMonths.length}/12 Lunas`;
             }
 
-            renderTimeline(uniquePaidMonths, tahun, theme);
+            renderTimeline(uniquePaidMonths, tahun, theme, normalizeStatus(warga.status));
         }
 
-        function renderTimeline(paidMonths, tahun, theme) {
+        function renderTimeline(paidMonths, tahun, theme, wargaStatus) {
             const container = document.getElementById('timeline-container');
             container.innerHTML = '';
-            
+
             const perms = getPermissions();
             const canEdit = perms[currentActiveKas];
+            const statusWarga = normalizeStatus(wargaStatus);
+            const isArchivedWarga = statusWarga === 'NONAKTIF' || statusWarga === 'PINDAH';
+
+            if (isArchivedWarga) {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="mx-2 mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[10px] font-semibold text-amber-800">
+                        <i class="fas fa-box-archive mr-1"></i>
+                        Warga berstatus ${statusWarga}. Transaksi dinonaktifkan
+                    </div>
+                `);
+            }
 
             MONTHS.forEach((month) => {
                 const isPaid = paidMonths.includes(month.id);
@@ -3388,19 +3482,26 @@
                 let dotColor, cardStyle, statusBadge, actionBtn;
 
                 if (isPaid) {
+                    // Riwayat lunas tetap dapat dilihat dan, sesuai hak akses/tutup buku,
+                    // dapat dikoreksi oleh pengurus meskipun warga sudah diarsipkan.
                     dotColor = `${theme.paidColor} border-white shadow-sm ring-4 ring-${theme.paidColor}/20`;
                     cardStyle = `${theme.paidBg}`;
                     statusBadge = `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase ${theme.paidText} bg-white shadow-xs"><i class="fas fa-check-circle mr-1"></i>Lunas</span>`;
                     actionBtn = canEdit
-                        ? `<button onclick="hapusIuranBulanan(${month.id}, '${month.name}', ${tahun})" class="h-8 w-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 border border-rose-200 hover:bg-rose-100 shadow-xs" title="Hapus Iuran Bulanan"><i class="fas fa-trash text-[10px]"></i></button>`
+                        ? `<button onclick="hapusIuranBulanan(${month.id}, '${month.name}', ${tahun})" class="h-8 w-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 border border-rose-200 hover:bg-rose-100 shadow-xs" title="Koreksi status iuran"><i class="fas fa-trash text-[10px]"></i></button>`
                         : '';
+                } else if (isArchivedWarga) {
+                    dotColor = 'bg-slate-300 border-white ring-4 ring-slate-100';
+                    cardStyle = 'bg-slate-50 border-slate-200';
+                    statusBadge = `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase text-slate-600 bg-slate-200">${statusWarga} </span>`;
+                    actionBtn = `<span class="text-[9px] font-bold px-2 py-1.5 rounded-lg bg-white text-slate-500 border border-slate-200">Aktifkan</span>`;
                 } else if (isOverdue || isCurrentMonth) {
                     dotColor = isOverdue ? 'bg-rose-500 border-white ring-4 ring-rose-500/20 shadow-sm' : 'bg-amber-400 border-white ring-4 ring-amber-400/20 shadow-sm';
                     cardStyle = isOverdue ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200';
-                    statusBadge = isOverdue 
+                    statusBadge = isOverdue
                         ? `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase text-rose-600 bg-rose-100"><i class="fas fa-exclamation-triangle mr-1"></i>Tunggakan</span>`
                         : `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase text-amber-700 bg-amber-100"><i class="fas fa-clock mr-1"></i>Bulan Ini</span>`;
-                    
+
                     if (canEdit) {
                         const btnColor = isOverdue ? 'bg-rose-600 hover:bg-rose-700' : 'bg-slate-800 hover:bg-slate-900';
                         actionBtn = `<button onclick="prosesBayar(${month.id}, '${month.name}')" class="text-xs font-bold px-3 py-1.5 rounded-xl ${btnColor} text-white shadow-xs active:scale-95">Bayar</button>`;
@@ -3411,7 +3512,7 @@
                     dotColor = 'bg-slate-200 border-white ring-4 ring-slate-100';
                     cardStyle = 'bg-white border-slate-100';
                     statusBadge = `<span class="text-[9px] font-black px-2 py-0.5 rounded uppercase text-slate-400 bg-slate-100">Belum Tagihan</span>`;
-                    actionBtn = canEdit 
+                    actionBtn = canEdit
                         ? `<button onclick="prosesBayar(${month.id}, '${month.name}')" class="text-[10px] font-bold px-2 py-1 rounded bg-white border border-slate-200 hover:bg-slate-50 text-slate-500 active:scale-95 shadow-xs">Bayar Awal</button>`
                         : '';
                 }
@@ -3427,7 +3528,7 @@
                                 </div>
                                 <p class="text-xs font-bold text-slate-500">${formatRupiah(theme.nominal)}</p>
                             </div>
-                            <div>${actionBtn}</div>
+                            <div>${actionBtn || ''}</div>
                         </div>
                     </div>
                 `;
@@ -3446,6 +3547,15 @@
             const wargaId = document.getElementById('select-warga').value;
             const tahun = parseInt(document.getElementById('select-tahun').value);
             const warga = dataWarga.find(w => w.id === wargaId);
+            if (!warga) {
+                Swal.fire({ icon: 'warning', title: 'Warga Tidak Ditemukan', text: 'Muat ulang data warga sebelum mencatat pembayaran.' });
+                return;
+            }
+            const statusWarga = normalizeStatus(warga.status);
+            if (statusWarga === 'NONAKTIF' || statusWarga === 'PINDAH') {
+                Swal.fire({ icon: 'warning', title: 'Warga Diarsipkan', text: 'Riwayat pembayaran tetap dapat dilihat, tetapi pencatatan iuran baru hanya dapat dilakukan setelah warga diaktifkan kembali.' });
+                return;
+            }
             const theme = THEMES[currentActiveKas];
             if (!ensurePeriodOpenClient(tahun, monthId)) return;
 
@@ -3893,41 +4003,6 @@
 }
 
 
-        function openSaldoAwalModal(kasType) {
-            if (!authToken) { openLoginModal(); return; }
-            const perms = getPermissions();
-            if (!perms[kasType]) { showAksesDitolak('Hanya pengurus kas terkait atau Developer yang dapat mengubah saldo awal.'); return; }
-            const current = Number(saldoAwalKas[kasType] || 0);
-            Swal.fire({
-                title: 'Saldo Awal',
-                html: `<div class="text-left text-xs mt-2">
-                    <p class="text-slate-500 mb-2">${escapeHtml(THEMES[kasType].name)}</p>
-                    <input id="saldo-awal-input" type="number" min="0" value="${current}" class="w-full border border-slate-200 p-2.5 rounded-xl text-sm font-bold" placeholder="0">
-                </div>`,
-                showCancelButton: true,
-                confirmButtonText: 'SIMPAN Saldo Awal',
-                cancelButtonText: 'BATAL',
-                confirmButtonColor: THEMES[kasType].btnColor || '#2563eb',
-                customClass: { popup:'rounded-2xl', confirmButton:'rounded-xl text-xs font-bold px-4 py-2', cancelButton:'rounded-xl text-xs font-bold px-4 py-2' },
-                preConfirm: () => {
-                    const value = Number(document.getElementById('saldo-awal-input')?.value);
-                    if (!Number.isFinite(value) || value < 0) { Swal.showValidationMessage('Saldo awal tidak valid.'); return false; }
-                    return value;
-                }
-            }).then(res => {
-                if (!res.isConfirmed) return;
-                Swal.fire({ title:'Menyimpan...', allowOutsideClick:false, didOpen:()=>Swal.showLoading() });
-                google.script.run
-                    .withSuccessHandler(() => {
-                        saldoAwalKas[kasType] = Number(res.value) || 0;
-                        renderLPJ();
-                        Swal.fire({ icon:'success', title:'Saldo Awal Tersimpan', timer:1100, showConfirmButton:false });
-                    })
-                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menyimpan', text:err?.message || 'Saldo awal gagal disimpan.' }))
-                    .saveSaldoAwal(kasType, res.value, authToken);
-            });
-        }
-
         function openAuditLogModal() {
             if (!authToken) { openLoginModal(); return; }
             if (ROLES[currentRoleIndex].id !== 'super_admin') {
@@ -4244,10 +4319,16 @@
             const activeRows = sourceRows.filter(row => !_isKasHistoryVoid_(row));
             const activeTotal = activeRows.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
             const amountTone = isExpense ? 'text-rose-700' : 'text-emerald-700';
-            const historyYears = [...new Set(activeRows.map(row => _kasHistoryDateISO_(row.tanggal).slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+            const defaultHistoryYear = String(Number(config.defaultYear || selectedKasReportYear || CURRENT_YEAR));
+            const historyYears = [...new Set([
+                ...activeRows.map(row => _kasHistoryDateISO_(row.tanggal).slice(0, 4)).filter(Boolean),
+                defaultHistoryYear
+            ])].sort((a, b) => b.localeCompare(a));
             const historyMonthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const monthOptionsHtml = historyMonthNames.map((name, index) => `<option value="${String(index + 1).padStart(2, '0')}">${name}</option>`).join('');
-            const yearOptionsHtml = historyYears.map(year => `<option value="${year}">${year}</option>`).join('');
+            const yearOptionsHtml = `<option value="">Semua Tahun</option>` + historyYears.map(year =>
+                `<option value="${year}" ${year === defaultHistoryYear ? 'selected' : ''}>${year}</option>`
+            ).join('');
             const sign = isExpense ? '−' : '+';
 
             const listHtml = activeRows.length ? activeRows.map(row => {
@@ -4365,7 +4446,7 @@
                                     <option value="">Semua Bulan</option>${monthOptionsHtml}
                                 </select>
                                 <select id="kas-history-year" aria-label="Filter tahun" class="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[10px] font-bold text-slate-700 outline-none focus:ring-2 focus:ring-slate-200">
-                                    <option value="">Semua Tahun</option>${yearOptionsHtml}
+                                    ${yearOptionsHtml}
                                 </select>
                             </div>
                         </div>
@@ -4391,6 +4472,7 @@
                     const totalLabel = document.getElementById('kas-history-total-label');
                     const noMatch = document.getElementById('kas-history-no-match');
                     if (!list) return;
+                    if (yearSelect && historyYears.includes(defaultHistoryYear)) yearSelect.value = defaultHistoryYear;
                     const items = [...list.querySelectorAll('[data-kas-history-row]')];
                     const applyHistoryFilters = () => {
                         const query = String(input?.value || '').trim().toLowerCase();
@@ -4495,6 +4577,17 @@
             if (auditBtn) auditBtn.classList.toggle('hidden', ROLES[currentRoleIndex].id !== 'super_admin');
             container.innerHTML = '';
 
+            const reportYear = Number(selectedKasReportYear || CURRENT_YEAR);
+            const reportYears = _lpjAvailableYears_();
+            const reportYearSelect = document.getElementById('kas-report-year');
+            if (reportYearSelect) {
+                reportYearSelect.innerHTML = reportYears.map(year =>
+                    `<option value="${year}">${year}</option>`
+                ).join('');
+                reportYearSelect.value = String(reportYear);
+            }
+            container.innerHTML = '';
+
             const listKas = [
                 { id: 'utama', title: 'KAS UTAMA', border: 'border-blue-500', bg: 'bg-blue-50', text: 'text-blue-700', icon: 'fa-building-columns', soft: 'bg-blue-50 border-blue-100', accent: 'text-blue-700' },
                 { id: 'sosial', title: 'KAS SOSIAL', border: 'border-emerald-500', bg: 'bg-emerald-50', text: 'text-emerald-700', icon: 'fa-hand-holding-heart', soft: 'bg-emerald-50 border-emerald-100', accent: 'text-emerald-700' },
@@ -4514,24 +4607,21 @@
                 const pemasukanKas = allPemasukanKas.filter(m => !_isKasHistoryVoid_(m));
                 const pengeluaranKas = allPengeluaranKas.filter(p => !_isKasHistoryVoid_(p));
 
-                // Ringkasan iuran kas utama/sosial tetap menghitung tahun aktif seperti sebelumnya.
-                let masukIuran = 0;
-                if (k.id === 'utama' || k.id === 'sosial') {
-                    dataWarga.forEach(w => {
-                        const key = `${w.id}_${CURRENT_YEAR}`;
-                        const paid = Array.isArray(mockDB?.[k.id]?.[key])
-                            ? [...new Set(mockDB[k.id][key].map(Number).filter(m => m >= 1 && m <= 12))]
-                            : [];
-                        masukIuran += paid.length * (Number(THEMES[k.id].nominal) || 0);
-                    });
-                }
+                // Nilai ringkasan hanya mengambil mutasi pada tahun laporan.
+                // Cache riwayat tetap menyimpan seluruh tahun agar tahun lama dapat ditelusuri.
+                const pemasukanKasTahun = pemasukanKas.filter(row => _lpjTransactionBelongsToYear_(row, reportYear));
+                const pengeluaranKasTahun = pengeluaranKas.filter(row => _lpjTransactionBelongsToYear_(row, reportYear));
 
-                const pemasukanLainAktif = pemasukanKas.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
-                const totalPemasukan = masukIuran + pemasukanLainAktif;
-                const totalPengeluaran = pengeluaranKas.reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
-                const saldoAwal = Number(saldoAwalKas[k.id] || 0);
-                const totalMutasi = totalPemasukan - totalPengeluaran;
-                const saldoAkhir = saldoAwal + totalMutasi;
+                // Semua angka saldo dan ringkasan memakai satu kalkulasi yang sama
+                // dengan Dashboard, LPJ Tahunan, serta saldo awal tahun berikutnya.
+                const annualTotals = _lpjAnnualTotals_(k.id, reportYear);
+                const masukIuran = annualTotals.totalIuran;
+                const pemasukanLainAktif = annualTotals.totalLain;
+                const totalPemasukan = annualTotals.totalMasuk;
+                const totalPengeluaran = annualTotals.totalKeluar;
+                const saldoAwal = annualTotals.saldoAwal;
+                const totalMutasi = annualTotals.mutasi;
+                const saldoAkhir = annualTotals.saldoAkhir;
 
                 // Satu sumber tampilan: hanya transaksi ACTIVE. Baris VOID tetap
                 // berada di Sheets/Audit Log, tetapi tidak boleh masuk badge, popup,
@@ -4546,6 +4636,10 @@
                     ? sortedPemasukanAktif.filter(row => !_isJimpitanDailyIncomeRow_(row, jimpitanDailyManualIds))
                     : sortedPemasukanAktif;
 
+                const iuranHistoryForYear = iuranHistory.filter(row => _lpjTransactionBelongsToYear_(row, reportYear));
+                const jimpitanDailyIncomeForYear = jimpitanDailyIncome.filter(row => _lpjTransactionBelongsToYear_(row, reportYear));
+                const pemasukanDiLuarForYear = pemasukanDiLuar.filter(row => _lpjTransactionBelongsToYear_(row, reportYear));
+
                 window.__kasIuranCache[k.id] = iuranHistory;
                 window.__kasPemasukanCache[k.id] = pemasukanDiLuar;
                 window.__kasPengeluaranCache[k.id] = sortedPengeluaranAktif;
@@ -4558,14 +4652,14 @@
                 const firstTitle = k.id === 'jimpitan' ? 'PEMASUKAN JIMPITAN' : 'PEMASUKAN IURAN BULANAN';
                 const firstSub = k.id === 'jimpitan'
                     ? 'Jurnal pemasukan jimpitan harian.'
-                    : 'Seluruh pembayaran iuran warga yang tersimpan.';
+                    : 'Riwayat pembayaran iuran warga.';
                 const secondTitle = k.id === 'jimpitan' ? 'PEMASUKAN DI LUAR JIMPITAN' : 'PEMASUKAN DI LUAR IURAN';
                 const secondSub = k.id === 'jimpitan'
-                    ? 'Penerimaan tambahan di luar jimpitan.'
+                    ? 'Penerimaan tambahan.'
                     : 'Sumbangan, donasi, dan penerimaan kas lainnya.';
-                const firstCount = k.id === 'jimpitan' ? jimpitanDailyIncome.length : iuranHistory.length;
-                const secondCount = pemasukanDiLuar.length;
-                const thirdCount = sortedPengeluaranAktif.length;
+                const firstCount = k.id === 'jimpitan' ? jimpitanDailyIncomeForYear.length : iuranHistoryForYear.length;
+                const secondCount = pemasukanDiLuarForYear.length;
+                const thirdCount = pengeluaranKasTahun.length;
                 const firstHandler = k.id === 'jimpitan'
                     ? `openKasJimpitanIncomeModal('${k.id}')`
                     : `openKasIuranModal('${k.id}')`;
@@ -4596,7 +4690,7 @@
                     ${k.id === 'jimpitan' ? '<p class="text-[9px] text-slate-400 leading-4 mt-2">Jimpitan harian melalui Scan QR dan input petugas tetap tersedia pada modul Jimpitan.</p>' : ''}
                 ` : `
                     <div class="mt-3 text-center text-[10px] text-slate-500 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                        <i class="fas fa-lock mr-1"></i>Akses Khusus Admin Pengurus.
+                        <i class="fas fa-lock mr-1"></i>Akses Khusus Admin Keuangan.
                     </div>
                 `;
 
@@ -4605,18 +4699,17 @@
                         <div class="kas-ledger-header">
                             <h4 class="kas-ledger-title"><i class="fas ${k.icon} mr-1.5 ${k.text}"></i>${k.title}</h4>
                             <div class="kas-ledger-report-actions">
-                                <button type="button" onclick="cetakLPJFormal('${k.id}')" class="kas-ledger-report-btn" title="Cetak LPJ Tahunan"><i class="fas fa-file-lines mr-1"></i>TAHUNAN</button>
-                                <button type="button" onclick="openLPJBulananPicker('${k.id}')" class="kas-ledger-report-btn" title="Cetak LPJ Bulanan"><i class="fas fa-calendar-days mr-1"></i>BULANAN</button>
+                                <button type="button" onclick="cetakLPJFormal('${k.id}', ${reportYear})" class="kas-ledger-report-btn" title="Cetak LPJ Tahunan"><i class="fas fa-file-lines mr-1"></i>TAHUNAN</button>
+                                <button type="button" onclick="openLPJBulananPicker('${k.id}', ${reportYear})" class="kas-ledger-report-btn" title="Cetak LPJ Bulanan"><i class="fas fa-calendar-days mr-1"></i>BULANAN</button>
                             </div>
                         </div>
 
                         <section class="kas-ledger-balance ${k.bg}">
                             <div class="kas-ledger-hero">
                                 <div class="min-w-0">
-                                    <span class="kas-ledger-primary-label">Saldo Akhir</span>
+                                    <span class="kas-ledger-primary-label">Saldo Aktif</span>
                                     <strong class="kas-ledger-primary-value ${k.text}">${formatRupiah(saldoAkhir)}</strong>
                                 </div>
-                                ${canEdit ? `<button type="button" onclick="openSaldoAwalModal('${k.id}')" class="kas-opening-balance-btn"><i class="fas fa-sliders-h"></i>Atur Saldo Awal</button>` : ''}
                             </div>
                             <div class="kas-ledger-metrics">
                                 <div class="kas-ledger-metric"><span class="kas-ledger-metric-label">SALDO AWAL</span><strong class="kas-ledger-metric-value">${formatRupiah(saldoAwal)}</strong></div>
@@ -4846,43 +4939,46 @@ function openModalPengeluaran(kasType) {
         function _lpjGetIuranEntries_(kasType, year, monthIndexFilter = null) {
             if (kasType !== 'utama' && kasType !== 'sosial') return [];
 
+            const reportYear = Number(year);
             const theme = THEMES[kasType];
+            const db = mockDB?.[kasType] || {};
             const entries = [];
 
-            dataWarga.forEach(w => {
-                const key = `${w.id}_${year}`;
-                const paidMonths = Array.isArray(mockDB?.[kasType]?.[key])
-                    ? mockDB[kasType][key].map(Number)
+            // Iuran dicatat pada tahun kewajiban (Key warga_tahun), tetapi arus kas
+            // harus masuk ke tahun tanggal pembayaran yang sebenarnya.
+            Object.keys(db).forEach(key => {
+                const yearMatch = String(key).match(/_(\d{4})$/);
+                if (!yearMatch) return;
+                const membershipYear = Number(yearMatch[1]);
+                const wargaId = String(key).slice(0, -5);
+                const warga = dataWarga.find(item => String(item.id) === wargaId);
+                if (!warga) return;
+
+                const paidMonths = Array.isArray(db[key])
+                    ? [...new Set(db[key].map(Number).filter(month => Number.isInteger(month) && month >= 1 && month <= 12))]
                     : [];
 
                 paidMonths.forEach(bln => {
-                    if (bln < 1 || bln > 12) return;
-
+                    const fallbackDate = `${membershipYear}-${String(bln).padStart(2, '0')}-01`;
                     const storedTanggal = iuranTanggal?.[kasType]?.[key]?.[String(bln)] || '';
-                    let transactionDate = storedTanggal;
-                    let transactionMonthIndex = bln - 1;
-
-                    // Untuk data lama yang belum mempunyai tanggal transaksi,
-                    // gunakan bulan iuran sebagai fallback.
-                    if (storedTanggal) {
-                        const dt = _lpjNormalizeDate_(storedTanggal);
-                        if (dt) {
-                            transactionDate = storedTanggal;
-                            if (dt.getFullYear() === year) transactionMonthIndex = dt.getMonth();
-                        }
-                    } else {
-                        transactionDate = `${year}-${String(bln).padStart(2, '0')}-01`;
+                    let transactionDate = storedTanggal || fallbackDate;
+                    let dt = _lpjNormalizeDate_(transactionDate);
+                    if (!dt) {
+                        transactionDate = fallbackDate;
+                        dt = _lpjNormalizeDate_(fallbackDate);
                     }
-
-                    if (monthIndexFilter !== null && transactionMonthIndex !== Number(monthIndexFilter)) return;
+                    if (!dt || dt.getFullYear() !== reportYear) return;
+                    if (monthIndexFilter !== null && dt.getMonth() !== Number(monthIndexFilter)) return;
 
                     entries.push({
-                        id: `${w.id}_${bln}`,
+                        id: `${wargaId}_${bln}_${membershipYear}`,
                         tanggal: transactionDate,
-                        nama: w.nama,
-                        nrm: w.nrm,
-                        periode: `${_lpjMonthName_(bln)} ${year}`,
+                        nama: warga.nama,
+                        nrm: warga.nrm,
+                        periode: `${_lpjMonthName_(bln)} ${membershipYear}`,
                         bulanIuran: bln,
+                        tahunIuran: membershipYear,
+                        year: dt.getFullYear(),
                         nominal: Number(theme.nominal) || 0
                     });
                 });
@@ -4890,8 +4986,8 @@ function openModalPengeluaran(kasType) {
 
             return entries.sort((a, b) => {
                 const da = _lpjNormalizeDate_(a.tanggal)?.getTime() || 0;
-                const db = _lpjNormalizeDate_(b.tanggal)?.getTime() || 0;
-                if (db !== da) return db - da;
+                const dbTime = _lpjNormalizeDate_(b.tanggal)?.getTime() || 0;
+                if (dbTime !== da) return dbTime - da;
                 return String(a.nama).localeCompare(String(b.nama), 'id');
             });
         }
@@ -4900,7 +4996,7 @@ function openModalPengeluaran(kasType) {
             return listPemasukanLain
                 .filter(m => {
                     if (String(m.kas || '').trim().toLowerCase() !== kasType) return false;
-                    if (String(m.status || 'ACTIVE').toUpperCase() === 'VOID') return false;
+                    if (_isKasHistoryVoid_(m)) return false;
                     const dt = _lpjNormalizeDate_(m.tanggal);
                     return dt && dt.getFullYear() === year && dt.getMonth() === Number(monthIndex);
                 })
@@ -4915,7 +5011,7 @@ function openModalPengeluaran(kasType) {
             return listPengeluaran
                 .filter(p => {
                     if (String(p.kas || '').trim().toLowerCase() !== kasType) return false;
-                    if (String(p.status || 'ACTIVE').toUpperCase() === 'VOID') return false;
+                    if (_isKasHistoryVoid_(p)) return false;
                     const dt = _lpjNormalizeDate_(p.tanggal);
                     return dt && dt.getFullYear() === year && dt.getMonth() === Number(monthIndex);
                 })
@@ -4926,41 +5022,109 @@ function openModalPengeluaran(kasType) {
                 });
         }
 
-        function _lpjAnnualTotals_(kasType, year) {
-            const theme = THEMES[kasType];
-
-            let totalIuran = 0;
-            if (kasType === 'utama' || kasType === 'sosial') {
-                dataWarga.forEach(w => {
-                    const key = `${w.id}_${year}`;
-                    const paidMonths = Array.isArray(mockDB?.[kasType]?.[key]) ? mockDB[kasType][key] : [];
-                    totalIuran += paidMonths.length * (Number(theme.nominal) || 0);
-                });
-            }
-
-            const pemasukanLain = listPemasukanLain.filter(m => {
-                return String(m.kas || '').trim().toLowerCase() === kasType &&
-                    String(m.status || 'ACTIVE').toUpperCase() !== 'VOID';
+        function _lpjAvailableYears_() {
+            const years = new Set([2026, Number(CURRENT_YEAR), Number(CURRENT_YEAR) + 1]);
+            Object.keys(mockDB?.utama || {}).concat(Object.keys(mockDB?.sosial || {})).forEach(key => {
+                const match = String(key).match(/_(\d{4})$/);
+                if (match) years.add(Number(match[1]));
             });
-
-            const pengeluaran = listPengeluaran.filter(p => {
-                return String(p.kas || '').trim().toLowerCase() === kasType &&
-                    String(p.status || 'ACTIVE').toUpperCase() !== 'VOID';
+            [...listPemasukanLain, ...listPengeluaran].forEach(row => {
+                const dt = _lpjNormalizeDate_(row?.tanggal);
+                if (dt) years.add(dt.getFullYear());
             });
-
-            const totalLain = pemasukanLain.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
-            const totalKeluar = pengeluaran.reduce((s, x) => s + (Number(x.nominal) || 0), 0);
-            const totalMasuk = totalIuran + totalLain;
-            const saldoAwal = Number(saldoAwalKas[kasType] || 0);
-            const mutasi = totalMasuk - totalKeluar;
-            const saldoAkhir = saldoAwal + mutasi;
-
-            return { totalIuran, totalLain, totalMasuk, totalKeluar, saldoAwal, mutasi, saldoAkhir };
+            ['utama', 'sosial', 'jimpitan'].forEach(kas => {
+                Object.keys(saldoAwalTahunan?.[kas] || {}).forEach(year => years.add(Number(year)));
+            });
+            return [...years].filter(year => Number.isInteger(year) && year >= 2000 && year <= 2100)
+                .sort((a, b) => b - a);
         }
 
-        function cetakLPJFormal(kasType) {
+        function changeKasReportYear(value) {
+            const year = Number(value);
+            if (!Number.isInteger(year) || year < 2000 || year > 2100) return;
+            selectedKasReportYear = year;
+            renderLPJ();
+        }
+
+        function _lpjTransactionBelongsToYear_(row, year) {
+            const dt = _lpjNormalizeDate_(row?.tanggal);
+            return !!dt && dt.getFullYear() === Number(year);
+        }
+
+        function _lpjGetAnnualMovementParts_(kasType, year) {
+            const reportYear = Number(year);
+            const totalIuran = _lpjGetIuranEntries_(kasType, reportYear)
+                .reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const totalLain = listPemasukanLain
+                .filter(row => String(row.kas || '').trim().toLowerCase() === kasType &&
+                    !_isKasHistoryVoid_(row) &&
+                    _lpjTransactionBelongsToYear_(row, reportYear))
+                .reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const totalKeluar = listPengeluaran
+                .filter(row => String(row.kas || '').trim().toLowerCase() === kasType &&
+                    !_isKasHistoryVoid_(row) &&
+                    _lpjTransactionBelongsToYear_(row, reportYear))
+                .reduce((sum, row) => sum + (Number(row.nominal) || 0), 0);
+            const totalMasuk = totalIuran + totalLain;
+            return {
+                totalIuran,
+                totalLain,
+                totalKeluar,
+                totalMasuk,
+                mutasi: totalMasuk - totalKeluar
+            };
+        }
+
+        function _lpjAnnualMovement_(kasType, year) {
+            // Dipakai untuk menghitung saldo awal tahun berikutnya.
+            // Sumber arus kas disatukan di helper ini agar tidak ada rumus ganda.
+            return _lpjGetAnnualMovementParts_(kasType, year).mutasi;
+        }
+
+        function _lpjGetYearOpeningBalance_(kasType, year) {
+            const targetYear = Number(year);
+            const annualMap = saldoAwalTahunan?.[kasType] || {};
+            const targetKey = String(targetYear);
+            if (Object.prototype.hasOwnProperty.call(annualMap, targetKey)) {
+                return Number(annualMap[targetKey]) || 0;
+            }
+
+            const baseYear = 2026;
+            const baseKey = String(baseYear);
+            let opening = Object.prototype.hasOwnProperty.call(annualMap, baseKey)
+                ? (Number(annualMap[baseKey]) || 0)
+                : (Number(saldoAwalKas[kasType]) || 0);
+
+            if (targetYear <= baseYear) return opening;
+
+            // Roll-forward: saldo akhir tahun sebelumnya menjadi saldo awal tahun berikutnya.
+            for (let yearCursor = baseYear; yearCursor < targetYear; yearCursor++) {
+                const cursorKey = String(yearCursor);
+                if (yearCursor > baseYear && Object.prototype.hasOwnProperty.call(annualMap, cursorKey)) {
+                    opening = Number(annualMap[cursorKey]) || 0;
+                }
+                opening += _lpjAnnualMovement_(kasType, yearCursor);
+            }
+            return opening;
+        }
+
+        function _lpjAnnualTotals_(kasType, year) {
+            const reportYear = Number(year);
+            const movement = _lpjGetAnnualMovementParts_(kasType, reportYear);
+            const saldoAwal = _lpjGetYearOpeningBalance_(kasType, reportYear);
+            const saldoAkhir = saldoAwal + movement.mutasi;
+
+            return {
+                ...movement,
+                saldoAwal,
+                saldoAkhir
+            };
+        }
+
+
+        function cetakLPJFormal(kasType, requestedYear) {
             const theme = THEMES[kasType];
-            const REPORT_YEAR = CURRENT_YEAR;
+            const REPORT_YEAR = Number(requestedYear || selectedKasReportYear || CURRENT_YEAR);
             const totals = _lpjAnnualTotals_(kasType, REPORT_YEAR);
 
             const docHtml = `<!doctype html>
@@ -5066,25 +5230,37 @@ table{width:100%;border-collapse:collapse}
             preview.focus();
         }
 
-        function openLPJBulananPicker(kasType) {
+        function openLPJBulananPicker(kasType, requestedYear) {
             const theme = THEMES[kasType];
             if (!theme) return;
 
+            const initialYear = Number(requestedYear || selectedKasReportYear || CURRENT_YEAR);
+            const years = _lpjAvailableYears_();
+            const yearOptions = years.map(year =>
+                `<option value="${year}" ${year === initialYear ? 'selected' : ''}>${year}</option>`
+            ).join('');
+            const initialMonth = initialYear === CURRENT_YEAR ? CURRENT_MONTH - 1 : 11;
             const monthOptions = MONTHS.map(m =>
-                `<option value="${m.id - 1}" ${m.id === CURRENT_MONTH ? 'selected' : ''}>${escapeHtml(m.name)} ${CURRENT_YEAR}</option>`
+                `<option value="${m.id - 1}" ${m.id - 1 === initialMonth ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
             ).join('');
 
             Swal.fire({
                 title: `LPJ Bulanan • ${escapeHtml(theme.name)}`,
                 html: `
-                    <div class="text-left">
-                        <label class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block mb-1">Pilih Bulan Laporan</label>
-                        <select id="lpj-bulan-select" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold bg-white">
-                            ${monthOptions}
-                        </select>
-                        <p class="mt-2 text-[9px] leading-4 text-slate-400">
-                            Sistem akan membuat Laporan khusus untuk ${escapeHtml(theme.name)} dan hanya memuat transaksi pada bulan yang dipilih.
-                        </p>
+                    <div class="text-left space-y-3">
+                        <div>
+                            <label class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block mb-1">Tahun Laporan</label>
+                            <select id="lpj-tahun-select" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold bg-white">
+                                ${yearOptions}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block mb-1">Bulan Laporan</label>
+                            <select id="lpj-bulan-select" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold bg-white">
+                                ${monthOptions}
+                            </select>
+                        </div>
+                        <p class="text-[9px] leading-4 text-slate-400">LPJ hanya memuat transaksi yang tanggalnya berada pada bulan dan tahun pilihan.</p>
                     </div>
                 `,
                 showCancelButton: true,
@@ -5097,21 +5273,23 @@ table{width:100%;border-collapse:collapse}
                     cancelButton: 'rounded-xl text-xs font-bold px-4 py-2'
                 },
                 preConfirm: () => {
-                    const value = Number(document.getElementById('lpj-bulan-select')?.value);
-                    if (!Number.isInteger(value) || value < 0 || value > 11) {
-                        Swal.showValidationMessage('Bulan laporan tidak valid.');
+                    const year = Number(document.getElementById('lpj-tahun-select')?.value);
+                    const monthIndex = Number(document.getElementById('lpj-bulan-select')?.value);
+                    if (!Number.isInteger(year) || year < 2000 || year > 2100 ||
+                        !Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex > 11) {
+                        Swal.showValidationMessage('Tahun atau bulan laporan tidak valid.');
                         return false;
                     }
-                    return value;
+                    return { year, monthIndex };
                 }
             }).then(res => {
-                if (res.isConfirmed) cetakLPJBulanan(kasType, Number(res.value));
+                if (res.isConfirmed) cetakLPJBulanan(kasType, res.value.monthIndex, res.value.year);
             });
         }
 
-        function cetakLPJBulanan(kasType, monthIndex) {
+        function cetakLPJBulanan(kasType, monthIndex, requestedYear) {
             const theme = THEMES[kasType];
-            const REPORT_YEAR = CURRENT_YEAR;
+            const REPORT_YEAR = Number(requestedYear || selectedKasReportYear || CURRENT_YEAR);
             const monthId = Number(monthIndex) + 1;
             const monthName = _lpjMonthName_(monthId);
 
@@ -5127,7 +5305,7 @@ table{width:100%;border-collapse:collapse}
 
             // Saldo awal bulan = saldo awal tahun + akumulasi mutasi
             // dari bulan-bulan sebelum bulan yang dipilih.
-            let saldoAwalBulan = Number(saldoAwalKas[kasType] || 0);
+            let saldoAwalBulan = _lpjGetYearOpeningBalance_(kasType, REPORT_YEAR);
             for (let idx = 0; idx < Number(monthIndex); idx++) {
                 const prevIuran = _lpjGetIuranEntries_(kasType, REPORT_YEAR, idx)
                     .reduce((s, x) => s + (Number(x.nominal) || 0), 0);
@@ -5358,7 +5536,10 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             if (perms.warga) btnTambah.classList.remove('hidden');
             else btnTambah.classList.add('hidden');
 
-            const filtered = dataWarga.filter(w => w.nama.toLowerCase().includes(search) || w.nrm.toLowerCase().includes(search));
+            const filtered = getWargaSortedForDisplay_().filter(w =>
+                String(w.nama || '').toLowerCase().includes(search) ||
+                String(w.nrm || '').toLowerCase().includes(search)
+            );
             document.getElementById('count-warga').textContent = filtered.length;
 
             container.innerHTML = '';
@@ -5375,7 +5556,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
 
                         <div class="min-w-0 flex-1">
                             <h4 class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(w.nama)}</h4>
-                            <p class="text-[10px] text-slate-500 font-medium truncate">${escapeHtml(w.nrm)}</p>
+                            <p class="text-[10px] text-slate-600 font-semibold truncate">${w.nrm ? `NRM lama: ${escapeHtml(w.nrm)}` : 'Data warga'}</p>
                             <div class="mt-1 flex items-center space-x-1.5">${statusBadge}</div>
                         </div>
 
@@ -5388,8 +5569,8 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                                 <button onclick="editWarga('${w.id}')" class="h-8 w-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 hover:bg-blue-100 transition" title="Edit Warga">
                                     <i class="fas fa-pen text-xs"></i>
                                 </button>
-                                <button onclick="hapusWarga('${w.id}')" class="h-8 w-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200 hover:bg-rose-100 transition" title="Hapus Warga">
-                                    <i class="fas fa-trash-alt text-xs"></i>
+                                <button onclick="hapusWarga('${w.id}')" class="h-8 w-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200 hover:bg-amber-100 transition" title="Arsipkan Warga">
+                                    <i class="fas fa-box-archive text-xs"></i>
                                 </button>
                             ` : ''}
                         </div>
@@ -5409,8 +5590,9 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                             <input type="text" id="w-nama" placeholder="Misal: Hendra Gunawan" class="w-full border p-2 rounded-xl text-xs font-semibold">
                         </div>
                         <div>
-                            <label class="font-bold text-slate-600 block mb-1">NRM</label>
-                            <input type="text" id="w-nrm" placeholder="NRM 00010" class="w-full border p-2 rounded-xl text-xs font-semibold">
+                            <label class="font-bold text-slate-600 block mb-1">NRM lama (opsional)</label>
+                            <input type="text" id="w-nrm" placeholder="Isi bila sudah memiliki NRM lama" class="w-full border p-2 rounded-xl text-xs font-semibold">
+                            <p class="text-[10px] text-slate-500 mt-1">Nomor administrasi diterbitkan otomatis dan tidak berubah ketika daftar diurutkan.</p>
                         </div>
                         <div>
                             <label class="font-bold text-slate-600 block mb-1">No. WhatsApp (Kode 62)</label>
@@ -5439,22 +5621,31 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                     const nph = document.getElementById('w-nph').value;
                     const status = normalizeStatus(document.getElementById('w-status').value);
 
-                    if (!nama || !nrm || !nph) {
-                        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Semua kolom wajib diisi!' });
+                    if (!nama || !nph) {
+                        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Nama warga dan nomor WhatsApp wajib diisi. NRM lama boleh dikosongkan.' });
+                        return;
+                    }
+                    if (!(typeof google !== 'undefined' && google.script && google.script.run)) {
+                        Swal.fire({ icon: 'error', title: 'Koneksi Tidak Tersedia', text: 'Data warga belum dikirim ke server.' });
                         return;
                     }
 
-                    const newId = 'W' + String(dataWarga.length + 1).padStart(3, '0');
-                    const newWarga = { id: newId, nama, nrm, nph, status };
-                    dataWarga.push(newWarga);
-
-                    if (typeof google !== 'undefined' && google.script && google.script.run) {
-                        google.script.run.saveWarga(newWarga, authToken);
-                    }
-
-                    initSelectWarga();
-                    renderListWarga();
-                    Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Data warga berhasil ditambahkan!' });
+                    const newWarga = { nama: nama.trim(), nrm: nrm.trim(), nph: nph.trim(), status };
+                    Swal.fire({ title: 'Menyimpan Warga...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                    google.script.run
+                        .withSuccessHandler(resp => {
+                            if (resp?.status !== 'success' || !resp.warga?.id) {
+                                Swal.fire({ icon: 'error', title: 'Gagal', text: 'Server tidak mengembalikan identitas warga yang sah.' });
+                                return;
+                            }
+                            dataWarga.push(normalizeWargaStatus(resp.warga));
+                            initSelectWarga();
+                            renderListWarga();
+                            renderDataIuran();
+                            Swal.fire({ icon: 'success', title: 'Warga Ditambahkan', text: `${resp.warga.nama} berhasil disimpan.` });
+                        })
+                        .withFailureHandler(err => Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: err?.message || 'Data warga gagal disimpan.' }))
+                        .saveWarga(newWarga, authToken);
                 }
             });
         }
@@ -5482,7 +5673,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                             <input type="text" id="e-w-nama" value="${escapeHtml(warga.nama)}" class="w-full border p-2 rounded-xl text-xs font-semibold">
                         </div>
                         <div>
-                            <label class="font-bold text-slate-600 block mb-1">NRM</label>
+                            <label class="font-bold text-slate-600 block mb-1">NRM lama (opsional)</label>
                             <input type="text" id="e-w-nrm" value="${escapeHtml(warga.nrm)}" class="w-full border p-2 rounded-xl text-xs font-semibold">
                         </div>
                         <div>
@@ -5513,8 +5704,8 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                 const nph = document.getElementById('e-w-nph').value.trim();
                 const status = normalizeStatus(document.getElementById('e-w-status').value);
 
-                if (!nama || !nrm || !nph) {
-                    Swal.fire({ icon:'error', title:'Gagal', text:'Semua kolom wajib diisi!' });
+                if (!nama || !nph) {
+                    Swal.fire({ icon:'error', title:'Gagal', text:'Nama warga dan nomor WhatsApp wajib diisi. NRM lama boleh dikosongkan.' });
                     return;
                 }
 
@@ -5527,8 +5718,9 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
                             Swal.fire({ icon:'error', title:'Gagal', text:'Data warga tidak berhasil disimpan.' });
                             return;
                         }
+                        const savedWarga = normalizeWargaStatus(resp.warga || { ...updated, niw: warga.niw });
                         const idx = dataWarga.findIndex(w => String(w.id) === String(id));
-                        if (idx >= 0) dataWarga[idx] = updated;
+                        if (idx >= 0) dataWarga[idx] = savedWarga;
                         initSelectWarga();
                         renderListWarga();
                         Swal.fire({ icon:'success', title:'Tersimpan', text:'Data warga berhasil diperbarui.', timer:1200, showConfirmButton:false });
@@ -5542,34 +5734,46 @@ body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:0;background:#f
             if (!authToken) { openLoginModal(); return; }
             const perms = getPermissions();
             if (!perms.warga) {
-                showAksesDitolak('Hanya Developer dan Ketua RT yang dapat menghapus data warga.');
+                showAksesDitolak('Hanya Developer dan Ketua RT yang dapat mengarsipkan data warga.');
+                return;
+            }
+            const warga = dataWarga.find(w => String(w.id) === String(id));
+            if (!warga) {
+                Swal.fire({ icon: 'warning', title: 'Tidak Ditemukan', text: 'Data warga tidak ditemukan.' });
                 return;
             }
             Swal.fire({
-                title: 'Hapus Warga?',
-                text: 'Data warga ini akan dihapus dari sistem direktori. Pastikan data dan iuran terkait sudah diperiksa.',
+                title: 'Arsipkan Warga?',
+                text: `${warga.nama} tetap disimpan bersama identitas sistem dan seluruh riwayat transaksinya. Pilih status arsip warga.`,
                 icon: 'warning',
+                input: 'select',
+                inputOptions: { NONAKTIF: 'NONAKTIF', PINDAH: 'PINDAH' },
+                inputPlaceholder: 'Pilih status arsip',
+                inputValue: 'NONAKTIF',
                 showCancelButton: true,
-                confirmButtonColor: '#e11d48',
-                confirmButtonText: 'Ya, Hapus',
+                confirmButtonColor: '#b45309',
+                confirmButtonText: 'Arsipkan',
                 cancelButtonText: 'Batal',
                 customClass: { popup: 'rounded-2xl', confirmButton: 'rounded-xl text-xs font-bold px-4 py-2', cancelButton: 'rounded-xl text-xs font-bold px-4 py-2' }
             }).then((res) => {
                 if (!res.isConfirmed) return;
-                Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                const archiveStatus = String(res.value || 'NONAKTIF').toUpperCase();
+                Swal.fire({ title: 'Mengarsipkan...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
                 google.script.run
                     .withSuccessHandler(resp => {
-                        if (resp?.status !== 'success') {
-                            Swal.fire({ icon:'warning', title:'Tidak Ditemukan', text:'Data warga tidak ditemukan di Google Sheets.' });
+                        if (resp?.status !== 'success' || !resp.warga) {
+                            Swal.fire({ icon: 'warning', title: 'Tidak Ditemukan', text: 'Data warga tidak berhasil diarsipkan.' });
                             return;
                         }
-                        dataWarga = dataWarga.filter(w => String(w.id) !== String(id));
+                        const idx = dataWarga.findIndex(w => String(w.id) === String(id));
+                        if (idx >= 0) dataWarga[idx] = normalizeWargaStatus(resp.warga);
                         initSelectWarga();
                         renderListWarga();
-                        Swal.fire({ icon: 'success', title: 'Dihapus', text: 'Warga berhasil dihapus.', timer: 1200, showConfirmButton: false });
+                        renderDataIuran();
+                        Swal.fire({ icon: 'success', title: 'Warga Diarsipkan', text: `${warga.nama} tetap tersimpan dengan riwayat transaksinya.` });
                     })
-                    .withFailureHandler(err => Swal.fire({ icon:'error', title:'Gagal Menghapus', text: err?.message || 'Data warga gagal dihapus.' }))
-                    .deleteWarga(id, authToken);
+                    .withFailureHandler(err => Swal.fire({ icon: 'error', title: 'Gagal Mengarsipkan', text: err?.message || 'Status warga gagal diperbarui.' }))
+                    .deleteWarga(id, authToken, archiveStatus);
             });
         }
 
